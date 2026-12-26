@@ -11,13 +11,13 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 
 ### The pages
 - **`index.html`** is the home page: the two Download buttons and the islands (`.hero`), the tour of the app (`.tour`), the gradient maker (`.grad`) and the questions (`#faq`).
-- **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod. Its file and pictures are in `assets/mods/`. For a new version, add the new `.jar`, then change the link, the version and the size.
+- **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod. Its file and pictures are in `assets/mods/`. For a new version, add the new `.jar`, then change the link, the version and the size. Atomic Chat UI is one file for many Minecraft versions: the drop-down (`<select id="mc">`) lists them, and each `value` is the oldest Fabric Loader that version needs.
 - **`versions.html`** is the list of versions. The rows are made by `script.js`.
 - **`guide.html`** (setup guide), **`privacy.html`** and **`404.html`** ("not found") are text pages.
 - **Every page has the same top bar and footer, written out in each file.** When you change a menu link or the footer, change it in all six pages.
 
 ### After changing `style.css` or `script.js`
-Browsers keep both files for a while. Every page asks for them as `style.css?v=3` and `script.js?v=3`: raise that number in all six pages when you change either file. Otherwise people who visited before can get the new page with the old look.
+Browsers keep both files for a while. Every page asks for them as `style.css?v=4` and `script.js?v=4`: raise that number in all six pages when you change either file. Otherwise people who visited before can get the new page with the old look.
 
 ### The look
 - **Two styles: Smooth and Fast.** Smooth is the normal one and looks like skyblock.net, with its own colours. Fast is ours: pixel headings and green buttons. The switch in the top bar changes `data-look` on `<html>` and remembers it (`localStorage`, key `look`).

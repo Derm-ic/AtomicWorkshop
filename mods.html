@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#10172f">
 <script>(function(r,s,t,k){try{t=s.getItem("theme");k=s.getItem("look")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.dataset.look=k||"smooth"})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -25,6 +25,37 @@
 <div class="wrap doc sheet">
   <h1>Mods for Minecraft</h1>
   <p class="lead">For Minecraft: Java Edition on a computer.</p>
+  <article class="mod">
+    <div class="head"><h2>Atomic Chat UI</h2><span class="tag dev">Dev</span></div>
+    <p>The chat and the player list, redone. One file for every version below. Drag the line to compare.</p>
+    <div class="pick" aria-label="Screen">
+      <button type="button" data-show="d-chat" aria-pressed="true">Chat</button>
+      <button type="button" data-show="d-tab" aria-pressed="false">Player list</button>
+    </div>
+    <div class="compare" id="d-chat"><img src="assets/mods/acu-chat-before.webp" alt="Chat without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/acu-chat-after.webp" alt="Chat with Atomic Chat UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" id="d-tab" hidden><img src="assets/mods/acu-tab-before.webp" alt="Player list without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/acu-tab-after.webp" alt="Player list with Atomic Chat UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <ul>
+      <li>Chat Splitter: tabs for messages, server, global, local and coop.</li>
+      <li>Search with <b>from:</b> to see what one player said.</li>
+      <li>As see-through as you set in Minecraft's own options.</li>
+      <li>Add plugins as JSON files, like in the app.</li>
+    </ul>
+    <div class="get mc"><label for="mc">Your version</label><span class="select"><select id="mc" autocomplete="off"><option value="0.20.0">Minecraft 26.4.1</option><option value="0.20.0">Minecraft 26.4</option><option value="0.19.3">Minecraft 26.3</option><option value="0.18.4">Minecraft 26.1.2</option><option value="0.18.4">Minecraft 26.1.1</option><option value="0.18.4">Minecraft 26.1</option><option value="0.17.3">Minecraft 1.21.11</option><option value="0.16.14">Minecraft 1.21.4</option><option value="0.16.14">Minecraft 1.21.1</option><option value="0.16.14">Minecraft 1.21</option><option value="0.16.14">Minecraft 1.20.4</option><option value="0.16.14">Minecraft 1.20.3</option><option value="0.16.14" selected>Minecraft 1.20.1</option><option value="0.16.14">Minecraft 1.20</option><option value="0.16.14">Minecraft 1.19.4</option><option value="0.16.14">Minecraft 1.19.2</option></select></span><a class="btn" href="assets/mods/AtomicChatUI-0.2.0.jar" download>Download v0.2.0</a></div>
+    <p class="needs">39 MB. Needs <a href="https://fabricmc.net/use/">Fabric</a> Loader <b id="loader">0.16.14</b> or newer.</p>
+    <details>
+      <summary>How do I install it?</summary>
+      <ol>
+        <li>Install <a href="https://fabricmc.net/use/">Fabric</a> for your Minecraft version.</li>
+        <li>Put the downloaded file in the <b>mods</b> folder of your Minecraft folder. It needs no other mod.</li>
+        <li>Start Minecraft with the Fabric profile. The settings open with <b>/atomicchat</b>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Plugin files</summary>
+      <p>Put them in <b>config/atomicchat/plugins</b>. These two come with the mod, to look at or change: <a href="assets/mods/skyblock.json" download>skyblock.json</a>, <a href="assets/mods/chat-splitter.json" download>chat-splitter.json</a>. <a href="assets/mods/example.json" download>example.json</a> has one of each thing a plugin can add.</p>
+    </details>
+    <p class="needs">Made from <a href="https://github.com/lucienmc/parley">Parley</a> and <a href="https://github.com/lucienmc/pane">Pane</a> by lucienmc (MIT licence).</p>
+  </article>
   <article class="mod">
     <div class="head"><h2>Atomic UI</h2><span class="tag dev">Dev</span></div>
     <p>A new look for Minecraft's menus and a new chat screen. Drag the line to compare.</p>
@@ -62,6 +93,6 @@
   <div>© <span id="year">2026</span> Skyblock Client. Not affiliated with skyblock.net, Mojang or Microsoft.</div>
   <div><a href="privacy.html">Privacy</a></div>
 </div></footer>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

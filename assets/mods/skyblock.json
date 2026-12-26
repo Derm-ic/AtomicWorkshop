@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "skyblock",
+  "name": "Skyblock",
+  "version": "1.0",
+  "author": "lucienmc, Atomic",
+  "description": "Skyblock.net's chat: who wrote a line and their rank, DMs, Local chat, which of its servers you are on, and filters for votes, raffles and events.",
+  "server": {
+    "addresses": [
+      "skyblock.net"
+    ],
+    "chat": {
+      "sent": "^\\[me -> (?:\\[[^\\]]*\\] )*(?<name>\\.?\\w+)(?:@[\\w-]+)?\\] (?<message>.*)$",
+      "dm": "^\\[(?<rank>(?:\\[[^\\]]*\\] )*)(?<name>\\.?\\w+)(?:@[\\w-]+)? -> me\\] (?<message>.*)$",
+      "line": "^(?<rank>(?:\\[[^\\]]*\\] )*)(?<name>\\.?\\w+): (?<message>.*)$"
+    },
+    "commands": {
+      "dm": "msg {name} ",
+      "reply": "r ",
+      "ignore": "ignore {name}",
+      "doubleQuotes": true,
+      "switchAnswer": "^Enabled .+ Chat\\.",
+      "switchRefused": "^Hey! Sorry, but you can't use /(?<command>\\S+) here\\."
+    },
+    "serverLines": {
+      "fromStrangers": "^\\$"
+    },
+    "servers": {
+      "url": "https://api.skyblock.net/gamemode/{server}",
+      "names": [
+        "economy",
+        "skyblock",
+        "mobarena"
+      ],
+      "players": "players",
+      "updated": "updateTs"
+    },
+    "glossary": [
+      "is = island (your skyblock island); /is, /visit name: commands",
+      "ah = auction house",
+      "afk, afk chamber = a mob spawner room players pay to idle in",
+      "tp, tpa = teleport (request)",
+      "ma, mob arena = the mob arena minigame; gems = its currency",
+      "skybucks, $ = the server's money; k = thousand, m = million",
+      "croppers = crop hoppers",
+      "cata, cataclysm = a mob arena difficulty",
+      "gg, ty, np, ngl, idk, lmao, lol = chat slang, unchanged"
+    ],
+    "defaults": {
+      "globalSwitch": "global",
+      "chatTabs": [
+        {
+          "name": "Local",
+          "short": "L",
+          "enabled": true,
+          "pattern": "^\\[L\\] ",
+          "switch": "local",
+          "badge": true,
+          "servers": "skyblock, economy",
+          "color": ""
+        }
+      ],
+      "chatFilters": [
+        {
+          "name": "Votes",
+          "enabled": false,
+          "pattern": "^\\[Vote\\] \\S+ (voted at |was .*lucky and received )"
+        },
+        {
+          "name": "Raffle",
+          "enabled": false,
+          "pattern": "^(\\[SBRaffle\\] (?!You )|\\[Skyblock\\] (Enter the (SB|Skyblock) Raffle|Purchase .*[Rr]affle [Tt]icket))"
+        },
+        {
+          "name": "Island welcome",
+          "enabled": false,
+          "pattern": "^=+ Welcome to \\S+'s Island =+$"
+        },
+        {
+          "name": "Mob Arena",
+          "enabled": false,
+          "pattern": "^\\[MobArena\\] \\S+ arena (is starting in \\d+ mins?|has begun|has now ended)! /mobarena$"
+        },
+        {
+          "name": "SkyWars",
+          "enabled": false,
+          "pattern": "^\\[SkyWars\\] "
+        }
+      ]
+    }
+  }
+}

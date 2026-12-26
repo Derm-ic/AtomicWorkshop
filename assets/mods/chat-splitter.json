@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "chat-splitter",
+  "name": "Chat Splitter",
+  "version": "1.2",
+  "author": "Atomic",
+  "description": "Tabs over the chat: All chat, Messages, Server, Global, Local and Coop.",
+  "chatTabs": [
+    [
+      {
+        "name": "All chat",
+        "all": true
+      },
+      {
+        "name": "Messages",
+        "match": [
+          "^\\[me -> [^\\]]+\\]",
+          "^\\[[^\\]]+ -> me\\]"
+        ]
+      },
+      {
+        "name": "Server",
+        "others": true,
+        "match": [
+          "^\\[(Skyblock|SkyBlock|Server|✏️|✏|Broadcast|Alert|!)\\]"
+        ]
+      },
+      {
+        "name": "Global Chat [G]",
+        "match": [
+          "^\\[G\\]",
+          "^(\\[[^\\]]*\\] ?)*[A-Za-z0-9_]{3,16} ?[:»>]"
+        ],
+        "exclude": [
+          "^\\[(C|Coop|L|Local|Skyblock|SkyBlock|Server|✏️|✏|Broadcast|Alert|!)\\]",
+          "^\\[[^\\]]* -> [^\\]]*\\]"
+        ]
+      },
+      {
+        "name": "Local Chat [L]",
+        "match": [
+          "^\\[(L|Local)\\]"
+        ]
+      },
+      {
+        "name": "Coop Chat [C]",
+        "match": [
+          "^\\[(C|Coop)\\]"
+        ]
+      }
+    ]
+  ]
+}

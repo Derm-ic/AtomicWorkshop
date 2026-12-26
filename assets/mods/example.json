@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "example",
+  "name": "Example",
+  "description": "One of each thing a plugin can add. Copy to config/atomicchat/plugins/ and change it.",
+  "author": "you",
+  "chatTabs": [[{ "name": "All", "all": true }, { "name": "Trades", "match": ["(?i)selling|buying|trade"] }]],
+  "quickActions": ["/is", "/spawn"],
+  "buttons": [{ "label": "Invite", "place": "player", "fill": "/is invite {player}" }],
+  "aliases": { "/h": "/is home" },
+  "highlights": [{ "text": "beacon", "color": "#667C6CF0" }],
+  "alerts": [{ "text": "trade", "title": "Someone wants to trade" }],
+  "hide": ["^\\[Vote\\]"],
+  "replace": [{ "match": "\\bgg\\b", "with": "good game" }]
+}
