@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#10172f">
 <script>(function(r,s,t,k){try{t=s.getItem("theme");k=s.getItem("look")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.dataset.look=k||"smooth"})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -26,8 +26,35 @@
   <h1>Mods for Minecraft</h1>
   <p class="lead">For Minecraft: Java Edition on a computer.</p>
   <article class="mod">
-    <div class="head"><h2>Atomic UI</h2><span class="tag alpha">Being made</span></div>
-    <p>A new look for Minecraft's menus and a new chat screen. The download will be here.</p>
+    <div class="head"><h2>Atomic UI</h2><span class="tag dev">Dev</span></div>
+    <p>A new look for Minecraft's menus and a new chat screen. Drag the line to compare.</p>
+    <div class="pick" aria-label="Screen">
+      <button type="button" data-show="c-chat" aria-pressed="true">Chat</button>
+      <button type="button" data-show="c-title" aria-pressed="false">Start screen</button>
+      <button type="button" data-show="c-chest" aria-pressed="false">Chest</button>
+      <button type="button" data-show="c-play" aria-pressed="false">Playing</button>
+      <button type="button" data-show="c-options" aria-pressed="false">Options</button>
+    </div>
+    <div class="compare" id="c-chat"><img src="assets/mods/chat-before.webp" alt="Chat without the mod" width="1280" height="800"><img src="assets/mods/chat-after.webp" alt="Chat with Atomic UI" width="1280" height="800"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" id="c-title" hidden><img src="assets/mods/title-before.webp" alt="Start screen without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/title-after.webp" alt="Start screen with Atomic UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" id="c-chest" hidden><img src="assets/mods/chest-before.webp" alt="Chest without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/chest-after.webp" alt="Chest with Atomic UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" id="c-play" hidden><img src="assets/mods/play-before.webp" alt="Playing without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/play-after.webp" alt="Playing with Atomic UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" id="c-options" hidden><img src="assets/mods/options-before.webp" alt="Options without the mod" width="1280" height="800" loading="lazy"><img src="assets/mods/options-after.webp" alt="Options with Atomic UI" width="1280" height="800" loading="lazy"><i>Before</i><i>After</i><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <ul>
+      <li>Chat shows each message as a card with the player's head.</li>
+      <li>Tabs for All, Players and Server.</li>
+      <li>Right-click a message to copy it. Point at it to see the time.</li>
+      <li>Only you need it, the server doesn't.</li>
+    </ul>
+    <div class="get"><a class="btn" href="assets/mods/atomic-ui-0.1.0.jar" download>Download v0.1.0</a><span>Minecraft 26.4.1, 330 KB</span></div>
+    <details>
+      <summary>How do I install it?</summary>
+      <ol>
+        <li>Install <a href="https://fabricmc.net/use/">Fabric</a> for Minecraft 26.4.1.</li>
+        <li>Put the downloaded file in the <b>mods</b> folder of your Minecraft folder.</li>
+        <li>Start Minecraft with the Fabric profile.</li>
+      </ol>
+    </details>
   </article>
 </div>
 </main>
@@ -35,6 +62,6 @@
   <div>© <span id="year">2026</span> Skyblock Client. Not affiliated with skyblock.net, Mojang or Microsoft.</div>
   <div><a href="privacy.html">Privacy</a></div>
 </div></footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

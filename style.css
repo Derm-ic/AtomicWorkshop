@@ -158,16 +158,17 @@ details p{color:var(--muted);margin:0 0 18px}
 .mod{margin-top:26px}
 .mod>p{color:var(--muted);margin:8px 0 0}
 .mod .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.mod .head h2{margin:0}
 .mod ul{margin:16px 0 0;padding-left:20px}
 .mod .get{align-items:center}
 /* before and after: drag the handle */
-.compare{position:relative;margin-top:20px;border-radius:10px;overflow:hidden;background:var(--frame);aspect-ratio:16/9;--at:50%}
+.compare{position:relative;margin-top:20px;border-radius:10px;overflow:hidden;background:var(--frame);aspect-ratio:16/10;--at:50%}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .compare img+img{clip-path:inset(0 0 0 var(--at))}
 .compare::after{content:"";position:absolute;top:0;bottom:0;left:var(--at);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
 .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .compare:focus-within{outline:3px solid var(--link);outline-offset:3px}
-.compare i{position:absolute;bottom:10px;padding:3px 11px;border-radius:99px;background:#000b;color:#fff;font:700 14px/1.5 var(--words);pointer-events:none}
+.compare i{position:absolute;top:10px;padding:3px 11px;border-radius:99px;background:#000b;color:#fff;font:700 14px/1.5 var(--words);pointer-events:none}
 .compare i:last-of-type{right:10px}.compare i:first-of-type{left:10px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .pick button{min-height:42px;padding:0 17px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--text);font:700 15px/1 var(--words);cursor:pointer}
