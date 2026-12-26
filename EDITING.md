@@ -16,6 +16,9 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 - **`guide.html`** (setup guide), **`privacy.html`** and **`404.html`** ("not found") are text pages.
 - **Every page has the same top bar and footer, written out in each file.** When you change a menu link or the footer, change it in all six pages.
 
+### After changing `style.css` or `script.js`
+Browsers keep both files for a while. Every page asks for them as `style.css?v=2` and `script.js?v=2`: raise that number in all six pages when you change either file. Otherwise people who visited before can get the new page with the old look.
+
 ### The look
 - **Two styles: Smooth and Fast.** Smooth is the normal one and looks like skyblock.net, with its own colours. Fast is ours: pixel headings and green buttons. The switch in the top bar changes `data-look` on `<html>` and remembers it (`localStorage`, key `look`).
 - **Each style has a light and a dark version,** so there are four sets of colours at the top of `style.css`: `:root` (Fast, dark), `:root[data-theme="light"]` (Fast, light), and the same two with `data-look="smooth"`.
