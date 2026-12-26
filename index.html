@@ -3,36 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyblock Client for Android</title>
-<meta name="description" content="Play skyblock.net from your phone: chat, your island's map, inventory and menus, with the forums, the wiki and the islands site in the same app.">
-<meta property="og:title" content="Skyblock Client for Android">
-<meta property="og:description" content="Play skyblock.net from your phone: chat, your island's map, inventory and menus, with the forums, the wiki and the islands site in the same app.">
+<title>Skyblock Client for Android and iOS</title>
+<meta name="description" content="Play skyblock.net from your phone: chat, map, menus, forums and wiki in one app.">
+<meta property="og:title" content="Skyblock Client for Android and iOS">
+<meta property="og:description" content="Play skyblock.net from your phone: chat, map, menus, forums and wiki in one app.">
 <meta property="og:image" content="assets/preview.png">
 <meta name="theme-color" content="#10172f">
-<script>var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<script>(function(r,s,t,k){try{t=s.getItem("theme");k=s.getItem("look")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");r.dataset.look=k||"smooth"})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Skyblock Client</a>
-  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
-  <nav class="links"><a href="index.html" class="on">Home</a><a href="guide.html">Setup guide</a><a href="versions.html">Versions</a><a href="index.html#faq">Questions</a><a href="privacy.html">Privacy</a></nav>
+  <nav class="links" id="links"><a href="index.html" class="on" aria-current="page">Home</a><a href="mods.html">Mods</a><a href="guide.html">Guide</a><a href="versions.html">Versions</a></nav>
+  <div class="look" role="group" aria-label="Style of the site"><button type="button" data-look="fast">Fast</button><button type="button" data-look="smooth">Smooth</button></div>
   <button class="icon-btn mode" id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="10" r="6" fill="#000"/></mask><circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)"/><g class="rays"><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g></svg></button>
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div></header>
 <main>
 <div class="hero">
   <div class="wrap">
-    <h1>Play skyblock.net from your phone</h1>
-    <p>Chat, check on your island, open menus and run commands without a computer. The forums, the wiki and the islands site are in the same app.</p>
+    <h1>Skyblock on your phone</h1>
+    <p>Chat, map, menus, forums and wiki in one free app.</p>
     <div class="get" id="download">
-      <a class="btn" href="versions.html" data-download>Download for Android<small id="version">Android 8.0 or newer</small></a>
-      <a href="versions.html">All versions</a>
-      <a href="guide.html">How to set it up</a>
+      <a class="btn os-btn" href="versions.html#android" data-download="android"><svg class="os" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg><span>Android<small>Android 8.0 or newer</small></span></a>
+      <a class="btn os-btn" href="versions.html#ios" data-download="ios"><svg class="os" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>iOS<small>Test version</small></span></a>
     </div>
-    <p class="note" id="note" role="status">Free to use.</p>
+    <p class="note" id="note" role="status"></p>
   </div>
-  <svg class="scene" viewBox="0 0 240 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><symbol id="tree" viewBox="0 0 24 36"><path d="M10.4,22h3.2v14h-3.2z" fill="#7a4b24"/><path d="M12.6,22h1v14h-1z" fill="#5e3818"/><path d="M3,10A9,9 0 1 0 21,10A9,9 0 1 0 3,10Z" fill="#3f9e3c"/><path d="M0.5,17A6.5,6.5 0 1 0 13.5,17A6.5,6.5 0 1 0 0.5,17Z" fill="#3f9e3c"/><path d="M10.5,17A6.5,6.5 0 1 0 23.5,17A6.5,6.5 0 1 0 10.5,17Z" fill="#3f9e3c"/><path d="M4.8,8.5A4.8,4.8 0 1 0 14.4,8.5A4.8,4.8 0 1 0 4.8,8.5Z" fill="#63bd55"/><path d="M12,17A3.2,3.2 0 1 0 18.4,17A3.2,3.2 0 1 0 12,17Z" fill="#2f7f2e"/></symbol><symbol id="pine" viewBox="0 0 24 36"><path d="M10.8,29h2.4v7h-2.4z" fill="#7a4b24"/><path d="M12,1L20,13H4Z" fill="#2f7d46"/><path d="M12,8L21.5,21H2.5Z" fill="#2f7d46"/><path d="M12,15L23,30H1Z" fill="#2f7d46"/><path d="M12,1L4,13H12Z" fill="#429b5b"/><path d="M12,8L2.5,21H12Z" fill="#429b5b"/><path d="M12,15L1,30H12Z" fill="#429b5b"/></symbol><symbol id="bush" viewBox="0 0 24 17"><path d="M1,11A6,6 0 1 0 13,11A6,6 0 1 0 1,11Z" fill="#4dae44"/><path d="M6,8A7,7 0 1 0 20,8A7,7 0 1 0 6,8Z" fill="#4dae44"/><path d="M13,12A5,5 0 1 0 23,12A5,5 0 1 0 13,12Z" fill="#4dae44"/><path d="M4,11h17v6h-17z" fill="#4dae44"/><path d="M8.2,6A3,3 0 1 0 14.2,6A3,3 0 1 0 8.2,6Z" fill="#73cf62"/><path d="M4.6,11A1.2,1.2 0 1 0 7,11A1.2,1.2 0 1 0 4.6,11Z M16.4,10A1.2,1.2 0 1 0 18.8,10A1.2,1.2 0 1 0 16.4,10Z" fill="#e2455a"/></symbol><symbol id="flower" viewBox="0 0 20 24"><path d="M9.2,10h1.6v14h-1.6z" fill="#3e9b3a"/><path d="M10.8,18L16,14.2L15,19.4Z" fill="#3e9b3a"/><path d="M7.4,3A2.6,2.6 0 1 0 12.6,3A2.6,2.6 0 1 0 7.4,3Z" fill="#ff6fa5"/><path d="M10.6,5.4A2.6,2.6 0 1 0 15.8,5.4A2.6,2.6 0 1 0 10.6,5.4Z" fill="#ff6fa5"/><path d="M9.4,9.2A2.6,2.6 0 1 0 14.6,9.2A2.6,2.6 0 1 0 9.4,9.2Z" fill="#ff6fa5"/><path d="M5.4,9.2A2.6,2.6 0 1 0 10.6,9.2A2.6,2.6 0 1 0 5.4,9.2Z" fill="#ff6fa5"/><path d="M4.2,5.4A2.6,2.6 0 1 0 9.4,5.4A2.6,2.6 0 1 0 4.2,5.4Z" fill="#ff6fa5"/><path d="M7.8,6.2A2.2,2.2 0 1 0 12.2,6.2A2.2,2.2 0 1 0 7.8,6.2Z" fill="#ffd84d"/></symbol><symbol id="mushroom" viewBox="0 0 24 24"><path d="M9,13h6v10h-6z" fill="#f2e6d0"/><path d="M2,14A10,10 0 0 1 22,14Z" fill="#e04a4a"/><path d="M6,10A2,2 0 1 0 10,10A2,2 0 1 0 6,10Z M12.2,7.4A1.8,1.8 0 1 0 15.8,7.4A1.8,1.8 0 1 0 12.2,7.4Z M16.2,11.6A1.4,1.4 0 1 0 19,11.6A1.4,1.4 0 1 0 16.2,11.6Z" fill="#ffffff"/></symbol><symbol id="rock" viewBox="0 0 24 16"><path d="M1,15L3,8L8,3L16,2L21,7L23,15Z" fill="#868993"/><path d="M3,8L8,3L16,2L11,9Z" fill="#a9acb6"/><path d="M11,9L21,7L23,15H11Z" fill="#6d7079"/></symbol><symbol id="player" viewBox="0 0 24 24"><path d="M1,1h22v22h-22z" fill="#f2b84b"/><path d="M1,1h22v5h-22z" fill="#ffd76a"/><path d="M1,19h22v4h-22z" fill="#c98a1e"/><path d="M1.8,1.8h20.4v20.4h-20.4z" fill="none" stroke="#8a5a10" stroke-width="1.6"/><path d="M12.5,8h3.2v5.2h-3.2z M18,8h3.2v5.2h-3.2z" fill="#222222"/><path d="M14.4,8.6h1.3v1.8h-1.3z M19.9,8.6h1.3v1.8h-1.3z" fill="#ffffff"/><path d="M13,16.2h8v1.7h-8z" fill="#222222"/></symbol><symbol id="gem" viewBox="0 0 24 24"><path d="M12,2L21,9L12,22L3,9Z" fill="#3fd0f0"/><path d="M12,2L21,9H3Z" fill="#8debff"/><path d="M3,9L12,22L8.5,9Z" fill="#28a9d6"/><path d="M21,9L12,22L15.5,9Z" fill="#1e8dbb"/><path d="M12,2L21,9L12,22L3,9Z" fill="none" stroke="#0e6a8f" stroke-width="1"/></symbol><symbol id="sun" viewBox="0 0 24 24"><path d="M11,1.2h2v3h-2z M11,19.8h2v3h-2z M1.2,11h3v2h-3z M19.8,11h3v2h-3z" fill="#ffe066"/><path d="M18.4,3.8L20.2,5.6L18.4,7.4L16.6,5.6Z M18.4,16.6L20.2,18.4L18.4,20.2L16.6,18.4Z M5.6,16.6L7.4,18.4L5.6,20.2L3.8,18.4Z M5.6,3.8L7.4,5.6L5.6,7.4L3.8,5.6Z" fill="#ffe066"/><path d="M6,12A6,6 0 1 0 18,12A6,6 0 1 0 6,12Z" fill="#ffd23f"/><path d="M7.8,12A4.2,4.2 0 1 0 16.2,12A4.2,4.2 0 1 0 7.8,12Z" fill="#fff3b0"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M1.5,12A10.5,10.5 0 1 0 22.5,12A10.5,10.5 0 1 0 1.5,12Z" fill="#c9d6ff" fill-opacity="0.2"/><path d="M3.5,12A8.5,8.5 0 1 0 20.5,12A8.5,8.5 0 1 0 3.5,12Z" fill="#f4f1de"/><path d="M7,9A2.2,2.2 0 1 0 11.4,9A2.2,2.2 0 1 0 7,9Z" fill="#d9d5bc"/><path d="M12.6,15.4A3,3 0 1 0 18.6,15.4A3,3 0 1 0 12.6,15.4Z" fill="#d9d5bc"/><path d="M14,6.6A1.5,1.5 0 1 0 17,6.6A1.5,1.5 0 1 0 14,6.6Z" fill="#d9d5bc"/><path d="M6.4,15A1.3,1.3 0 1 0 9,15A1.3,1.3 0 1 0 6.4,15Z" fill="#d9d5bc"/></symbol><symbol id="cloud" viewBox="0 0 24 14"><path d="M2,9A4.5,4.5 0 1 0 11,9A4.5,4.5 0 1 0 2,9Z"/><path d="M6,6.5A5.5,5.5 0 1 0 17,6.5A5.5,5.5 0 1 0 6,6.5Z"/><path d="M12.5,9A4.5,4.5 0 1 0 21.5,9A4.5,4.5 0 1 0 12.5,9Z"/><path d="M6.5,9h10v4.5h-10z"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12,1L14.2,9.8L23,12L14.2,14.2L12,23L9.8,14.2L1,12L9.8,9.8Z" fill="#fff6c8"/></symbol></defs>
+  <div class="play"><svg class="scene" viewBox="0 0 240 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><symbol id="tree" viewBox="0 0 24 36"><path d="M10.4,22h3.2v14h-3.2z" fill="#7a4b24"/><path d="M12.6,22h1v14h-1z" fill="#5e3818"/><path d="M3,10A9,9 0 1 0 21,10A9,9 0 1 0 3,10Z" fill="#3f9e3c"/><path d="M0.5,17A6.5,6.5 0 1 0 13.5,17A6.5,6.5 0 1 0 0.5,17Z" fill="#3f9e3c"/><path d="M10.5,17A6.5,6.5 0 1 0 23.5,17A6.5,6.5 0 1 0 10.5,17Z" fill="#3f9e3c"/><path d="M4.8,8.5A4.8,4.8 0 1 0 14.4,8.5A4.8,4.8 0 1 0 4.8,8.5Z" fill="#63bd55"/><path d="M12,17A3.2,3.2 0 1 0 18.4,17A3.2,3.2 0 1 0 12,17Z" fill="#2f7f2e"/></symbol><symbol id="pine" viewBox="0 0 24 36"><path d="M10.8,29h2.4v7h-2.4z" fill="#7a4b24"/><path d="M12,1L20,13H4Z" fill="#2f7d46"/><path d="M12,8L21.5,21H2.5Z" fill="#2f7d46"/><path d="M12,15L23,30H1Z" fill="#2f7d46"/><path d="M12,1L4,13H12Z" fill="#429b5b"/><path d="M12,8L2.5,21H12Z" fill="#429b5b"/><path d="M12,15L1,30H12Z" fill="#429b5b"/></symbol><symbol id="bush" viewBox="0 0 24 17"><path d="M1,11A6,6 0 1 0 13,11A6,6 0 1 0 1,11Z" fill="#4dae44"/><path d="M6,8A7,7 0 1 0 20,8A7,7 0 1 0 6,8Z" fill="#4dae44"/><path d="M13,12A5,5 0 1 0 23,12A5,5 0 1 0 13,12Z" fill="#4dae44"/><path d="M4,11h17v6h-17z" fill="#4dae44"/><path d="M8.2,6A3,3 0 1 0 14.2,6A3,3 0 1 0 8.2,6Z" fill="#73cf62"/><path d="M4.6,11A1.2,1.2 0 1 0 7,11A1.2,1.2 0 1 0 4.6,11Z M16.4,10A1.2,1.2 0 1 0 18.8,10A1.2,1.2 0 1 0 16.4,10Z" fill="#e2455a"/></symbol><symbol id="flower" viewBox="0 0 20 24"><path d="M9.2,10h1.6v14h-1.6z" fill="#3e9b3a"/><path d="M10.8,18L16,14.2L15,19.4Z" fill="#3e9b3a"/><path d="M7.4,3A2.6,2.6 0 1 0 12.6,3A2.6,2.6 0 1 0 7.4,3Z" fill="#ff6fa5"/><path d="M10.6,5.4A2.6,2.6 0 1 0 15.8,5.4A2.6,2.6 0 1 0 10.6,5.4Z" fill="#ff6fa5"/><path d="M9.4,9.2A2.6,2.6 0 1 0 14.6,9.2A2.6,2.6 0 1 0 9.4,9.2Z" fill="#ff6fa5"/><path d="M5.4,9.2A2.6,2.6 0 1 0 10.6,9.2A2.6,2.6 0 1 0 5.4,9.2Z" fill="#ff6fa5"/><path d="M4.2,5.4A2.6,2.6 0 1 0 9.4,5.4A2.6,2.6 0 1 0 4.2,5.4Z" fill="#ff6fa5"/><path d="M7.8,6.2A2.2,2.2 0 1 0 12.2,6.2A2.2,2.2 0 1 0 7.8,6.2Z" fill="#ffd84d"/></symbol><symbol id="mushroom" viewBox="0 0 24 24"><path d="M9,13h6v10h-6z" fill="#f2e6d0"/><path d="M2,14A10,10 0 0 1 22,14Z" fill="#e04a4a"/><path d="M6,10A2,2 0 1 0 10,10A2,2 0 1 0 6,10Z M12.2,7.4A1.8,1.8 0 1 0 15.8,7.4A1.8,1.8 0 1 0 12.2,7.4Z M16.2,11.6A1.4,1.4 0 1 0 19,11.6A1.4,1.4 0 1 0 16.2,11.6Z" fill="#ffffff"/></symbol><symbol id="rock" viewBox="0 0 24 16"><path d="M1,15L3,8L8,3L16,2L21,7L23,15Z" fill="#868993"/><path d="M3,8L8,3L16,2L11,9Z" fill="#a9acb6"/><path d="M11,9L21,7L23,15H11Z" fill="#6d7079"/></symbol><symbol id="player" viewBox="0 0 24 24"><path d="M1,1h22v22h-22z" fill="#f2b84b"/><path d="M1,1h22v5h-22z" fill="#ffd76a"/><path d="M1,19h22v4h-22z" fill="#c98a1e"/><path d="M1.8,1.8h20.4v20.4h-20.4z" fill="none" stroke="#8a5a10" stroke-width="1.6"/><path d="M12.5,8h3.2v5.2h-3.2z M18,8h3.2v5.2h-3.2z" fill="#222222"/><path d="M14.4,8.6h1.3v1.8h-1.3z M19.9,8.6h1.3v1.8h-1.3z" fill="#ffffff"/><path d="M13,16.2h8v1.7h-8z" fill="#222222"/></symbol><symbol id="gem" viewBox="0 0 24 24"><path d="M12,2L21,9L12,22L3,9Z" fill="#3fd0f0"/><path d="M12,2L21,9H3Z" fill="#8debff"/><path d="M3,9L12,22L8.5,9Z" fill="#28a9d6"/><path d="M21,9L12,22L15.5,9Z" fill="#1e8dbb"/><path d="M12,2L21,9L12,22L3,9Z" fill="none" stroke="#0e6a8f" stroke-width="1"/></symbol><symbol id="sun" viewBox="0 0 24 24"><path d="M11,1.2h2v3h-2z M11,19.8h2v3h-2z M1.2,11h3v2h-3z M19.8,11h3v2h-3z" fill="#ffe066"/><path d="M18.4,3.8L20.2,5.6L18.4,7.4L16.6,5.6Z M18.4,16.6L20.2,18.4L18.4,20.2L16.6,18.4Z M5.6,16.6L7.4,18.4L5.6,20.2L3.8,18.4Z M5.6,3.8L7.4,5.6L5.6,7.4L3.8,5.6Z" fill="#ffe066"/><path d="M6,12A6,6 0 1 0 18,12A6,6 0 1 0 6,12Z" fill="#ffd23f"/><path d="M7.8,12A4.2,4.2 0 1 0 16.2,12A4.2,4.2 0 1 0 7.8,12Z" fill="#fff3b0"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M1.5,12A10.5,10.5 0 1 0 22.5,12A10.5,10.5 0 1 0 1.5,12Z" fill="#c9d6ff" fill-opacity="0.2"/><path d="M3.5,12A8.5,8.5 0 1 0 20.5,12A8.5,8.5 0 1 0 3.5,12Z" fill="#f4f1de"/><path d="M7,9A2.2,2.2 0 1 0 11.4,9A2.2,2.2 0 1 0 7,9Z" fill="#d9d5bc"/><path d="M12.6,15.4A3,3 0 1 0 18.6,15.4A3,3 0 1 0 12.6,15.4Z" fill="#d9d5bc"/><path d="M14,6.6A1.5,1.5 0 1 0 17,6.6A1.5,1.5 0 1 0 14,6.6Z" fill="#d9d5bc"/><path d="M6.4,15A1.3,1.3 0 1 0 9,15A1.3,1.3 0 1 0 6.4,15Z" fill="#d9d5bc"/></symbol><symbol id="cloud" viewBox="0 0 24 14"><path d="M2,9A4.5,4.5 0 1 0 11,9A4.5,4.5 0 1 0 2,9Z"/><path d="M6,6.5A5.5,5.5 0 1 0 17,6.5A5.5,5.5 0 1 0 6,6.5Z"/><path d="M12.5,9A4.5,4.5 0 1 0 21.5,9A4.5,4.5 0 1 0 12.5,9Z"/><path d="M6.5,9h10v4.5h-10z"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12,1L14.2,9.8L23,12L14.2,14.2L12,23L9.8,14.2L1,12L9.8,9.8Z" fill="#fff6c8"/></symbol></defs>
     <polygon class="far" points="8,16 8,20 13.2,24 17.88,29 23.08,31.5 26.2,28 30.1,23 34,20 34,16"/><polygon class="far" points="196,8 196,12 201.1,17 207.22,22 213,25 218.44,21.5 225.24,16.5 230,12 230,8"/><polygon class="far" points="92,6 92,10 94.4,13 97.6,18 101.2,26 103,24.5 106.4,17 109.6,13.5 112,10 112,6"/>
     <g class="day"><use href="#sun" x="176" y="2" width="16.5" height="16.5"/></g>
     <g class="night"><use href="#moon" x="176" y="2" width="16.5" height="16.5"/><use href="#star" x="18" y="6" width="3" height="3"/><use href="#star" x="58" y="12" width="2.1" height="2.1"/><use href="#star" x="112" y="24" width="2.4" height="2.4"/><use href="#star" x="148" y="5" width="3" height="3"/><use href="#star" x="210" y="26" width="2.1" height="2.1"/><use href="#star" x="82" y="3" width="1.8" height="1.8"/></g>
@@ -43,116 +43,29 @@
     <polygon fill="#8a8a92" points="194,50 194,53 200.48,56 209.12,61 218.84,69 223.7,67.5 232.88,60 241.52,56.5 248,53 248,50"/><polygon fill="#a9a9b3" points="194,50 194,53 200.48,56 209.12,61 218.84,69 209.12,50"/><path fill="#8a5e36" d="M194 49.9h54v3.1h-54z"/><path fill="#6b4a2b" d="M194 52.2h54v0.8h-54z"/><path fill="#5dbb3f" d="M193.5 48.7h55v2.2h-55z"/><path fill="#8bdb5a" d="M193.5 48.7h55v0.7h-55z"/><path fill="#3e8f2b" d="M195.5 50.9h1v1.6h-1z"/><path fill="#3e8f2b" d="M198.6 50.9h1v1.3h-1z"/><path fill="#3e8f2b" d="M201.7 50.9h1v1h-1z"/><path fill="#3e8f2b" d="M204.8 50.9h1v2.9h-1z"/><path fill="#3e8f2b" d="M207.9 50.9h1v2.6h-1z"/><path fill="#3e8f2b" d="M211 50.9h1v2.3h-1z"/><path fill="#3e8f2b" d="M214.1 50.9h1v2h-1z"/><path fill="#3e8f2b" d="M217.2 50.9h1v1.7h-1z"/><path fill="#3e8f2b" d="M220.3 50.9h1v1.4h-1z"/><path fill="#3e8f2b" d="M223.4 50.9h1v1.1h-1z"/><path fill="#3e8f2b" d="M226.5 50.9h1v3h-1z"/><path fill="#3e8f2b" d="M229.6 50.9h1v2.7h-1z"/><path fill="#3e8f2b" d="M232.7 50.9h1v2.4h-1z"/><path fill="#3e8f2b" d="M235.8 50.9h1v2.1h-1z"/><path fill="#3e8f2b" d="M238.9 50.9h1v1.8h-1z"/><path fill="#3e8f2b" d="M242 50.9h1v1.5h-1z"/><path fill="#3e8f2b" d="M245.1 50.9h1v1.2h-1z"/><use href="#bush" x="200.03" y="45.32" width="5.94" height="4.18"/><use href="#tree" x="213.6" y="30.3" width="12.8" height="19.2"/><use href="#flower" x="229.5" y="45.9" width="3" height="3.6"/><use href="#pine" x="234.8" y="36.9" width="8.4" height="12.6"/></g>
     <use href="#gem" x="121" y="21" width="6" height="6"/><use href="#player" x="80" y="40" width="6" height="6"/>
   </svg>
+  <p class="score" id="score" role="status">Tap an island to hop</p></div>
 </div>
-
-<section id="screenshots" class="band"><div class="wrap">
-  <div class="row-head">
-    <h2>What it looks like</h2>
-    <div class="slide" hidden>
-      <button class="icon-btn" type="button" data-slide="-1" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
-      <button class="icon-btn" type="button" data-slide="1" aria-label="More screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
-    </div>
-  </div>
-  <div class="phones" id="phones" tabindex="0" role="group" aria-label="Screenshots">
-    <figure>
-      <img class="shot d" src="assets/screenshots/chat-day.webp" width="600" height="1230" loading="lazy" alt="The chat, with coloured names, the message box, and buttons for the inventory, the player list and the map, light">
-      <img class="shot n" src="assets/screenshots/chat-night.webp" width="600" height="1230" loading="lazy" alt="The chat, with coloured names, the message box, and buttons for the inventory, the player list and the map, dark">
-      <figcaption><b>Chat</b>Talk, tap links and buttons, and send commands. Every rank keeps its colours.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="assets/screenshots/map-3d.webp" width="600" height="1230" loading="lazy" alt="A small island in 3D with a house, trees, a farm and three players">
-      <figcaption><b>Your island in 3D</b>Turn the camera, zoom, and walk around with the joystick.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="assets/screenshots/map.webp" width="600" height="1230" loading="lazy" alt="The flat map: three islands joined by bridges, with players marked on it">
-      <figcaption><b>Map from above</b>The same place seen from the sky, with players and mobs.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/server-day.webp" width="600" height="1230" loading="lazy" alt="The Server tab, with the player count, the ping and the Connect button, light">
-      <img class="shot n" src="assets/screenshots/server-night.webp" width="600" height="1230" loading="lazy" alt="The Server tab, with the player count, the ping and the Connect button, dark">
-      <figcaption><b>Server</b>See who is online and how good your connection is, then connect.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/forums-day.webp" width="600" height="1230" loading="lazy" alt="The list of forum sections, light">
-      <img class="shot n" src="assets/screenshots/forums-night.webp" width="600" height="1230" loading="lazy" alt="The list of forum sections, dark">
-      <figcaption><b>Forums</b>Every section, with its newest thread.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/thread-day.webp" width="600" height="1230" loading="lazy" alt="A forum thread with three posts and their reactions, light">
-      <img class="shot n" src="assets/screenshots/thread-night.webp" width="600" height="1230" loading="lazy" alt="A forum thread with three posts and their reactions, dark">
-      <figcaption><b>Threads</b>Read, react and reply without opening a browser.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/gradient-day.webp" width="600" height="1230" loading="lazy" alt="The gradient maker: a message, and the colours it blends, light">
-      <img class="shot n" src="assets/screenshots/gradient-night.webp" width="600" height="1230" loading="lazy" alt="The gradient maker: a message, and the colours it blends, dark">
-      <figcaption><b>Gradient messages</b>Pick the colours, write the text, send it.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/themes-day.webp" width="600" height="1230" loading="lazy" alt="Choosing an app theme, light">
-      <img class="shot n" src="assets/screenshots/themes-night.webp" width="600" height="1230" loading="lazy" alt="Choosing an app theme, dark">
-      <figcaption><b>Themes</b>Slide through them and see each one before you choose.</figcaption>
-    </figure>
-    <figure>
-      <img class="shot d" src="assets/screenshots/settings-day.webp" width="600" height="1230" loading="lazy" alt="The settings, light">
-      <img class="shot n" src="assets/screenshots/settings-night.webp" width="600" height="1230" loading="lazy" alt="The settings, dark">
-      <figcaption><b>Settings</b>Sorted into groups, and you can search them.</figcaption>
-    </figure>
-  </div>
-  <p class="small">The app in Black &amp; White, its normal theme. The names, messages, island and numbers are examples, and the island is shown without the game's textures. Press the sun or moon at the top to see the other half of the theme.</p>
+<div class="cards">
+<section class="card tour"><div class="wrap">
+  <h2>Look around</h2>
+  <div class="tour-in"><div class="tour-list" role="tablist" aria-label="Parts of the app" aria-orientation="vertical"><button type="button" role="tab" id="t-server" aria-controls="p-server" aria-selected="true" tabindex="0"><b>Join</b><span>See who is online, then press Connect. Up to three accounts at once.</span></button><button type="button" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1"><b>Chat</b><span>Colours, links and clickable buttons, like on a computer.</span></button><button type="button" role="tab" id="t-map-3d" aria-controls="p-map-3d" aria-selected="false" tabindex="-1"><b>3D view</b><span>Your island in 3D. Turn the camera and walk around.</span></button><button type="button" role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1"><b>Map</b><span>The same place from above, with players and mobs.</span></button><button type="button" role="tab" id="t-thread" aria-controls="p-thread" aria-selected="false" tabindex="-1"><b>Forums</b><span>Read, react and reply without a browser.</span></button><button type="button" role="tab" id="t-gradient" aria-controls="p-gradient" aria-selected="false" tabindex="-1"><b>Gradients</b><span>Colourful messages in a few taps.</span></button><button type="button" role="tab" id="t-themes" aria-controls="p-themes" aria-selected="false" tabindex="-1"><b>Themes</b><span>Pick one, or make your own.</span></button></div><div class="screen"><div role="tabpanel" id="p-server" aria-labelledby="t-server"><img class="shot d" src="assets/screenshots/server-day.webp" width="600" height="1230" alt="The Server tab with the Connect button, light"><img class="shot n" src="assets/screenshots/server-night.webp" width="600" height="1230" alt="The Server tab with the Connect button, dark"></div><div role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden><img class="shot d" src="assets/screenshots/chat-day.webp" width="600" height="1230" alt="The game chat, light"><img class="shot n" src="assets/screenshots/chat-night.webp" width="600" height="1230" alt="The game chat, dark"></div><div role="tabpanel" id="p-map-3d" aria-labelledby="t-map-3d" hidden><img class="shot" src="assets/screenshots/map-3d.webp" width="600" height="1230" alt="A small island in 3D"></div><div role="tabpanel" id="p-map" aria-labelledby="t-map" hidden><img class="shot" src="assets/screenshots/map.webp" width="600" height="1230" alt="The flat map of three islands"></div><div role="tabpanel" id="p-thread" aria-labelledby="t-thread" hidden><img class="shot d" src="assets/screenshots/thread-day.webp" width="600" height="1230" alt="A forum thread, light"><img class="shot n" src="assets/screenshots/thread-night.webp" width="600" height="1230" alt="A forum thread, dark"></div><div role="tabpanel" id="p-gradient" aria-labelledby="t-gradient" hidden><img class="shot d" src="assets/screenshots/gradient-day.webp" width="600" height="1230" alt="The gradient maker, light"><img class="shot n" src="assets/screenshots/gradient-night.webp" width="600" height="1230" alt="The gradient maker, dark"></div><div role="tabpanel" id="p-themes" aria-labelledby="t-themes" hidden><img class="shot d" src="assets/screenshots/themes-day.webp" width="600" height="1230" alt="Choosing a theme, light"><img class="shot n" src="assets/screenshots/themes-night.webp" width="600" height="1230" alt="Choosing a theme, dark"></div></div></div>
 </div></section>
-
-<section id="features"><div class="wrap">
-  <h2>In the game</h2>
-  <div class="list">
-    <div><h3>Chat</h3><p>Colours, links, hover text and clickable buttons work as they do on a computer. Add timestamps, chat tabs, search and alerts for your name.</p></div>
-    <div><h3>Your island on a map</h3><p>See it from above, or in 3D with real textured blocks, players, name tags and mobs. Walk around from either view.</p></div>
-    <div><h3>Inventory and menus</h3><p>Your items, chests, crafting tables, anvils and more, laid out like the game's own. Pick a recipe and the items go in for you.</p></div>
-    <div><h3>Health, food and XP</h3><p>Hearts, hunger and the experience bar stay in view. Boss bars show too, and you can rename them.</p></div>
-    <div><h3>Java or Bedrock</h3><p>Join as any Java Edition version from 1.8 to 26.4.1, or turn on Bedrock mode and join as Bedrock Edition with your gamertag.</p></div>
-    <div><h3>Player list</h3><p>Everyone online with their rank, face and ping, in the game's own order. The server's speed and your ping sit at the top.</p></div>
-    <div><h3>LifeGuard</h3><p>Watches for falls, low health and hunger, and runs your safe command when you're in trouble.</p></div>
-    <div><h3>Staying connected</h3><p>The app keeps you online while you use other apps, reconnects after a drop, and notifies you about messages and mentions.</p></div>
+<section class="card band"><div class="wrap">
+  <h2>Try a gradient message</h2>
+  <div class="grad">
+    <div class="grad-out" id="grad-out" aria-live="off"></div>
+    <div class="grad-in"><label>Text<input id="grad-text" maxlength="60" value="Hello Skyblock!"></label><label>From<input id="grad-a" type="color" value="#ff5555"></label><label>To<input id="grad-b" type="color" value="#5555ff"></label></div>
+    <div class="grad-do"><button class="btn small" type="button" id="grad-copy">Copy for the game</button><button class="btn small plain" type="button" id="grad-random">Random colours</button><span id="grad-note" role="status"></span></div>
   </div>
 </div></section>
-
-<section class="band"><div class="wrap">
-  <h2>The rest of Skyblock, one tab away</h2>
-  <div class="tabs">
-    <div><img src="assets/tabs/forums.svg" alt=""><h3>Forums</h3><p>Threads, reactions, profiles, alerts and conversations, drawn by the app instead of a web page.</p></div>
-    <div><img src="assets/tabs/wiki.svg" alt=""><h3>Wiki</h3><p>The Skyblock wiki with search, editing, uploads and a dark mode.</p></div>
-    <div><img src="assets/tabs/islands.svg" alt=""><h3>Islands</h3><p>islands.skyblock.net inside the app. Type <code>/link</code> in the game and it opens here.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Make it yours</h2>
-  <div class="list">
-    <div><h3>Themes</h3><p>Black &amp; White follows your phone. There's also liquid glass, live backgrounds that change with the time or weather, and a creator for your own. Share a theme as a QR code.</p></div>
-    <div><h3>Plugins</h3><p>Small JSON files that add buttons, chat tabs, alerts, HUD lines and timers. No coding needed.</p></div>
-    <div><h3>Resource packs</h3><p>Add your own Java Edition packs to change how blocks, items, hearts and food look, in menus and in 3D.</p></div>
-    <div><h3>Userscripts</h3><p>Change how the wiki and forum pages look and work in the browser view. Edit the ones you have, or add more from a file or a link.</p></div>
-    <div><h3>Gradient messages</h3><p>Pick the colours, write the text, send it. Your favourite colours and formats are saved.</p></div>
-    <div><h3>Easier to read</h3><p>Text size, bold and outlined text, a dyslexia-friendly font, colour-blind filters and TalkBack labels.</p></div>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>No internet? Play Sky Hop</h2>
-  <p>A little game built into the app. Hop from island to island, collect gems, and mind the spikes and storm clouds. It turns to night when your theme is dark.</p>
-  <img class="shot d" src="assets/screenshots/sky-hop-day.webp" width="1360" height="560" loading="lazy" alt="Sky Hop by day: a yellow block jumping between floating islands with trees">
-  <img class="shot n" src="assets/screenshots/sky-hop-night.webp" width="1360" height="560" loading="lazy" alt="Sky Hop at night: a yellow block jumping between floating islands under the moon">
-</div></section>
-
-<section id="faq"><div class="wrap">
+<section class="card" id="faq"><div class="wrap">
   <h2>Questions</h2>
-  <details><summary>Is it free?</summary><p>Yes. There is nothing to pay for in the app.</p></details>
-  <details><summary>Is it allowed on skyblock.net?</summary><p>It joins like a normal Minecraft client, with your own account, and gives you no advantage. Features that send messages for you (auto-reply, timers) are off until you turn them on. Check the server's rules before you do.</p></details>
-  <details><summary>Do I need Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></details>
-  <details><summary>Which Minecraft versions can I join with?</summary><p>Java Edition 1.8 to 26.4.1: choose one in Settings › Minecraft › Game Version. Bedrock mode is on the same page, and uses the newest version the server speaks. The map, the 3D view, walking and crafting menus don't work in Bedrock mode yet.</p></details>
-  <details><summary>Is my password safe?</summary><p>The app never sees it. You sign in on Microsoft's page, and the app keeps only an encrypted sign-in token.</p></details>
-  <details><summary>How do I update it?</summary><p>In the app: Settings › About › Updates. You can also download any version <a href="versions.html">from this site</a>.</p></details>
-  <details><summary>Is there an iPhone version?</summary><p>Yes, as a test file on the <a href="versions.html#ios">Versions</a> page. You put it on the iPhone with AltStore or Sideloadly (see the <a href="guide.html#iphone">setup guide</a>). It hasn't been tried on a real iPhone yet, so expect problems.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, all of it.</p></details>
+  <details><summary>Do I need Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns it, on Microsoft's own page.</p></details>
+  <details><summary>Which versions can it join?</summary><p>Java Edition 1.8 to 26.4.1. On Android there's also Bedrock mode, without the map and 3D view for now.</p></details>
+  <details><summary>How do I install it on iPhone?</summary><p>With AltStore, Sideloadly or TrollStore: see the <a href="guide.html#iphone">guide</a>. It hasn't been tried on a real iPhone yet.</p></details>
 </div></section>
+</div>
 </main>
 <footer><div class="wrap">
   <div>© <span id="year">2026</span> Skyblock Client. Not affiliated with skyblock.net, Mojang or Microsoft.</div>

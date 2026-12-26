@@ -8,7 +8,7 @@ A small static website for the app. It's plain HTML and CSS with one small scrip
 - **`privacy.html`**: what the app does with data
 - **`404.html`**: the "not found" page
 
-It works on phones and computers, and has a light / dark button where the sun turns into a moon. The look is flat colours only, with no gradients.
+It works on phones and computers, and has a light / dark button where the sun turns into a moon. It comes in two styles, Smooth (like skyblock.net) and Fast (ours), with a switch in the top bar.
 
 To see how it works and how to change things, read **EDITING.md**.
 
@@ -16,7 +16,7 @@ To see how it works and how to change things, read **EDITING.md**.
 | File | What it is |
 |---|---|
 | `index.html`, `versions.html`, `guide.html`, `privacy.html`, `404.html` | The pages |
-| `style.css` | The whole look: flat colours, all set at the top (`--grass` is the button colour) |
+| `style.css` | The whole look: flat colours, all set at the top (`--btn` is the button colour) |
 | `script.js` | The light / dark button, the phone menu, and the downloads (`CONFIG` at the top) |
 | `assets/logo.svg` | The logo and the browser-tab icon |
 | `assets/downloads/` | The app files people download (step 1), and `versions.json` with their dates and what's new |

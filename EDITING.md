@@ -10,17 +10,20 @@ For putting it online, see **SETUP.md**.
 A static website: plain HTML and CSS with one small script. No build step, no frameworks, nothing to install. You edit a file, upload it, and it's live.
 
 ### The pages
-- **`index.html`** is the home page: the title, the Download button and the islands (`.hero`), what the app does (`#features`), the tabs, Sky Hop and the questions (`#faq`).
+- **`index.html`** is the home page: the two Download buttons and the islands (`.hero`), the tour of the app (`.tour`), the gradient maker (`.grad`) and the questions (`#faq`).
+- **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod.
 - **`versions.html`** is the list of versions. The rows are made by `script.js`.
 - **`guide.html`** (setup guide), **`privacy.html`** and **`404.html`** ("not found") are text pages.
-- **Every page has the same top bar and footer, written out in each file.** There is no build step to share them, so when you change a menu link or the footer, change it in all five pages.
+- **Every page has the same top bar and footer, written out in each file.** When you change a menu link or the footer, change it in all six pages.
 
 ### The look
-- **`style.css` is the whole look, and it is flat on purpose:** solid colours only, no gradients and no blur. The colours come from the app's little game: sky, grass, dirt.
-- **Two fonts, both the app's own:** Monocraft for headings, Open Sans for the rest. They are in `assets/fonts/`, so nothing is loaded from another site.
-- **Every colour is a variable at the top of the file.** The dark colours are in `:root`; the light ones are in `:root[data-theme="light"]` and replace them.
-- **The page's own `data-theme` decides which set is used:** `data-theme="light"` on `<html>` = light, anything else = dark.
-- **The islands on the home page** are one drawing (an SVG inside `index.html`), made from the game's own pictures. By day it has the sun, at night the moon and stars.
+- **Two styles: Smooth and Fast.** Smooth is the normal one and looks like skyblock.net, with its own colours. Fast is ours: pixel headings and green buttons. The switch in the top bar changes `data-look` on `<html>` and remembers it (`localStorage`, key `look`).
+- **Each style has a light and a dark version,** so there are four sets of colours at the top of `style.css`: `:root` (Fast, dark), `:root[data-theme="light"]` (Fast, light), and the same two with `data-look="smooth"`.
+- **What isn't only a colour** (cards, centred title, round buttons) is in the last part of `style.css`, under "Smooth".
+- **To make Fast the normal one:** in the line with `<script>` at the top of every page, change `k||"smooth"` to `k||"fast"`.
+- **Flat on purpose:** solid colours only, no gradients and no blur.
+- **Three fonts:** Monocraft and Open Sans (Fast), Montserrat (Smooth headings). They are in `assets/fonts/`, so nothing is loaded from another site.
+- **The islands on the home page** are one drawing (an SVG inside `index.html`). By day it has the sun, at night the moon and stars. Tapping one makes the player hop there (`script.js`, "the islands").
 
 | Variable | What it colours |
 |---|---|
@@ -29,7 +32,9 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 | `--line` | every line between things |
 | `--text`, `--muted` | normal text, and the softer text under headings |
 | `--link` | links and the keyboard focus ring |
-| `--grass`, `--grass-edge` | the buttons and their darker lower edge |
+| `--btn`, `--btn-edge`, `--btn-over` | the buttons, their edge, and the colour under the mouse |
+| `--nav`, `--on-nav` | the top bar and its text |
+| `--card`, `--foot` | Smooth only: the cards and the footer |
 | `--sky`, `--far`, `--cloud` | the first screen: the sky, the far islands, the clouds |
 | `--shade` | how bright the islands are (dimmed at night) |
 | `--lamp` | the sun and moon in the day / night button |
@@ -44,7 +49,7 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 
 ### The downloads
 1. **`script.js` collects the versions.** It asks GitHub which files are in this repo's `assets/downloads/` folder and adds what `versions.json` in that folder says about them (date, what's new). If the app's own repo is public, the files in its releases are added too. The same version in both becomes one, with the file from the folder.
-2. **The Download button** gets the newest full version's APK, or the newest beta or alpha if there is no full one. Pressing it downloads the file straight away, and a line under it says what to do next.
+2. **The two Download buttons** (`data-download="android"` and `"ios"`) each get the newest full version for that phone. If there is none, the newest Beta or Alpha, and only then a Dev version. Pressing it downloads the file straight away, and a line under it says what to do next.
 3. **`versions.html`** gets one row per version: its name, whether it is a test version, the date, its button on the right with the size, and what's new as a drop-down. The lines the Build APK workflow writes into every release by itself are left out.
 4. **GitHub's answer is kept for 10 minutes** in the browser (`sessionStorage`, keys starting with `github:`), so moving between pages doesn't ask again (GitHub allows 60 questions an hour from one network).
 5. **If nothing can be found,** the button opens the Versions page, and that page says what went wrong.
@@ -52,12 +57,13 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 
 ### The rest of the script
 - **Phone menu:** the ☰ button opens and closes the links on small screens.
-- **Screenshots:** the two arrows (`data-slide`) slide the row in `#phones`, and grey out at its ends.
+- **The tour:** each button in `.tour-list` shows the screen named in its `aria-controls`.
+- **The gradient maker:** colours each letter between the two colours, and copies the text as `#RRGGBB` before each letter.
 - **Footer year:** fills `<span id="year">`.
 
 ### What the site never does
 - **No cookies, no analytics, no trackers, no ads.**
-- **The only things it keeps in the browser:** the day / night choice (`theme`) and the list of versions for 10 minutes (`github:…`).
+- **The only things it keeps in the browser:** the day / night choice (`theme`), the style (`look`) and the list of versions for 10 minutes (`github:…`).
 - **The only place it talks to is GitHub,** for the list of versions and the files.
 
 ---
@@ -75,12 +81,12 @@ What the words in the files mean:
 
 | Word | Meaning |
 |---|---|
-| `<div class="list">…</div>` | a piece of the page; `class` says how it looks |
+| `<div class="grad">…</div>` | a piece of the page; `class` says how it looks |
 | `<a href="guide.html">` | a link |
 | `id="faq"` | a name for one place on the page (so `index.html#faq` can jump to it) |
-| `.list { … }` in `style.css` | the look of everything with `class="list"` |
-| `--grass: #2f7a24;` | a colour: `#` followed by the colour's hex code |
-| `var(--grass)` | "use the colour called `--grass`" |
+| `.grad { … }` in `style.css` | the look of everything with `class="grad"` |
+| `--btn: #2f7a24;` | a colour: `#` followed by the colour's hex code |
+| `var(--btn)` | "use the colour called `--btn`" |
 | `/* text */` or `<!-- text -->` or `// text` | an explanation for people; the browser ignores it |
 
 ---
@@ -94,8 +100,8 @@ What the words in the files mean:
 | `index.html › header.nav` | the top bar: logo, links, the ☰ button and the day / night button |
 | `index.html › .hero` | the title, the Download button (`data-download`) with the version in it (`id="version"`), the line under it (`id="note"`) and the islands (`<svg class="scene">`) |
 | `index.html › #screenshots` | the row of phone screenshots: one `<figure>` each, with a day (`d`) and a night (`n`) picture, a title and a line about it |
-| `index.html › #features` | what the app does in the game: one `<div>` with a heading and a sentence each |
-| `index.html › .tabs` | the Forums, Wiki and Islands tabs, with the app's icons |
+| `index.html › .tour` | the parts of the app: a `<button>` with a name and a sentence, and a picture for each |
+| `mods.html › .mod` | one mod |
 | `index.html › .shot` | the Sky Hop pictures: `d` shows by day, `n` at night |
 | `index.html › #faq` | the questions: one `<details>` each |
 | `index.html › footer` | the copyright line (with `id="year"`), the "not affiliated" line and the links |
@@ -108,8 +114,8 @@ What the words in the files mean:
 | `style.css › .mode` | the day / night button: how the sun turns into the moon |
 | `style.css › .hero, .scene` | the first screen and its islands |
 | `style.css › .btn` | the buttons |
-| `style.css › section, .list, .tabs, .shot, details` | the page sections, the features, the tabs, the pictures and the questions |
-| `style.css › .phones` | the row of phone screenshots (it slides sideways) |
+| `style.css › section, .tour, .grad, .shot, details` | the page sections, the tour, the gradient maker, the pictures and the questions |
+| `style.css › .look` | the Fast / Smooth switch |
 | `style.css › .versions` | the list of versions |
 | `style.css › .doc` | the text pages |
 | `style.css › footer` | the footer |
@@ -132,7 +138,7 @@ What the words in the files mean:
 ## Common edits (copy and adapt)
 
 ### Change the button colour
-In `style.css › :root`, change `--grass` and its darker edge `--grass-edge` (and the `#286a1e` in `.btn:hover`). White text sits on it, so keep it fairly dark.
+In `style.css`, change `--btn`, `--btn-edge` and `--btn-over`, once for each of the four sets of colours at the top. White text sits on it, so keep it fairly dark.
 
 ### Change the dark or light colours
 In `style.css`, `:root` is dark and `:root[data-theme="light"]` is light. Each has the same variables (`--bg`, `--band`, `--line`, `--text`, `--muted`, `--link`, `--sky`…). Change them in pairs, and keep the text colours well apart from the background colours so it stays readable.
@@ -143,10 +149,9 @@ In `style.css`, `:root` is dark and `:root[data-theme="light"]` is light. Each h
 - **Turn the animation off:** delete the three `transition:` parts in `.mode`; it still switches, just instantly.
 
 ### Change a feature, or add one
-In `index.html › #features` (or **Make it yours**), copy one `<div><h3>…</h3><p>…</p></div>` and change the words. They fill the rows by themselves.
+In `index.html › .tour`, copy one `<button role="tab">…</button>` and its `<div role="tabpanel">…</div>`, and give both a new name (`t-name`, `p-name`).
 
 ### Change the tabs or the questions
-- **Tabs:** each `<div><img …><h3>Name</h3><p>What it does</p></div>` in `.tabs` is one.
 - **Questions:** each `<details><summary>Question</summary><p>Answer</p></details>` is one.
 
 ### Add a version
@@ -227,7 +232,7 @@ Keep the folders as they are: the pages find `style.css`, `script.js` and `asset
 
 1. **Change one thing, then look.** Open `index.html` in a browser after each change, in both light and dark (press the button).
 2. **Keep tags balanced.** Every `<div>` needs its `</div>`, every `"` its partner. A missing one can move half the page.
-3. **Don't rename these:** the ids `theme`, `menu`, `version`, `note`, `versions`, `status`, `phones`, `year` and `moon-mask`, and the `data-download` and `data-slide` attributes. `script.js` looks for them by name.
+3. **Don't rename these:** the ids `theme`, `menu`, `links`, `note`, `score`, `versions`, `status`, `kinds`, `year`, everything starting with `grad-` and `moon-mask`, and the `data-download` and `data-look` attributes. `script.js` looks for them by name.
 4. **Keep the one-line `<script>` in every page's `<head>`.** Without it the page flashes the wrong colours when it opens.
 5. **Use the colour variables, not fixed colours** (`var(--text)`, not `#fff`), so both themes stay right. The islands are the one place with fixed colours, on purpose.
 6. **No gradients.** The site is flat on purpose; use a solid colour.

@@ -18,10 +18,11 @@ const CONFIG = {
   // The button switches it, the choice is remembered, and the phone's address-bar colour follows.
   const themeButton = $("theme");
   const bar = document.querySelector('meta[name="theme-color"]');
+  const barColour = () => { bar.content = getComputedStyle(document.querySelector(".nav")).backgroundColor; };
   const showTheme = () => {
     const light = root.dataset.theme === "light", label = "Switch to " + (light ? "dark" : "light") + " mode";
     themeButton.setAttribute("aria-label", label); themeButton.title = label;
-    bar.content = light ? "#ffffff" : "#10172f";
+    barColour();
   };
   showTheme();
   themeButton.addEventListener("click", () => {
@@ -36,21 +37,88 @@ const CONFIG = {
   menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
   links.addEventListener("click", () => openMenu(false));
 
-  // ---- the row of screenshots: the two arrows slide it by about a screenful ----
-  const phones = $("phones");
-  if (phones) {
-    const arrows = document.querySelectorAll("[data-slide]");
-    const showArrows = () => {
-      const end = phones.scrollWidth - phones.clientWidth;
-      arrows[0].disabled = phones.scrollLeft < 4;
-      arrows[1].disabled = phones.scrollLeft > end - 4;
+  // ---- the switch between Fast (our style) and Smooth (skyblock.net's style) (data-look on <html>, remembered like day / night) ----
+  const looks = document.querySelectorAll(".look button");
+  const showLook = () => { looks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.look === root.dataset.look))); barColour(); };
+  looks.forEach(b => b.addEventListener("click", () => {
+    root.dataset.look = b.dataset.look;
+    try { localStorage.setItem("look", b.dataset.look); } catch (e) {}
+    showLook();
+  }));
+  showLook();
+
+  // ---- the tour: each button shows its screen on the phone (the arrow keys work too) ----
+  const parts = [...document.querySelectorAll(".tour-list button")];
+  const showPart = (b, focus) => {
+    for (const p of parts) { const on = p === b; p.setAttribute("aria-selected", String(on)); p.tabIndex = on ? 0 : -1; $(p.getAttribute("aria-controls")).hidden = !on; }
+    if (focus) b.focus();
+  };
+  parts.forEach((b, i) => {
+    b.addEventListener("click", () => showPart(b));
+    b.addEventListener("keydown", e => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); showPart(parts[(i + step + parts.length) % parts.length], true); }
+    });
+  });
+
+  // ---- the islands: tap one and the player hops there; fetch the gem ----
+  const scene = document.querySelector(".hero .scene");
+  if (scene) {
+    // where you can stand on each island: from, to, and how high (in the drawing's own units)
+    const LANDS = [[-4, 36, 51], [58, 110, 47], [136, 170, 41], [196, 244, 50]];
+    const player = scene.querySelector('use[href="#player"]'), gem = scene.querySelector('use[href="#gem"]');
+    const SIZE = 6, calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let x = +player.getAttribute("x"), y = +player.getAttribute("y"), gems = 0, run = 0;
+    const put = (e, a, b) => { e.setAttribute("x", a); e.setAttribute("y", b); };
+    // which part of the drawing can be seen (small screens cut the sides off)
+    const seen = () => { const m = scene.getScreenCTM().inverse(), b = scene.getBoundingClientRect(); return [m.a * b.left + m.e + 4, m.a * b.right + m.e - 10]; };
+    let at = [0, 0];
+    const newGem = () => {
+      const [l, r] = seen(), spots = [];
+      for (const [a, b, top] of LANDS) for (let s = a; s <= b - SIZE; s += 5) if (s > l && s < r && Math.abs(s - x) > 14) spots.push([s, top - 8]);
+      at = spots[Math.floor(Math.random() * spots.length)] || [121, 21]; put(gem, ...at);
     };
-    arrows.forEach(b => b.addEventListener("click", () => phones.scrollBy({ left: b.dataset.slide * phones.clientWidth * 0.8 })));
-    phones.addEventListener("scroll", showArrows, { passive: true });
-    addEventListener("resize", showArrows);
-    arrows[0].parentElement.hidden = false;
-    showArrows();
+    scene.addEventListener("click", e => {
+      const m = scene.getScreenCTM().inverse(), to = m.a * e.clientX + m.e - SIZE / 2;
+      const land = LANDS.map(l => [Math.max(l[0], Math.min(l[1] - SIZE, to)), l[2] - SIZE - 1]).sort((a, b) => Math.abs(a[0] - to) - Math.abs(b[0] - to))[0];
+      const x0 = x, y0 = y, high = 8 + Math.abs(land[0] - x0) / 8, time = calm.matches ? 1 : 260 + Math.abs(land[0] - x0) * 5, start = performance.now(), mine = ++run;
+      const step = now => {
+        if (mine !== run) return;
+        const k = Math.min(1, (now - start) / time);
+        x = x0 + (land[0] - x0) * k; y = y0 + (land[1] - y0) * k - high * 4 * k * (1 - k); put(player, x, y);
+        if (Math.abs(x - at[0]) < 5 && Math.abs(y - at[1]) < 7) { gems++; $("score").textContent = gems + (gems === 1 ? " gem" : " gems"); newGem(); }
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    newGem();
   }
+
+  // ---- the gradient maker: the colours of the letters go from one to the other ----
+  if ($("grad-out")) {
+    const text = $("grad-text"), a = $("grad-a"), b = $("grad-b"), out = $("grad-out"), said = $("grad-note");
+    const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+    const colours = () => { const s = [...text.value], p = rgb(a.value), q = rgb(b.value);
+      return s.map((c, i) => [c, "#" + p.map((v, n) => Math.round(v + (q[n] - v) * (s.length > 1 ? i / (s.length - 1) : 0)).toString(16).padStart(2, "0")).join("").toUpperCase()]); };
+    const draw = () => { said.textContent = ""; out.replaceChildren(...colours().map(([c, h]) => { const s = make("span", "", c); s.style.color = h; return s; })); };
+    [text, a, b].forEach(e => e.addEventListener("input", draw));
+    $("grad-random").addEventListener("click", () => {
+      for (const e of [a, b]) e.value = "#" + [0, 0, 0].map(() => (70 + Math.floor(Math.random() * 186)).toString(16)).join("");
+      draw();
+    });
+    $("grad-copy").addEventListener("click", () => {
+      const words = colours().map(([c, h]) => (c === " " ? c : h + c)).join("");
+      (navigator.clipboard ? navigator.clipboard.writeText(words) : Promise.reject()).then(() => { said.textContent = "Copied"; }, () => { said.textContent = "Your browser didn't allow copying"; });
+    });
+    draw();
+  }
+
+  // ---- mods.html: before and after, and which screen is compared ----
+  document.querySelectorAll(".compare input").forEach(i => i.addEventListener("input", () => i.parentElement.style.setProperty("--at", i.value + "%")));
+  document.querySelectorAll(".pick").forEach(g => g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const o of g.children) { o.setAttribute("aria-pressed", String(o === b)); $(o.dataset.show).hidden = o !== b; }
+  }));
 
   // ---- the year in the footer ----
   $("year").textContent = new Date().getFullYear();
@@ -130,22 +198,25 @@ const CONFIG = {
 
   const size = f => (f.size ? Math.max(1, Math.round(f.size / 1048576)) + " MB" : "");
   const date = v => (v.date ? new Date(v.date + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : "");
-  const make = (name, cls, text) => { const e = document.createElement(name); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  function make(name, cls, text) { const e = document.createElement(name); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
   // a link that downloads the file straight away, without opening another page
   const aim = (a, f) => { a.href = f.url; a.setAttribute("download", f.name); };
 
-  // the Download buttons: the newest full version for Android, or the newest test version if there is no full one yet.
+  // the Download buttons, one for each phone: the newest full version, or the newest test version if there is no full one yet.
   // Until that is known (or if nothing is found) they open the list of versions.
   const setButtons = list => {
-    const android = list.filter(v => v.files.some(isApk));
-    const v = android.find(x => !isTest(x)) || android.find(x => x.type !== "dev") || android[0];
-    if (!v) return;
-    const f = v.files.find(isApk);
-    document.querySelectorAll("[data-download]").forEach(a => aim(a, f));
-    const about = $("version"), note = $("note");
-    if (about) about.textContent = [v.tag, size(f), "Android 8.0 or newer"].filter(Boolean).join(", ");
-    if (note) document.querySelector(".hero [data-download]").addEventListener("click", () => { note.textContent = "The download has started. When it's done, open the file to install it."; });
+    for (const p of Object.keys(PHONES)) {
+      const mine = list.filter(v => has(v, p)), v = mine.find(x => !isTest(x)) || mine.find(x => x.type !== "dev") || mine[0];
+      if (!v) continue;
+      const f = v.files.find(PHONES[p][1]);
+      document.querySelectorAll('[data-download="' + p + '"]').forEach(a => {
+        aim(a, f);
+        const about = a.querySelector("small"); if (!about) return;
+        about.textContent = [v.tag.replace(/-(alpha|beta|dev|hotfix)\b/gi, ""), isTest(v) ? KINDS[v.type][0] : "", size(f)].filter(Boolean).join(", ");
+        a.addEventListener("click", () => { $("note").textContent = p === "ios" ? "Download started. It goes on the iPhone with AltStore or Sideloadly." : "Download started. Open the file to install it."; });
+      });
+    }
   };
 
   // a tag that looks like the ping in the app: a tinted pill, with signal bars for the kinds
