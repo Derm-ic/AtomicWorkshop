@@ -1,9 +1,27 @@
 [
   {
+    "file": "SkyblockClient-v0.2.2.75-beta.apk",
+    "date": "2026-12-26",
+    "size": 15053141,
+    "tags": [
+      "Dev"
+    ],
+    "notes": "Play with up to three accounts at the same time.",
+    "changes": [
+      "Up to 3 accounts connected at once: pick another account on the Server tab while you're connected and tap \"Connect as …\".",
+      "Hold \"Return to game\" to choose which account to go back to, or to connect another one.",
+      "Each account keeps its own chat, inventory and scoreboard, and LifeGuard, Anti-AFK and auto-reply keep working for the ones in the background.",
+      "The game version and Bedrock mode are locked while you're connecting or connected, so all accounts play the same edition.",
+      "The notification lists all connected accounts, and its button disconnects them all."
+    ]
+  },
+  {
     "file": "SkyblockClient-v0.2.2.74-beta.apk",
     "date": "2026-12-26",
     "size": 15036745,
-    "tags": ["Dev"],
+    "tags": [
+      "Dev"
+    ],
     "notes": "Search for members, reconnect right away, and clear error codes for Bedrock mode.",
     "changes": [
       "Forum search finds members by name, with their pictures. Results open the member's profile at the right post.",
@@ -19,7 +37,9 @@
     "file": "SkyblockClient-v0.2.2.73-beta.apk",
     "date": "2026-12-26",
     "size": 15003977,
-    "tags": ["Dev"],
+    "tags": [
+      "Dev"
+    ],
     "notes": "The app now runs on its own Minecraft library, AtomicProtocolLib, and joins every version up to 26.4.1.",
     "changes": [
       "Join as any Java Edition version from 1.8 to 26.4.1. New: 26.2, 26.3, 26.4 and 26.4.1.",
@@ -32,13 +52,17 @@
     "file": "SkyblockClient-v0.2.2.73-beta.ipa",
     "date": "2026-12-26",
     "size": 18341806,
-    "tags": ["Dev"]
+    "tags": [
+      "Dev"
+    ]
   },
   {
     "file": "SkyblockClient-v0.2.2.72-beta.apk",
     "date": "2026-12-26",
     "size": 19070494,
-    "tags": ["Beta"],
+    "tags": [
+      "Beta"
+    ],
     "notes": "The texts you see while waiting for a forum page or Tab completions now glimmer.",
     "changes": [
       "\"Getting this page ready…\" on forum pages and \"Asking the server…\" for Tab completions glimmer while you wait. They stay plain with Reduce motion on."
@@ -60,7 +84,10 @@
     "date": "2026-12-26",
     "size": 18929931,
     "notes": "Bedrock mode uses its own address and shows your gamertag.",
-    "tags": ["Beta", "Hotfix"],
+    "tags": [
+      "Beta",
+      "Hotfix"
+    ],
     "changes": [
       "Bedrock mode only connects to bedrock.skyblock.net, port 19132.",
       "Your account shows your Xbox gamertag in Bedrock mode, like .Name."
