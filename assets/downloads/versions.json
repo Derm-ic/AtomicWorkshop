@@ -1,5 +1,21 @@
 [
   {
+    "file": "SkyblockClient-v0.2.2.74-beta.apk",
+    "date": "2026-12-26",
+    "size": 15036745,
+    "tags": ["Dev"],
+    "notes": "Search for members, reconnect right away, and clear error codes for Bedrock mode.",
+    "changes": [
+      "Forum search finds members by name, with their pictures. Results open the member's profile at the right post.",
+      "Profile pictures show in search results and in the list of who reacted.",
+      "Forum pictures load faster and stay on your phone, so they aren't downloaded again each time.",
+      "Thread lists show the tag in front of the thread's name, and the pin on the right.",
+      "\"Reconnect now\" skips the wait after a disconnect, and the Reconnect button is readable in every theme.",
+      "Bedrock mode has eight new error codes (23 to 30) that say what went wrong and what to try. It never uses preview versions.",
+      "Texts you see while waiting shine, and pictures in spoilers say \"Fetching…\" while they load."
+    ]
+  },
+  {
     "file": "SkyblockClient-v0.2.2.73-beta.apk",
     "date": "2026-12-26",
     "size": 15003977,
