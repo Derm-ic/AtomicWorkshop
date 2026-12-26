@@ -1,5 +1,20 @@
 [
   {
+    "file": "SkyblockClient-v2.3-dev.apk",
+    "date": "2026-12-26",
+    "size": 11627349,
+    "tags": [
+      "Dev"
+    ],
+    "notes": "Bedrock mode connects again, in the way new Bedrock versions do.",
+    "changes": [
+      "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
+      "New Bedrock versions work without an app update: the app looks them up by itself.",
+      "Clearer error texts when a Bedrock connection doesn't work.",
+      "The app is about 3 MB smaller."
+    ]
+  },
+  {
     "file": "SkyblockClient-v0.2.2.75-beta.apk",
     "date": "2026-12-26",
     "size": 15053141,
