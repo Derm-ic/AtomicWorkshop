@@ -2,9 +2,9 @@
   "format": 1,
   "id": "skyblock",
   "name": "Skyblock",
-  "version": "2.0",
+  "version": "2.1",
   "author": "lucienmc, Atomic",
-  "description": "Skyblock.net's chat: who wrote a line and their rank, DMs, Local chat, which of its servers you are on, and filters for votes, raffles and events.",
+  "description": "Skyblock.net's chat: names, ranks, DMs, its servers, and filters for votes, raffles and events.",
   "servers": [
     "skyblock.net"
   ],
@@ -31,6 +31,33 @@
         "^\\[(SBRaffle|Skyblock|SkyBlock|Vote|MobArena|SkyWars|Broadcast|Alert|Server|Info|Tip|[^\\w\\]]{1,3})\\]"
       ]
     },
+    "tabs": [
+      {
+        "name": "Global Chat [G]",
+        "match": [
+          "^\\[G\\]",
+          "^(\\[[^\\]]*\\] ?)*[A-Za-z0-9_]{3,16} ?[:»>]"
+        ],
+        "exclude": [
+          "^\\[(C|Coop|L|Local|Skyblock|SkyBlock|Server|✏️|✏|Broadcast|Alert|!)\\]",
+          "^\\[[^\\]]* -> [^\\]]*\\]"
+        ],
+        "switch": "global"
+      },
+      {
+        "name": "Local Chat [L]",
+        "match": [
+          "^\\[(L|Local)\\]"
+        ],
+        "switch": "local"
+      },
+      {
+        "name": "Coop Chat [C]",
+        "match": [
+          "^\\[(C|Coop)\\]"
+        ]
+      }
+    ],
     "servers": {
       "url": "https://api.skyblock.net/gamemode/{server}",
       "names": [

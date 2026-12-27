@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0f1012">
 <script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -25,7 +25,7 @@
 <main>
 <div class="top"><h1>Modules</h1><p>Change Atomic Chat UI with a small text file: a look for one server, your own tabs, buttons and alerts.</p></div>
 <div class="page manual">
-<nav class="jump card" aria-label="On this page"><div><b>On this page</b><a href="#add">Add a module</a><a href="#make">Make your own</a><a href="#look">Colours and shape</a><a href="#list">Player list</a><a href="#chat">Tabs, buttons, alerts</a><a href="#auto">Things sent by themselves</a><a href="#server">A server's chat</a><a href="#patterns">Patterns</a><a href="#help">If it doesn't work</a></div></nav>
+<nav class="jump card" aria-label="On this page"><div><b>On this page</b><a href="#add">Add a module</a><a href="#make">Make your own</a><a href="#look">Colours and shape</a><a href="#list">Player list</a><a href="#menu">Player menu</a><a href="#chat">Tabs, buttons, alerts</a><a href="#auto">Things sent by themselves</a><a href="#server">A server's chat</a><a href="#patterns">Patterns</a><a href="#help">If it doesn't work</a></div></nav>
 <div class="parts">
 <section class="card" id="add"><div>
   <h2>Add a module</h2>
@@ -72,9 +72,27 @@
 }</code></pre></div>
   <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>false</code>: Minecraft's own list</td></tr><tr><td><code>title</code></td><td>The first line. <code>{count}</code> is how many players are on</td></tr><tr><td><code>header</code> <code>footer</code></td><td><code>true</code>, <code>false</code>, or your own text with <code>&amp;</code> colours</td></tr><tr><td><code>heads</code> <code>tps</code> <code>yourPing</code></td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>ping</code></td><td><code>both</code>, <code>bars</code>, <code>number</code> or <code>none</code></td></tr><tr><td><code>you</code> <code>youColor</code></td><td>Whether your own row stands out, and its colour</td></tr><tr><td><code>rows</code></td><td>Players in one column, 5 to 60</td></tr><tr><td><code>sort</code></td><td><code>server</code>, <code>name</code> or <code>ping</code></td></tr><tr><td><code>hide</code></td><td>Players to leave out (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>groups</code></td><td>Groups for the list beside the chat</td></tr></tbody></table></div>
 </div></section>
+<section class="card" id="menu"><div>
+  <h2>Player menu</h2>
+  <p>What opens on a right-click on a player.</p>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"playerMenu"</b>: {
+  <b>"title"</b>: <i>"{name}"</i>,
+  <b>"order"</b>: [<i>"message"</i>, <i>"profile"</i>, <i>"Trade"</i>, <i>"-"</i>, <i>"copy"</i>, <i>"favorite"</i>, <i>"mute"</i>],
+  <b>"items"</b>: {
+    <b>"message"</b>: { <b>"label"</b>: <i>"Whisper"</i>, <b>"color"</b>: <i>"#7C6CF0"</i> }
+  },
+  <b>"background"</b>: <i>"#101418"</i>
+},
+<b>"buttons"</b>: [
+  { <b>"label"</b>: <i>"Trade"</i>, <b>"place"</b>: <i>"player"</i>, <b>"command"</b>: <i>"/trade {player}"</i>, <b>"icon"</b>: <i>"$"</i>, <b>"color"</b>: <i>"#4CC460"</i> }
+]</code></pre></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>order</code></td><td>The items from the top. A button by its <code>label</code>, <code>"-"</code> for a line</td></tr><tr><td><code>items</code></td><td>A new <code>label</code>, <code>icon</code> or <code>color</code> for <code>profile</code>, <code>message</code>, <code>copy</code>, <code>favorite</code> or <code>mute</code></td></tr><tr><td><code>title</code></td><td>The first line. <code>{name}</code> is the player</td></tr><tr><td><code>background</code> <code>line</code> <code>text</code></td><td>Colours</td></tr></tbody></table></div>
+  <p>The five items of the mod are always there: one you leave out of <code>order</code> comes at the end.</p>
+</div></section>
 <section class="card" id="chat"><div>
   <h2>Tabs, buttons, alerts</h2>
   <h3>Tabs over the chat</h3>
+  <p>They come after All chat, Messages, Server and Spam, which are always there.</p>
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"chatTabs"</b>: [[
   { <b>"name"</b>: <i>"All"</i>, <b>"all"</b>: true },
   { <b>"name"</b>: <i>"Trades"</i>, <b>"match"</b>: [<i>"(?i)selling|buying|trade"</i>] }
@@ -86,7 +104,7 @@
 ],
 <b>"quickActions"</b>: [<i>"/is"</i>, <i>"/spawn"</i>],
 <b>"aliases"</b>: { <b>"/h"</b>: <i>"/is home"</i> }</code></pre></div>
-  <p><code>place</code>: <code>player</code> is a player's right-click menu, <code>chat</code> and <code>quick</code> are under Quick actions. Use <code>fill</code> instead of <code>command</code> to only type it.</p>
+  <p><code>place</code>: <code>player</code> is a player's right-click menu, <code>chat</code> and <code>quick</code> are in the menu of the ⚡ button beside the message box. Use <code>fill</code> instead of <code>command</code> to only type it.</p>
   <h3>Alerts, colours, hiding</h3>
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"alerts"</b>: [{ <b>"text"</b>: <i>"trade"</i>, <b>"title"</b>: <i>"Someone wants to trade"</i> }],
 <b>"highlights"</b>: [{ <b>"text"</b>: <i>"beacon"</i>, <b>"color"</b>: <i>"#667C6CF0"</i> }],
@@ -111,9 +129,12 @@
     <b>"dm"</b>: <i>"^From (?&lt;name&gt;\\w+): (?&lt;message&gt;.*)$"</i>,
     <b>"line"</b>: <i>"^(?&lt;rank&gt;\\[\\w+\\] )?(?&lt;name&gt;\\w+): (?&lt;message&gt;.*)$"</i>
   },
+  <b>"tabs"</b>: [
+    { <b>"name"</b>: <i>"Local"</i>, <b>"match"</b>: [<i>"^\\[Local\\]"</i>], <b>"switch"</b>: <i>"local"</i> }
+  ],
   <b>"commands"</b>: { <b>"dm"</b>: <i>"msg {name} "</i>, <b>"reply"</b>: <i>"r "</i> }
 }</code></pre></div>
-  <p><code>sent</code> is a message you sent, <code>dm</code> one you got, <code>line</code> normal chat. Each needs the parts <code>name</code> and <code>message</code>; <code>rank</code> is optional. <a href="assets/mods/skyblock.json" download>skyblock.json</a> is a full example.</p>
+  <p><code>sent</code> is a message you sent, <code>dm</code> one you got, <code>line</code> normal chat. Each needs the parts <code>name</code> and <code>message</code>; <code>rank</code> is optional. <code>tabs</code> are the server's own channels; <code>switch</code> is the command that is sent when you open one, so that you write there. <a href="assets/mods/skyblock.json" download>skyblock.json</a> is a full example.</p>
 </div></section>
 <section class="card" id="patterns"><div>
   <h2>Patterns</h2>
@@ -123,7 +144,7 @@
 <section class="card" id="help"><div>
   <h2>If it doesn't work</h2>
   <ul>
-    <li>It isn't in the list: the Modules page says which file was left out and why. Usually a comma or a quote is missing.</li>
+    <li>It isn't in the list: the Modules page says under <b>Couldn't be read</b> which file was left out and why. Usually a comma or a quote is missing.</li>
     <li>It's in the list but nothing changes: check the address in <code>servers</code>, and that the switch is on.</li>
     <li>You changed the file: press <b>Reload</b> again.</li>
   </ul>
@@ -133,6 +154,6 @@
 </main>
 <footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
 <dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
