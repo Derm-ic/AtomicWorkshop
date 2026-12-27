@@ -37,15 +37,47 @@ const CONFIG = {
   menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
   links.addEventListener("click", () => openMenu(false));
 
-  // ---- the switch between Fast (our style) and Smooth (skyblock.net's style) (data-look on <html>, remembered like day / night) ----
-  const looks = document.querySelectorAll(".look button");
-  const showLook = () => { looks.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.look === root.dataset.look))); barColour(); };
-  looks.forEach(b => b.addEventListener("click", () => {
-    root.dataset.look = b.dataset.look;
-    try { localStorage.setItem("look", b.dataset.look); } catch (e) {}
-    showLook();
-  }));
-  showLook();
+  // ---- the server's address: press it to copy it ----
+  const ip = $("ip");
+  ip.addEventListener("click", () => {
+    const old = ip.innerHTML, say = t => { ip.textContent = t; setTimeout(() => { ip.innerHTML = old; }, 1300); };
+    (navigator.clipboard ? navigator.clipboard.writeText("skyblock.net") : Promise.reject()).then(() => say("Address copied"), () => say("Couldn't copy it"));
+  });
+
+  // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
+  const PLACES = [
+    ["Download for Android", "versions.html#android", "apk install"], ["Download for iPhone", "versions.html#ios", "ios ipa apple"],
+    ["All versions", "versions.html", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
+    ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
+    ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
+    ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
+    ["Look around the app", "index.html#tour", "screenshots map 3d forums"], ["Gradient maker", "index.html#gradient", "colours message"], ["Questions", "index.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
+  ];
+  const search = $("search"), asked = $("search-text"), found = $("found");
+  let at = 0;
+  const results = () => {
+    const words = asked.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = PLACES.filter(p => words.every(w => p.join(" ").toLowerCase().includes(w)));
+    at = Math.max(0, Math.min(at, hits.length - 1));
+    found.replaceChildren(...hits.map(([name, url], i) => {
+      const li = make("li"), a = make("a", i === at ? "at" : "", name), page = url.split(".")[0];
+      a.href = url; a.append(make("span", "", page === "index" ? "Home" : page[0].toUpperCase() + page.slice(1)));
+      a.addEventListener("click", () => search.close()); li.append(a); return li;
+    }));
+    if (!hits.length) found.append(make("p", "", "Nothing found"));
+  };
+  const openSearch = () => { asked.value = ""; at = 0; results(); search.showModal(); };
+  $("find").addEventListener("click", openSearch);
+  asked.addEventListener("input", () => { at = 0; results(); });
+  asked.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); at += e.key === "ArrowDown" ? 1 : -1; results(); found.querySelector(".at")?.scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter") found.querySelector(".at")?.click();
+  });
+  search.addEventListener("click", e => { if (e.target === search) search.close(); });
+  addEventListener("keydown", e => {
+    const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if ((e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); if (!search.open) openSearch(); }
+  });
 
   // ---- the tour: each button shows its screen on the phone (the arrow keys work too) ----
   const parts = [...document.querySelectorAll(".tour-list button")];
@@ -218,7 +250,7 @@ const CONFIG = {
         aim(a, f);
         const about = a.querySelector("small"); if (!about) return;
         about.textContent = [v.tag.replace(/-(alpha|beta|dev|hotfix)\b/gi, ""), isTest(v) ? KINDS[v.type][0] : "", size(f)].filter(Boolean).join(", ");
-        a.addEventListener("click", () => { $("note").textContent = p === "ios" ? "Download started. It goes on the iPhone with AltStore or Sideloadly." : "Download started. Open the file to install it."; });
+        a.addEventListener("click", () => { if ($("note")) $("note").textContent = p === "ios" ? "Download started. It goes on the iPhone with AltStore or Sideloadly." : "Download started. Open the file to install it."; });
       });
     }
   };
@@ -239,8 +271,10 @@ const CONFIG = {
   const showKinds = (list, failed) => {
     const box = $("kinds");
     if (!box) return showList(list, failed);
-    const asked = location.hash.slice(1).split("+");
-    let now = asked.find(w => KINDS[w]) || "all", phone = asked.find(w => PHONES[w]) || "", only = asked.includes("hotfix");
+    let now, phone, only;
+    const read = () => { const asked = location.hash.slice(1).split("+"); now = asked.find(w => KINDS[w]) || "all"; phone = asked.find(w => PHONES[w]) || ""; only = asked.includes("hotfix"); };
+    read();
+    addEventListener("hashchange", () => { read(); show(); });
     const phones = make("div", "seg"), phoneButtons = new Map();
     phones.setAttribute("role", "group"); phones.setAttribute("aria-label", "Phone");
     const group = make("div", "seg"), hot = make("button", "hot"), buttons = new Map();
@@ -314,12 +348,24 @@ const CONFIG = {
       : list.length ? "" : none || "There is nothing to download yet.";
   };
 
+  // the home page: the three newest versions that aren't Dev, and one line about each
+  const showNews = list => {
+    const box = $("news"), news = list.filter(v => v.type !== "dev" && (v.notes || v.changes.length)).slice(0, 3);
+    if (!box || !news.length) return;
+    $("news-card").hidden = false;
+    box.replaceChildren(...news.map(v => {
+      const a = make("a"); a.href = "versions.html#" + v.type;
+      a.append(make("b", "", v.tag.replace(/-(alpha|beta|dev|hotfix)\b/gi, "")), tagOf(v.type), make("span", "", v.notes.split("\n")[0] || v.changes[0]));
+      return a;
+    }));
+  };
+
   if (document.querySelector("[data-download]") || $("versions")) {
     let failed = false;
     const miss = () => { failed = true; };
     Promise.all([own(miss), releases(miss)]).then(([mine, theirs]) => {
       const list = merge(mine, theirs);
-      setButtons(list); showKinds(list, failed);
+      setButtons(list); showNews(list); showKinds(list, failed);
     });
   }
 })();

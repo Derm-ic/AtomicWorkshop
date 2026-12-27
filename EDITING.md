@@ -17,27 +17,24 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 - **Every page has the same top bar and footer, written out in each file.** When you change a menu link or the footer, change it in all six pages.
 
 ### After changing `style.css` or `script.js`
-Browsers keep both files for a while. Every page asks for them as `style.css?v=4` and `script.js?v=4`: raise that number in all six pages when you change either file. Otherwise people who visited before can get the new page with the old look.
+Browsers keep both files for a while. Every page asks for them as `style.css?v=5` and `script.js?v=5`: raise that number in all six pages when you change either file. Otherwise people who visited before can get the new page with the old look.
 
 ### The look
-- **Two styles: Smooth and Fast.** Smooth is the normal one and looks like skyblock.net, with its own colours. Fast is ours: pixel headings and green buttons. The switch in the top bar changes `data-look` on `<html>` and remembers it (`localStorage`, key `look`).
-- **Each style has a light and a dark version,** so there are four sets of colours at the top of `style.css`: `:root` (Fast, dark), `:root[data-theme="light"]` (Fast, light), and the same two with `data-look="smooth"`.
-- **What isn't only a colour** (cards, centred title, round buttons) is in the last part of `style.css`, under "Smooth".
-- **To make Fast the normal one:** in the line with `<script>` at the top of every page, change `k||"smooth"` to `k||"fast"`.
+- **Dark and light.** Dark is near-black with green, light is white with green. Both sets of colours are at the top of `style.css`: `:root` (dark) and `:root[data-theme="light"]`.
 - **Flat on purpose:** solid colours only, no gradients and no blur.
-- **Three fonts:** Monocraft and Open Sans (Fast), Montserrat (Smooth headings). They are in `assets/fonts/`, so nothing is loaded from another site.
+- **Three fonts:** Montserrat (headings), Open Sans (text) and Monocraft (the gradient maker). They are in `assets/fonts/`, so nothing is loaded from another site.
 - **The islands on the home page** are one drawing (an SVG inside `index.html`). By day it has the sun, at night the moon and stars. Tapping one makes the player hop there (`script.js`, "the islands").
 
 | Variable | What it colours |
 |---|---|
-| `--bg` | the page and the top bar |
-| `--band` | every second section, and the code words |
+| `--bg` | the page |
+| `--band` | the boxes inside boxes, what you point at, and the code words |
 | `--line` | every line between things |
 | `--text`, `--muted` | normal text, and the softer text under headings |
 | `--link` | links and the keyboard focus ring |
-| `--btn`, `--btn-edge`, `--btn-over` | the buttons, their edge, and the colour under the mouse |
-| `--nav`, `--on-nav` | the top bar and its text |
-| `--card`, `--foot` | Smooth only: the cards and the footer |
+| `--btn`, `--btn-over` | the buttons and the colour under the mouse |
+| `--nav` | the top bar |
+| `--card`, `--foot`, `--accent` | the boxes, the footer, and the bright green of lines and numbers |
 | `--sky`, `--far`, `--cloud` | the first screen: the sky, the far islands, the clouds |
 | `--shade` | how bright the islands are (dimmed at night) |
 | `--lamp` | the sun and moon in the day / night button |
@@ -66,7 +63,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=4
 
 ### What the site never does
 - **No cookies, no analytics, no trackers, no ads.**
-- **The only things it keeps in the browser:** the day / night choice (`theme`), the style (`look`) and the list of versions for 10 minutes (`github:…`).
+- **The only things it keeps in the browser:** the day / night choice (`theme`) and the list of versions for 10 minutes (`github:…`).
 - **The only place it talks to is GitHub,** for the list of versions and the files.
 
 ---
@@ -118,7 +115,7 @@ What the words in the files mean:
 | `style.css › .hero, .scene` | the first screen and its islands |
 | `style.css › .btn` | the buttons |
 | `style.css › section, .tour, .grad, .shot, details` | the page sections, the tour, the gradient maker, the pictures and the questions |
-| `style.css › .look` | the Fast / Smooth switch |
+| `style.css › .drop, .find, .ip, .search` | the lists under the links, the search button, the server address and the search box (its places are `PLACES` in `script.js`) |
 | `style.css › .versions` | the list of versions |
 | `style.css › .doc` | the text pages |
 | `style.css › footer` | the footer |
@@ -141,7 +138,7 @@ What the words in the files mean:
 ## Common edits (copy and adapt)
 
 ### Change the button colour
-In `style.css`, change `--btn`, `--btn-edge` and `--btn-over`, once for each of the four sets of colours at the top. White text sits on it, so keep it fairly dark.
+In `style.css`, change `--btn` and `--btn-over`, once for each of the two sets of colours at the top. White text sits on it, so keep it fairly dark.
 
 ### Change the dark or light colours
 In `style.css`, `:root` is dark and `:root[data-theme="light"]` is light. Each has the same variables (`--bg`, `--band`, `--line`, `--text`, `--muted`, `--link`, `--sky`…). Change them in pairs, and keep the text colours well apart from the background colours so it stays readable.
@@ -235,7 +232,7 @@ Keep the folders as they are: the pages find `style.css`, `script.js` and `asset
 
 1. **Change one thing, then look.** Open `index.html` in a browser after each change, in both light and dark (press the button).
 2. **Keep tags balanced.** Every `<div>` needs its `</div>`, every `"` its partner. A missing one can move half the page.
-3. **Don't rename these:** the ids `theme`, `menu`, `links`, `note`, `score`, `versions`, `status`, `kinds`, `year`, everything starting with `grad-` and `moon-mask`, and the `data-download` and `data-look` attributes. `script.js` looks for them by name.
+3. **Don't rename these:** the ids `theme`, `find`, `search`, `search-text`, `found`, `ip`, `news`, `news-card`, `menu`, `links`, `note`, `score`, `versions`, `status`, `kinds`, `year`, everything starting with `grad-` and `moon-mask`, and the `data-download` attribute. `script.js` looks for them by name.
 4. **Keep the one-line `<script>` in every page's `<head>`.** Without it the page flashes the wrong colours when it opens.
 5. **Use the colour variables, not fixed colours** (`var(--text)`, not `#fff`), so both themes stay right. The islands are the one place with fixed colours, on purpose.
 6. **No gradients.** The site is flat on purpose; use a solid colour.
