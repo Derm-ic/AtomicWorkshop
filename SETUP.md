@@ -20,6 +20,7 @@ To see how it works and how to change things, read **EDITING.md**.
 | `script.js` | The light / dark button, the phone menu, and the downloads (`CONFIG` at the top) |
 | `assets/logo.svg` | The site's logo: top bar, browser tab and front page. Replace the file to change it |
 | `assets/downloads/` | The app files people download (step 1), and `versions.json` with their dates and what's new |
+| `assets/downloads/mcclient/` | The same for MC Client (`mcclient.html`), with its own `versions.json` |
 | `assets/screenshots/` | Pictures of the app, most of them for day and for night |
 | `assets/tabs/` | The app's own tab icons |
 | `assets/fonts/` | The two fonts (Monocraft and Open Sans, the app's own) and their licences |

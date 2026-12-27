@@ -1,0 +1,20 @@
+[
+ {
+  "file": "MCClient-v0.2-beta.apk",
+  "date": "2026-12-27",
+  "size": 10087212,
+  "tags": [
+   "Beta"
+  ],
+  "notes": "The first download: Java and Bedrock servers, up to four at once.",
+  "changes": [
+   "Runs on its own Minecraft library. Joins Java Edition 1.8 to 26.4.1; pick the version for each server.",
+   "Bedrock servers too: choose the edition when you add a server. The map and 3D view aren't there yet.",
+   "Up to four connections at the same time, other servers or the same one with another account.",
+   "Crafting table, furnace, smithing table and other menus work, laid out like the game's.",
+   "Your own resource packs, smooth lighting and player heads in the 3D view.",
+   "Looks for updates by itself: Settings › About › Updates.",
+   "A new icon."
+  ]
+ }
+]

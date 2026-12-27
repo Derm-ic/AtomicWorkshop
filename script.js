@@ -8,6 +8,11 @@ const CONFIG = {
   // When a version is in both places, the website's own file is the one that is downloaded.
   repo: "Derm-ic/skyblock-client",
 };
+// A page about another app names its own folder: <ul id="versions" data-folder="assets/downloads/mcclient/">. Only the files in that folder are listed there.
+{
+  const other = document.querySelector("#versions[data-folder]");
+  if (other) { CONFIG.folder = other.dataset.folder; CONFIG.repo = ""; }
+}
 
 (function () {
   const root = document.documentElement;
@@ -47,7 +52,7 @@ const CONFIG = {
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
-    ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java multiplayer minecraftclient"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
+    ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java bedrock multiplayer minecraftclient"], ["Download MC Client", "mcclient.html#all", "apk android install"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
     ["Modules guide", "modules.html", "json plugin theme look server atomic chat ui make own"], ["Patterns for modules", "modules.html#patterns", "regex json match"], ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
@@ -195,7 +200,7 @@ const CONFIG = {
   const ownWords = text => (text || "").split(/\r?\n/).filter(l => !/^\s*(⚠️|Download \*\*|Built from commit)/.test(l)).join("\n").replace(/\*\*|^#+ /gm, "").trim();
 
   // the files in the app's releases
-  const releases = miss => ask(CONFIG.repo + "/releases?per_page=100").then(all => all.filter(r => !r.draft).map(r => ({
+  const releases = miss => !CONFIG.repo ? Promise.resolve([]) : ask(CONFIG.repo + "/releases?per_page=100").then(all => all.filter(r => !r.draft).map(r => ({
     tag: r.tag_name, date: (r.published_at || "").slice(0, 10), notes: ownWords(r.body), changes: [], ...kindOf(r.tag_name),
     files: r.assets.filter(a => isFile(a.name)).map(a => ({ name: a.name, url: a.browser_download_url, size: a.size })),
   })).filter(v => v.files.length)).catch(() => { miss(); return []; });
@@ -296,7 +301,7 @@ const CONFIG = {
     }
     hot.type = "button"; hot.append("Hotfix", make("small")); hot.title = "Show only hotfixes";
     hot.addEventListener("click", () => { only = !only; choose(); });
-    box.replaceChildren(...(kinds.length > 1 ? [group] : []), phones, ...(list.some(v => v.hotfix) ? [hot] : [])); box.hidden = false;
+    box.replaceChildren(...(kinds.length > 1 ? [group] : []), ...(Object.keys(PHONES).every(p => list.some(v => has(v, p))) ? [phones] : []), ...(list.some(v => v.hotfix) ? [hot] : [])); box.hidden = false;
     show(); go();
   };
 
