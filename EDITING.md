@@ -28,7 +28,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 
 ### The look
 - **Dark and light.** Dark is near-black with green, light is white with green. Both sets of colours are at the top of `style.css`: `:root` (dark) and `:root[data-theme="light"]`.
-- **Flat on purpose:** solid colours only, no gradients and no blur.
+- **Flat on purpose:** solid colours only, no gradients and no blur (the gradient maker's own bars are the exception).
 - **Three fonts:** Montserrat (headings), Open Sans (text) and Monocraft (the gradient maker). They are in `assets/fonts/`, so nothing is loaded from another site.
 - **The islands on the home page** are one drawing (an SVG inside `index.html`). By day it has the sun, at night the moon and stars. Tapping one makes the player hop there (`script.js`, "the islands").
 
@@ -65,7 +65,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 ### The rest of the script
 - **Phone menu:** the ☰ button opens and closes the links on small screens.
 - **The tour:** each button in `.tour-list` shows the screen named in its `aria-controls`.
-- **The gradient maker:** colours each letter between the two colours, and copies the text as `#RRGGBB` before each letter.
+- **The gradient maker** is `gradient.js`: up to ten colours on a bar, a colour selector, styles and formats. The formats, the ready-made colours and the game's colours are the lists at the top of that file.
 - **Footer year:** fills `<span id="year">`.
 
 ### What the site never does

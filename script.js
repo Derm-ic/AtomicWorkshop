@@ -44,7 +44,7 @@ const CONFIG = {
     ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
-    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
+    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message rgb birdflop hex nick"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
   ];
   const search = $("search"), asked = $("search-text"), found = $("found");
   let at = 0;
@@ -117,25 +117,6 @@ const CONFIG = {
       requestAnimationFrame(step);
     });
     newGem();
-  }
-
-  // ---- the gradient maker: the colours of the letters go from one to the other ----
-  if ($("grad-out")) {
-    const text = $("grad-text"), a = $("grad-a"), b = $("grad-b"), out = $("grad-out"), said = $("grad-note");
-    const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-    const colours = () => { const s = [...text.value], p = rgb(a.value), q = rgb(b.value);
-      return s.map((c, i) => [c, "#" + p.map((v, n) => Math.round(v + (q[n] - v) * (s.length > 1 ? i / (s.length - 1) : 0)).toString(16).padStart(2, "0")).join("").toUpperCase()]); };
-    const draw = () => { said.textContent = ""; out.replaceChildren(...colours().map(([c, h]) => { const s = make("span", "", c); s.style.color = h; return s; })); };
-    [text, a, b].forEach(e => e.addEventListener("input", draw));
-    $("grad-random").addEventListener("click", () => {
-      for (const e of [a, b]) e.value = "#" + [0, 0, 0].map(() => (70 + Math.floor(Math.random() * 186)).toString(16)).join("");
-      draw();
-    });
-    $("grad-copy").addEventListener("click", () => {
-      const words = colours().map(([c, h]) => (c === " " ? c : h + c)).join("");
-      (navigator.clipboard ? navigator.clipboard.writeText(words) : Promise.reject()).then(() => { said.textContent = "Copied"; }, () => { said.textContent = "Your browser didn't allow copying"; });
-    });
-    draw();
   }
 
   // ---- mods.html: the Fabric Loader the picked Minecraft version needs ----

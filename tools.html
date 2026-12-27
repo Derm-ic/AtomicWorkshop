@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0f1012">
 <script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -28,15 +28,38 @@
 <section class="card" id="gradient"><div>
   <h2>Gradient maker</h2>
   <div class="grad">
-    <div class="grad-out" id="grad-out" aria-live="off"></div>
-    <div class="grad-in"><label>Text<input id="grad-text" maxlength="60" value="Hello Skyblock!"></label><label>From<input id="grad-a" type="color" value="#ff5555"></label><label>To<input id="grad-b" type="color" value="#5555ff"></label></div>
-    <div class="grad-do"><button class="btn small" type="button" id="grad-copy">Copy for the game</button><button class="btn small plain" type="button" id="grad-random">Random colours</button><span id="grad-note" role="status"></span></div>
+    <div class="grad-out" id="grad-out" aria-label="Preview"></div>
+    <div class="grad-res"><code id="grad-code" tabindex="0" aria-label="The message to copy"></code><button class="btn small" type="button" id="grad-copy">Copy</button></div>
+    <p class="grad-say"><span id="grad-count"></span><span id="grad-note" role="status"></span></p>
+    <div class="grad-two">
+      <div>
+        <label class="field">Text<input id="grad-text" maxlength="200" autocomplete="off"></label>
+        <h3>Colours</h3>
+        <div class="grad-bar" id="grad-bar"><div id="grad-stops"></div></div>
+        <div class="grad-do"><button class="btn small plain" type="button" id="grad-add">Add</button><button class="btn small plain" type="button" id="grad-remove">Remove</button><button class="btn small plain" type="button" id="grad-even">Spread evenly</button><button class="btn small plain" type="button" id="grad-flip">Turn around</button><button class="btn small plain" type="button" id="grad-random">Random</button></div>
+        <div class="picker">
+          <div class="pick-area" id="pick-area" tabindex="0" role="slider" aria-label="Shade" aria-valuemin="0" aria-valuemax="100"></div>
+          <div class="pick-hue" id="pick-hue" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360"></div>
+          <div class="pick-row"><i id="pick-now"></i><label><b id="pick-name">Colour 1</b><input id="pick-hex" maxlength="7" spellcheck="false" autocomplete="off" aria-label="The colour as #RRGGBB"></label></div>
+          <div class="pick-game" id="pick-game" role="group" aria-label="Minecraft's colours"></div>
+        </div>
+      </div>
+      <div>
+        <h3>Ready-made</h3>
+        <div class="grad-presets" id="grad-presets"></div>
+        <h3>Style</h3>
+        <div class="grad-styles" id="grad-styles"><button type="button" data-style="b" aria-label="Bold"><b>B</b></button><button type="button" data-style="i" aria-label="Italic"><i>I</i></button><button type="button" data-style="u" aria-label="Underlined"><u>U</u></button><button type="button" data-style="s" aria-label="Crossed out"><s>S</s></button></div>
+        <label class="field">Format<span class="select"><select id="grad-format" autocomplete="off"></select></span></label>
+        <label class="field" id="grad-own" hidden>Your format<input id="grad-custom" maxlength="120" spellcheck="false" autocomplete="off"><small>$1 to $6: the colour's digits. $f: bold, italic and so on. $c: the letter.</small></label>
+        <div class="pair"><label class="field">Letters per colour<input id="grad-every" type="number" min="1" max="20" autocomplete="off"></label><label class="field">Put before it<input id="grad-before" maxlength="40" placeholder="/nick " autocomplete="off"></label></div>
+      </div>
+    </div>
   </div>
 </div></section>
 </div>
 </main>
 <footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
 <dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script><script src="gradient.js?v=10"></script>
 </body>
 </html>
