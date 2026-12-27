@@ -13,7 +13,7 @@ A static website: plain HTML and CSS with one small script. No build step, no fr
 - **`index.html`** is the front page: the islands (`.hero`) and a box for each project. **`client.html`** is the app: the two Download buttons, the tour of the app (`.tour`) and the questions (`#faq`).
 - **`mcclient.html`** is MC Client. It has no download yet: when it does, put the button under its first paragraph.
 - **`tools.html`** has the tools: the gradient maker (`.grad`).
-- **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod. Its file and pictures are in `assets/mods/`. For a new version, add the new `.jar`, then change the link, the version and the size. Atomic Chat UI is one file for many Minecraft versions: the drop-down (`<select id="mc">`) lists them, and each `value` is the oldest Fabric Loader that version needs.
+- **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod. Its file and pictures are in `assets/mods/`. For a new version, add the new `.jar`, then change the link, the version and the size. Put the new version in `assets/mods/updates.json` too: both mods look there to say that an update is out. Each mod is one file for many Minecraft versions: the drop-down (`<select class="for">`) lists them, and each `value` is the oldest Fabric Loader that version needs.
 - **`client.html`** is the list of versions. The rows are made by `script.js`.
 - **`guide.html`** (setup guide), **`privacy.html`** and **`404.html`** ("not found") are text pages.
 - **Every page has the same top bar and footer, written out in each file.** When you change a menu link or the footer, change it in all pages.

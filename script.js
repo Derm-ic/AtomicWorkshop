@@ -120,8 +120,10 @@ const CONFIG = {
   }
 
   // ---- mods.html: the Fabric Loader the picked Minecraft version needs ----
-  const mc = $("mc");
-  if (mc) { const loader = () => { $("loader").textContent = mc.value; }; mc.addEventListener("change", loader); loader(); }
+  document.querySelectorAll(".mod .for").forEach(mc => {
+    const loader = () => { mc.closest(".mod").querySelector(".loader").textContent = mc.value; };
+    mc.addEventListener("change", loader); loader();
+  });
 
   // ---- mods.html: before and after, and which screen is compared ----
   document.querySelectorAll(".compare input").forEach(i => i.addEventListener("input", () => i.parentElement.style.setProperty("--at", i.value + "%")));

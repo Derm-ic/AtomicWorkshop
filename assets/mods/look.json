@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "look",
+  "name": "Player list and look",
+  "version": "1.0",
+  "author": "Atomic",
+  "description": "How the player list and the chat look on every server. A module for one server changes what it wants of it there.",
+  "look": {
+    "text": "#F5F5F7",
+    "muted": "#B4B4BC",
+    "faint": "#8E8E98",
+    "accent": "#F5F5F7",
+    "onAccent": "#000000",
+    "background": "#08080A",
+    "menu": "#121214",
+    "button": "#242428",
+    "round": 7,
+    "chatWidth": 400
+  },
+  "tabList": {
+    "enabled": true,
+    "title": "{count} online",
+    "header": true,
+    "footer": true,
+    "heads": true,
+    "ping": "both",
+    "tps": true,
+    "yourPing": true,
+    "you": true,
+    "rows": 20,
+    "sort": "server",
+    "hide": [],
+    "groups": []
+  }
+}

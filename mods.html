@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0f1012">
 <script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -40,11 +40,12 @@
     <ul>
       <li>Chat Splitter: tabs for messages, server, global, local and coop.</li>
       <li>Search with <b>from:</b> to see what one player said.</li>
-      <li>As see-through as you set in Minecraft's own options.</li>
-      <li>Add plugins as JSON files, like in the app.</li>
+      <li>A window you can move, and keep open while you play (F12).</li>
+      <li>Click the closed chat in your inventory to open it there.</li>
+      <li>Your own colours, and modules that change the look on one server.</li>
     </ul>
-    <div class="get mc"><label for="mc">Your version</label><span class="select"><select id="mc" autocomplete="off"><option value="0.20.0">Minecraft 26.4.1</option><option value="0.20.0">Minecraft 26.4</option><option value="0.19.3">Minecraft 26.3</option><option value="0.18.4">Minecraft 26.1.2</option><option value="0.18.4">Minecraft 26.1.1</option><option value="0.18.4">Minecraft 26.1</option><option value="0.17.3">Minecraft 1.21.11</option><option value="0.16.14">Minecraft 1.21.4</option><option value="0.16.14">Minecraft 1.21.1</option><option value="0.16.14">Minecraft 1.21</option><option value="0.16.14">Minecraft 1.20.4</option><option value="0.16.14">Minecraft 1.20.3</option><option value="0.16.14" selected>Minecraft 1.20.1</option><option value="0.16.14">Minecraft 1.20</option><option value="0.16.14">Minecraft 1.19.4</option><option value="0.16.14">Minecraft 1.19.2</option></select></span><a class="btn" href="assets/mods/AtomicChatUI-0.2.0.jar" download>Download v0.2.0</a></div>
-    <p class="needs">39 MB. Needs <a href="https://fabricmc.net/use/">Fabric</a> Loader <b id="loader">0.16.14</b> or newer.</p>
+    <div class="get mc"><label for="mc">Your version</label><span class="select"><select id="mc" class="for" autocomplete="off"><option value="0.20.0">Minecraft 26.4.1</option><option value="0.20.0">Minecraft 26.4</option><option value="0.19.3">Minecraft 26.3</option><option value="0.18.4">Minecraft 26.1.2</option><option value="0.18.4">Minecraft 26.1.1</option><option value="0.18.4">Minecraft 26.1</option><option value="0.17.3">Minecraft 1.21.11</option><option value="0.16.14">Minecraft 1.21.4</option><option value="0.16.14">Minecraft 1.21.1</option><option value="0.16.14">Minecraft 1.21</option><option value="0.16.14">Minecraft 1.20.4</option><option value="0.16.14">Minecraft 1.20.3</option><option value="0.16.14" selected>Minecraft 1.20.1</option><option value="0.16.14">Minecraft 1.20</option><option value="0.16.14">Minecraft 1.19.4</option><option value="0.16.14">Minecraft 1.19.2</option></select></span><a class="btn" href="assets/mods/AtomicChatUI-0.3.0.jar" download>Download v0.3.0</a></div>
+    <p class="needs">40 MB. Needs <a href="https://fabricmc.net/use/">Fabric</a> Loader <b class="loader">0.16.14</b> or newer.</p>
     <details>
       <summary>How do I install it?</summary>
       <ol>
@@ -54,8 +55,10 @@
       </ol>
     </details>
     <details>
-      <summary>Plugin files</summary>
-      <p>Put them in <b>config/atomicchat/plugins</b>. These two come with the mod, to look at or change: <a href="assets/mods/skyblock.json" download>skyblock.json</a>, <a href="assets/mods/chat-splitter.json" download>chat-splitter.json</a>. <a href="assets/mods/example.json" download>example.json</a> has one of each thing a plugin can add.</p>
+      <summary>Modules</summary>
+      <p>A module is a JSON file that changes the look, the player list or how a server's chat is read. Put it in <b>config/atomicchat/plugins</b>, then turn it on or off in the settings under Modules.</p>
+      <p><a href="assets/mods/skyblock.json" download>skyblock.json</a>: for skyblock.net. It is no longer inside the mod, so download it if you play there.</p>
+      <p>To make your own, start from <a href="assets/mods/my-server.json" download>my-server.json</a> (a look for one server) or <a href="assets/mods/example.json" download>example.json</a> (tabs, buttons, alerts). The two inside the mod: <a href="assets/mods/look.json" download>look.json</a>, <a href="assets/mods/chat-splitter.json" download>chat-splitter.json</a>.</p>
     </details>
     <p class="needs">Made from <a href="https://github.com/lucienmc/parley">Parley</a> and <a href="https://github.com/lucienmc/pane">Pane</a> by lucienmc (MIT licence).</p>
     </div>
@@ -77,20 +80,21 @@
     </div>
     <div>
     <div class="head"><img src="assets/mods/icon-ui.png" alt="" width="52" height="52"><h2>Atomic UI</h2><span class="tag dev">Dev</span></div>
-    <p>A new look for Minecraft's menus and a new chat screen. Drag the line to compare.</p>
+    <p>A new look for Minecraft's menus. One file for every version below. Drag the line to compare.</p>
     <ul>
-      <li>Chat shows each message as a card with the player's head.</li>
-      <li>Tabs for All, Players and Server.</li>
-      <li>Right-click a message to copy it. Point at it to see the time.</li>
-      <li>Only you need it, the server doesn't.</li>
+      <li>Menus, inventory, hotbar and scoreboard in one style.</li>
+      <li>Every colour can be changed: Options, then the Atomic UI button.</li>
+      <li>A clean chat with player heads and tabs for All, Players and Server.</li>
+      <li>With Atomic Chat UI too, both mods' settings are on one page.</li>
     </ul>
-    <div class="get"><a class="btn" href="assets/mods/atomic-ui-0.1.0.jar" download>Download v0.1.0</a><span>Minecraft 26.4.1, 330 KB</span></div>
+    <div class="get mc"><label for="mc-ui">Your version</label><span class="select"><select id="mc-ui" class="for" autocomplete="off"><option value="0.20.0">Minecraft 26.4.1</option><option value="0.20.0">Minecraft 26.4</option><option value="0.19.3">Minecraft 26.3</option><option value="0.18.4">Minecraft 26.1.2</option><option value="0.18.4">Minecraft 26.1.1</option><option value="0.18.4">Minecraft 26.1</option><option value="0.17.3">Minecraft 1.21.11</option><option value="0.16.14">Minecraft 1.21.4</option><option value="0.16.14">Minecraft 1.21.1</option><option value="0.16.14">Minecraft 1.21</option><option value="0.16.14">Minecraft 1.20.4</option><option value="0.16.14">Minecraft 1.20.3</option><option value="0.16.14" selected>Minecraft 1.20.1</option><option value="0.16.14">Minecraft 1.20</option><option value="0.16.14">Minecraft 1.19.4</option><option value="0.16.14">Minecraft 1.19.2</option></select></span><a class="btn" href="assets/mods/AtomicUI-0.2.0.jar" download>Download v0.2.0</a></div>
+    <p class="needs">3 MB. Needs <a href="https://fabricmc.net/use/">Fabric</a> Loader <b class="loader">0.16.14</b> or newer.</p>
     <details>
       <summary>How do I install it?</summary>
       <ol>
-        <li>Install <a href="https://fabricmc.net/use/">Fabric</a> for Minecraft 26.4.1.</li>
+        <li>Install <a href="https://fabricmc.net/use/">Fabric</a> for your Minecraft version.</li>
         <li>Put the downloaded file in the <b>mods</b> folder of your Minecraft folder.</li>
-        <li>Start Minecraft with the Fabric profile.</li>
+        <li>Start Minecraft with the Fabric profile. The settings are in Options, at the top left.</li>
       </ol>
     </details>
     </div>
@@ -99,6 +103,6 @@
 </main>
 <footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
 <dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>

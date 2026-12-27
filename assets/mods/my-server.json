@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "my-server",
+  "name": "My server",
+  "author": "you",
+  "description": "A look for one server. Change \"servers\" to its address: everywhere else it does nothing.",
+  "servers": ["play.example.com"],
+  "look": {
+    "accent": "#4CC460",
+    "onAccent": "#08080A",
+    "background": "#0A140D",
+    "menu": "#101C13",
+    "round": 4
+  },
+  "tabList": {
+    "title": "{count} on My server",
+    "header": false,
+    "footer": "&7play.example.com",
+    "ping": "bars",
+    "youColor": "#4CC460",
+    "hide": ["^\\[NPC\\]"],
+    "groups": [
+      { "name": "Admins", "match": "^\\[Admin\\]", "color": "#FF5555" },
+      { "name": "VIP", "match": "^\\[VIP\\]", "color": "#55FF55" }
+    ]
+  }
+}
