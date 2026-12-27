@@ -37,11 +37,18 @@ const CONFIG = {
   menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
   links.addEventListener("click", () => openMenu(false));
 
+  // ---- a guide's examples: Copy
+  document.querySelectorAll(".code .copy").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent); b.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector("code")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Press Ctrl C"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1600);
+  }));
+
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
     ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java multiplayer minecraftclient"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
-    ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
+    ["Modules guide", "modules.html", "json plugin theme look server atomic chat ui make own"], ["Patterns for modules", "modules.html#patterns", "regex json match"], ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
     ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message rgb birdflop hex nick"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],

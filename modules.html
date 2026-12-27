@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules guide · AtomicWorkshop</title>
+<meta name="description" content="How to add and make modules for Atomic Chat UI.">
+<meta property="og:title" content="Modules guide · AtomicWorkshop">
+<meta property="og:site_name" content="AtomicWorkshop">
+<meta property="og:description" content="How to add and make modules for Atomic Chat UI.">
+<meta property="og:image" content="assets/preview.png">
+<meta name="theme-color" content="#0f1012">
+<script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">AtomicWorkshop</a>
+  <nav class="links" id="links"><div class="item has"><a href="mods.html" class="on" aria-current="page">Mods</a><div class="drop"><div><a href="mods.html#chat-ui"><img src="assets/mods/icon-chat.png" alt=""><span>Atomic Chat UI<small>Chat and player list</small></span></a><a href="mods.html#ui"><img src="assets/mods/icon-ui.png" alt=""><span>Atomic UI<small>Minecraft's menus</small></span></a><a href="modules.html"><span>Modules guide<small>For Atomic Chat UI</small></span></a></div></div></div><div class="item has"><a href="index.html#apps">Apps</a><div class="drop"><div><a href="client.html"><img src="assets/skyblock-client.svg" alt=""><span>Skyblock Client<small>For skyblock.net</small></span></a><a href="mcclient.html"><img src="assets/mcclient.svg" alt=""><span>MC Client<small>For any Java server</small></span></a><a href="guide.html"><span>Setup guide<small>For Skyblock Client</small></span></a></div></div></div><div class="item has"><a href="tools.html">Tools</a><div class="drop"><div><a href="tools.html"><img src="assets/gradient.svg" alt=""><span>Gradient maker<small>Colourful messages</small></span></a></div></div></div></nav>
+  <button class="icon-btn" id="find" type="button" aria-label="Search the site" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.6 15.6l4.6 4.6"/></svg></button>
+  <button class="icon-btn mode" id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="10" r="6" fill="#000"/></mask><circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)"/><g class="rays"><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g></svg></button>
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div></header>
+<main>
+<div class="top"><h1>Modules</h1><p>Change Atomic Chat UI with a small text file: a look for one server, your own tabs, buttons and alerts.</p></div>
+<div class="page manual">
+<nav class="jump card" aria-label="On this page"><div><b>On this page</b><a href="#add">Add a module</a><a href="#make">Make your own</a><a href="#look">Colours and shape</a><a href="#list">Player list</a><a href="#chat">Tabs, buttons, alerts</a><a href="#auto">Things sent by themselves</a><a href="#server">A server's chat</a><a href="#patterns">Patterns</a><a href="#help">If it doesn't work</a></div></nav>
+<div class="parts">
+<section class="card" id="add"><div>
+  <h2>Add a module</h2>
+  <ol>
+    <li>Download one: <a href="assets/mods/skyblock.json" download>skyblock.json</a> for skyblock.net, <a href="assets/mods/my-server.json" download>my-server.json</a> (a look for one server) or <a href="assets/mods/example.json" download>example.json</a> (one of each thing).</li>
+    <li>In the game, type <code>/atomicchat</code>, open <b>Modules</b> and press <b>Open folder</b>. Put the file there.</li>
+    <li>Press <b>Reload</b> next to it. The module is in the list, with a switch.</li>
+  </ol>
+</div></section>
+<section class="card" id="make"><div>
+  <h2>Make your own</h2>
+  <p>Open Notepad, paste this, and save it as <code>my-look.json</code> in that folder:</p>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code>{
+  <b>"format"</b>: 1,
+  <b>"id"</b>: <i>"my-look"</i>,
+  <b>"name"</b>: <i>"My look"</i>,
+  <b>"author"</b>: <i>"you"</i>,
+  <b>"servers"</b>: [<i>"play.example.com"</i>],
+  <b>"look"</b>: {
+    <b>"accent"</b>: <i>"#4CC460"</i>,
+    <b>"background"</b>: <i>"#0A140D"</i>,
+    <b>"round"</b>: 4
+  }
+}</code></pre></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td>A short name of its own, in small letters. Two modules with the same id: yours wins over the mod's.</td></tr><tr><td><code>name</code>, <code>author</code>, <code>description</code></td><td>What the settings show.</td></tr><tr><td><code>servers</code></td><td>Where it is on. Leave it out for every server.</td></tr></tbody></table></div>
+  <p>Everything below goes in the same file, before the last <code>}</code>, with a comma between the parts. Use only what you want to change.</p>
+</div></section>
+<section class="card" id="look"><div>
+  <h2>Colours and shape</h2>
+  <p>These go in <code>"look"</code>. A colour is <code>#RRGGBB</code>.</p>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>accent</code> <code>onAccent</code></td><td>What is picked, and the text on it</td></tr><tr><td><code>background</code> <code>menu</code></td><td>Behind the chat; menus and cards</td></tr><tr><td><code>button</code> <code>line</code></td><td>Buttons, thin lines</td></tr><tr><td><code>text</code> <code>muted</code> <code>faint</code></td><td>Text, from bright to pale</td></tr><tr><td><code>round</code></td><td>How round the corners are, 0 to 12</td></tr><tr><td><code>opacity</code></td><td>How solid the chat is, 0 to 100</td></tr><tr><td><code>chatWidth</code></td><td>How wide the chat is in the Minecraft style, 120 to 1200</td></tr></tbody></table></div>
+  <p>Colours you pick in the settings win over a module's.</p>
+</div></section>
+<section class="card" id="list"><div>
+  <h2>Player list</h2>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"tabList"</b>: {
+  <b>"title"</b>: <i>"{count} on My server"</i>,
+  <b>"footer"</b>: <i>"&amp;7play.example.com"</i>,
+  <b>"ping"</b>: <i>"bars"</i>,
+  <b>"hide"</b>: [<i>"^\\[NPC\\]"</i>],
+  <b>"groups"</b>: [
+    { <b>"name"</b>: <i>"Admins"</i>, <b>"match"</b>: <i>"^\\[Admin\\]"</i>, <b>"color"</b>: <i>"#FF5555"</i> }
+  ]
+}</code></pre></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>false</code>: Minecraft's own list</td></tr><tr><td><code>title</code></td><td>The first line. <code>{count}</code> is how many players are on</td></tr><tr><td><code>header</code> <code>footer</code></td><td><code>true</code>, <code>false</code>, or your own text with <code>&amp;</code> colours</td></tr><tr><td><code>heads</code> <code>tps</code> <code>yourPing</code></td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>ping</code></td><td><code>both</code>, <code>bars</code>, <code>number</code> or <code>none</code></td></tr><tr><td><code>you</code> <code>youColor</code></td><td>Whether your own row stands out, and its colour</td></tr><tr><td><code>rows</code></td><td>Players in one column, 5 to 60</td></tr><tr><td><code>sort</code></td><td><code>server</code>, <code>name</code> or <code>ping</code></td></tr><tr><td><code>hide</code></td><td>Players to leave out (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>groups</code></td><td>Groups for the list beside the chat</td></tr></tbody></table></div>
+</div></section>
+<section class="card" id="chat"><div>
+  <h2>Tabs, buttons, alerts</h2>
+  <h3>Tabs over the chat</h3>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"chatTabs"</b>: [[
+  { <b>"name"</b>: <i>"All"</i>, <b>"all"</b>: true },
+  { <b>"name"</b>: <i>"Trades"</i>, <b>"match"</b>: [<i>"(?i)selling|buying|trade"</i>] }
+]]</code></pre></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>match</code></td><td>Lines that go in the tab (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>exclude</code></td><td>Lines that stay out of it</td></tr><tr><td><code>all</code></td><td>Every line</td></tr><tr><td><code>others</code></td><td>Every line no other tab wants</td></tr></tbody></table></div>
+  <h3>Buttons and commands</h3>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"buttons"</b>: [
+  { <b>"label"</b>: <i>"Invite"</i>, <b>"place"</b>: <i>"player"</i>, <b>"command"</b>: <i>"/is invite {player}"</i> }
+],
+<b>"quickActions"</b>: [<i>"/is"</i>, <i>"/spawn"</i>],
+<b>"aliases"</b>: { <b>"/h"</b>: <i>"/is home"</i> }</code></pre></div>
+  <p><code>place</code>: <code>player</code> is a player's right-click menu, <code>chat</code> and <code>quick</code> are under Quick actions. Use <code>fill</code> instead of <code>command</code> to only type it.</p>
+  <h3>Alerts, colours, hiding</h3>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"alerts"</b>: [{ <b>"text"</b>: <i>"trade"</i>, <b>"title"</b>: <i>"Someone wants to trade"</i> }],
+<b>"highlights"</b>: [{ <b>"text"</b>: <i>"beacon"</i>, <b>"color"</b>: <i>"#667C6CF0"</i> }],
+<b>"hide"</b>: [<i>"^\\[Vote\\]"</i>],
+<b>"replace"</b>: [{ <b>"match"</b>: <i>"\\bgg\\b"</i>, <b>"with"</b>: <i>"good game"</i> }]</code></pre></div>
+  <p><code>hide</code> only hides the server's lines, never a player's.</p>
+</div></section>
+<section class="card" id="auto"><div>
+  <h2>Things sent by themselves</h2>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"onJoin"</b>: [<i>"/fly"</i>],
+<b>"timers"</b>: [{ <b>"send"</b>: <i>"/feed"</i>, <b>"every"</b>: 600 }],
+<b>"triggers"</b>: [{ <b>"match"</b>: <i>"^Type (\\w+) to win"</i>, <b>"send"</b>: <i>"$1"</i>, <b>"serverOnly"</b>: true }]</code></pre></div>
+  <p><code>every</code> is in seconds, 60 or more. A module with any of these starts switched off: turn it on under Modules. Check that the server allows it first.</p>
+</div></section>
+<section class="card" id="server"><div>
+  <h2>A server's chat</h2>
+  <p>If names, ranks or private messages aren't recognised on a server, tell the mod how a line looks there:</p>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"server"</b>: {
+  <b>"addresses"</b>: [<i>"play.example.com"</i>],
+  <b>"chat"</b>: {
+    <b>"sent"</b>: <i>"^To (?&lt;name&gt;\\w+): (?&lt;message&gt;.*)$"</i>,
+    <b>"dm"</b>: <i>"^From (?&lt;name&gt;\\w+): (?&lt;message&gt;.*)$"</i>,
+    <b>"line"</b>: <i>"^(?&lt;rank&gt;\\[\\w+\\] )?(?&lt;name&gt;\\w+): (?&lt;message&gt;.*)$"</i>
+  },
+  <b>"commands"</b>: { <b>"dm"</b>: <i>"msg {name} "</i>, <b>"reply"</b>: <i>"r "</i> }
+}</code></pre></div>
+  <p><code>sent</code> is a message you sent, <code>dm</code> one you got, <code>line</code> normal chat. Each needs the parts <code>name</code> and <code>message</code>; <code>rank</code> is optional. <a href="assets/mods/skyblock.json" download>skyblock.json</a> is a full example.</p>
+</div></section>
+<section class="card" id="patterns"><div>
+  <h2>Patterns</h2>
+  <p>A pattern says which lines are meant. Plain words work as they are; these signs do more. Write every <code>\</code> twice in the file.</p>
+  <div class="scroll"><table><thead><tr><th>Sign</th><th>Meaning</th></tr></thead><tbody><tr><td><code>^</code></td><td>The line starts here</td></tr><tr><td><code>$</code></td><td>The line ends here</td></tr><tr><td><code>a|b</code></td><td>a or b</td></tr><tr><td><code>\\w+</code></td><td>A word or a player name</td></tr><tr><td><code>.*</code></td><td>Anything</td></tr><tr><td><code>\\[Vote\\]</code></td><td><code>[Vote]</code>: brackets need the slashes</td></tr><tr><td><code>(?i)</code></td><td>At the start: big or small letters don't matter</td></tr></tbody></table></div>
+</div></section>
+<section class="card" id="help"><div>
+  <h2>If it doesn't work</h2>
+  <ul>
+    <li>It isn't in the list: the Modules page says which file was left out and why. Usually a comma or a quote is missing.</li>
+    <li>It's in the list but nothing changes: check the address in <code>servers</code>, and that the switch is on.</li>
+    <li>You changed the file: press <b>Reload</b> again.</li>
+  </ul>
+</div></section>
+</div>
+</div>
+</main>
+<footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
+<dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
+<script src="script.js?v=12"></script>
+</body>
+</html>
