@@ -6,12 +6,31 @@
   "tags": [
    "Dev"
   ],
-  "notes": "Bedrock mode connects again, in the way new Bedrock versions do.",
+  "notes": "Bedrock mode connects again on Android, and the iPhone app doesn't close at start-up any more.",
   "changes": [
    "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
    "New Bedrock versions work without an app update: the app looks them up by itself.",
    "Clearer error texts when a Bedrock connection doesn't work.",
-   "The app is about 3 MB smaller."
+   "The app is about 3 MB smaller.",
+   "iOS: the app opens now. Before, it closed right away because its icons and fonts weren't in the file, and because of errors at start-up.",
+   "iOS: it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v2.3-dev.ipa",
+  "date": "2026-12-27",
+  "size": 22908225,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "Bedrock mode connects again on Android, and the iPhone app doesn't close at start-up any more.",
+  "changes": [
+   "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
+   "New Bedrock versions work without an app update: the app looks them up by itself.",
+   "Clearer error texts when a Bedrock connection doesn't work.",
+   "The app is about 3 MB smaller.",
+   "iOS: the app opens now. Before, it closed right away because its icons and fonts weren't in the file, and because of errors at start-up.",
+   "iOS: it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
   ]
  },
  {
@@ -61,14 +80,6 @@
    "The app uses its own library to talk to servers, so new Minecraft versions can be added sooner. The download is 4 MB smaller.",
    "Interact opens a chest even when an item lies on the ground next to it.",
    "iOS: the first iPhone file. It can sign in and join servers, but it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
-  ]
- },
- {
-  "file": "SkyblockClient-v0.2.2.73-beta.ipa",
-  "date": "2026-12-26",
-  "size": 18341806,
-  "tags": [
-   "Dev"
   ]
  }
 ]
