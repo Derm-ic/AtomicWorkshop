@@ -47,7 +47,7 @@ const CONFIG = {
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
-    ["Skyblock Client", "client.html", "app phone"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
+    ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java multiplayer minecraftclient"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
     ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
@@ -61,7 +61,7 @@ const CONFIG = {
     at = Math.max(0, Math.min(at, hits.length - 1));
     found.replaceChildren(...hits.map(([name, url], i) => {
       const li = make("li"), a = make("a", i === at ? "at" : "", name), page = url.split(".")[0];
-      a.href = url; a.append(make("span", "", page === "index" ? "Home" : page === "client" ? "Skyblock Client" : page[0].toUpperCase() + page.slice(1)));
+      a.href = url; a.append(make("span", "", page === "index" ? "Home" : page === "client" ? "Skyblock Client" : page === "mcclient" ? "MC Client" : page[0].toUpperCase() + page.slice(1)));
       a.addEventListener("click", () => search.close()); li.append(a); return li;
     }));
     if (!hits.length) found.append(make("p", "", "Nothing found"));
