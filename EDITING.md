@@ -10,8 +10,9 @@ For putting it online, see **SETUP.md**.
 A static website: plain HTML and CSS with one small script. No build step, no frameworks, nothing to install. You edit a file, upload it, and it's live.
 
 ### The pages
-- **`index.html`** is the front page: the islands (`.hero`) and a box for each project. **`client.html`** is the app: the two Download buttons, the tour of the app (`.tour`), the gradient maker (`.grad`) and the questions (`#faq`).
+- **`index.html`** is the front page: the islands (`.hero`) and a box for each project. **`client.html`** is the app: the two Download buttons, the tour of the app (`.tour`) and the questions (`#faq`).
 - **`mcclient.html`** is MC Client. It has no download yet: when it does, put the button under its first paragraph.
+- **`tools.html`** has the tools: the gradient maker (`.grad`).
 - **`mods.html`** is Mods for Minecraft: one `<article class="mod">` for each mod. Its file and pictures are in `assets/mods/`. For a new version, add the new `.jar`, then change the link, the version and the size. Atomic Chat UI is one file for many Minecraft versions: the drop-down (`<select id="mc">`) lists them, and each `value` is the oldest Fabric Loader that version needs.
 - **`client.html`** is the list of versions. The rows are made by `script.js`.
 - **`guide.html`** (setup guide), **`privacy.html`** and **`404.html`** ("not found") are text pages.
@@ -23,7 +24,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 ### The pages
 `index.html` is AtomicWorkshop's front page with a box for each project, `client.html` is Skyblock Client (with its versions), `mods.html` the mods, `guide.html` the setup guide. `versions.html` only sends old links on to `client.html`.
 
-**A new project:** copy one of the `<a class="card project" …>` boxes in `index.html` and change its link, pictures, name, line and tags. Add it to the lists in the top bar and footer of every page, and to `PLACES` in `script.js` for the search.
+**A new project:** copy one of the `<a class="card project" …>` boxes in `index.html` and change its link, pictures, name, line and tags. Add it to its list (Mods, Apps or Tools) in the top bar of every page, and to `PLACES` in `script.js` for the search.
 
 ### The look
 - **Dark and light.** Dark is near-black with green, light is white with green. Both sets of colours are at the top of `style.css`: `:root` (dark) and `:root[data-theme="light"]`.
@@ -128,7 +129,7 @@ What the words in the files mean:
 | `script.js › CONFIG` | this website's repo (`site`), the folder with the app files (`folder`) and the app's repo (`repo`) |
 | `script.js › day / night` | the button, the saved choice, the label and the address-bar colour |
 | `script.js › the versions` | reading both places (`own`, `releases`), putting them together (`merge`), the Download buttons (`setButtons`) and the list (`showList`) |
-| `assets/logo.svg` | the logo and the browser-tab icon |
+| `assets/logo.svg` | the site's logo: top bar, browser tab and front page |
 | `assets/downloads/` | the app files people download, and `versions.json` with their dates and what's new |
 | `assets/tabs/` | the app's tab icons |
 | `assets/fonts/` | the fonts and their licences |
@@ -194,7 +195,7 @@ They are in `<nav class="links">` in the top bar, **and the same list is in ever
 `guide.html` and `privacy.html`. **Keep the privacy page true to what the app does:** if you add the Ad.kt drop-in or anything that talks to a new server, say so there.
 
 ### Change the logo
-Replace `assets/logo.svg` (keep the name), or point the `<img>` and the `<link rel="icon">` at a new file. Don't use Mojang's or the server's logos.
+The site's logo is one file: put yours in place of `assets/logo.svg` (keep the name). It changes in the top bar, the browser tab and the front page together. The name beside it uses the font `assets/fonts/logo.woff2`: replace that file for another font. `assets/skyblock-client.svg` is the app's own picture. Don't use Mojang's or the server's logos.
 
 ### Change which GitHub repositories the site uses
 `script.js › CONFIG`: `site` is this website's repo (where the app files are), `repo` is the app's (its releases).

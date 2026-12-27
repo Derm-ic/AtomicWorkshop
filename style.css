@@ -4,13 +4,14 @@
 @font-face{font-family:"Open Sans";src:url(assets/fonts/opensans.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Open Sans";src:url(assets/fonts/opensans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Montserrat;src:url(assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Logo;src:url(assets/fonts/logo.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   color-scheme:dark;
   --bg:#0a0b0c; --nav:#0f1012; --card:#131416; --band:#1c1e21; --line:#292c30; --foot:#070708;
   --text:#eceeef; --muted:#a2a7ac; --link:#74d684; --accent:#4cc460;
   --btn:#267a37; --btn-over:#2f9143; --frame:#292c30; --lamp:#f4f1de;
   --sky:#0d0e11; --far:#1a1c20; --cloud:#2c3035; --shade:.8;
-  --title:Montserrat,system-ui,sans-serif; --words:"Open Sans",system-ui,sans-serif; --side:clamp(18px,3.4vw,64px);
+  --name:Logo,Montserrat,system-ui,sans-serif; --title:Montserrat,system-ui,sans-serif; --words:"Open Sans",system-ui,sans-serif; --side:clamp(18px,3.4vw,64px);
 }
 :root[data-theme="light"]{
   color-scheme:light;
@@ -34,17 +35,17 @@ h1{font-size:clamp(32px,5vw,64px)}
 h2{font-size:clamp(22px,3.2vw,30px)}
 h3{font-size:18px;margin:0 0 2px}
 
-/* top bar: the name, the links (each opens a small list), search, the server's address, day / night, and Download */
+/* top bar: the name, the links (each opens a small list), search, day / night */
 .nav{position:sticky;top:0;z-index:10;background:var(--nav);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:10px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;margin-right:18px;font:800 18px/1 var(--title);text-decoration:none;color:inherit;white-space:nowrap}
-.brand img{width:36px;height:36px}
+.nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:26px;font:700 21px/1 var(--name);text-decoration:none;color:inherit;white-space:nowrap}
+.brand img{width:34px;height:34px}
 .links{display:flex;gap:2px;margin-right:auto}
 .item{position:relative}
 .item>a,.item>button{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:0;border-radius:9px;background:none;color:var(--muted);font:700 16px/1 var(--title);text-decoration:none;cursor:pointer}
 .item.has>a::after,.item.has>button::after{content:"";width:6px;height:6px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.7}
-.item>a:hover,.item:focus-within>a,.item>a.on{color:var(--text);background:var(--band)}
-.item>a.on{box-shadow:inset 0 -3px 0 var(--accent)}
+.item>a:hover,.item:hover>a,.item:focus-within>a,.item>a.on{color:var(--text)}
+.item>a.on::before{content:"";position:absolute;left:15px;right:15px;bottom:-8px;height:2px;background:var(--accent)}
 .drop{position:absolute;top:100%;left:0;z-index:5;width:290px;padding-top:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s,transform .15s,visibility .15s}
 .drop>div{padding:7px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:0 14px 34px #0007}
 .item:hover>.drop,.item:focus-within>.drop{opacity:1;visibility:visible;transform:none}
@@ -53,26 +54,16 @@ h3{font-size:18px;margin:0 0 2px}
 .drop small{display:block;color:var(--muted);font-weight:400;font-size:13.5px}
 .drop img,.drop .os{flex:none;width:34px;height:34px;border-radius:7px}
 .drop .os{padding:5px}
-.item.right .drop{left:auto;right:0}
-.item .cta{background:var(--btn);color:#fff}
-.item .cta:hover,.item:focus-within .cta{background:var(--btn-over)}
 .icon-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:9px;background:none;color:inherit;cursor:pointer}
 .icon-btn:hover{background:var(--band)}
 .icon-btn svg{width:24px;height:24px}
-.find,.ip{display:flex;align-items:center;gap:9px;flex:none;height:42px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--muted);font:400 15px/1 var(--words);cursor:pointer;white-space:nowrap}
-.find:hover,.ip:hover{color:var(--text);border-color:var(--muted)}
-.find{width:210px}
-.find svg{width:17px;height:17px;flex:none}
-.find kbd{margin-left:auto;padding:4px 6px;border-radius:5px;background:var(--band);font:700 11.5px/1 var(--words)}
-.ip b{color:var(--text)}
 .menu-btn{display:none}
-@media (max-width:1240px){.ip{display:none}}
-@media (max-width:1080px){.find{width:44px;padding:0;justify-content:center;border-color:transparent;background:none;color:var(--text)}.find span,.find kbd{display:none}.find svg{width:21px;height:21px}}
 @media (max-width:860px){
-  .nav .wrap{gap:4px;height:62px}
+  .nav .wrap{gap:4px}
+  .item>a.on::before{display:none}
   .brand{margin-right:auto}
   .menu-btn{display:grid}
-  .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px var(--side) 18px;max-height:calc(100vh - 62px);overflow:auto;background:var(--nav);border-bottom:1px solid var(--line)}
+  .links{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px var(--side) 18px;max-height:calc(100vh - 58px);overflow:auto;background:var(--nav);border-bottom:1px solid var(--line)}
   .links.open{display:flex}
   .item.has>a::after{display:none}
   .links .drop{position:static;width:auto;padding:0;opacity:1;visibility:visible;transform:none}
@@ -80,7 +71,7 @@ h3{font-size:18px;margin:0 0 2px}
   .links .drop a{padding:8px 12px;color:var(--muted)}
   .links .drop :is(small,img){display:none}
 }
-@media (max-width:460px){.brand{font-size:0;gap:0}}
+@media (max-width:460px){.brand{font-size:18px;gap:8px}.brand img{width:30px;height:30px}}
 
 /* search: Ctrl K or / */
 .search{width:min(600px,calc(100vw - 28px));margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);box-shadow:0 20px 60px #000a}
@@ -104,6 +95,8 @@ h3{font-size:18px;margin:0 0 2px}
 /* the first screen: the words, and under them the islands. The day / night button changes the sky here too. */
 .hero{background:var(--sky);overflow:hidden}
 .hero .wrap{position:relative;z-index:1;text-align:center;padding-top:clamp(34px,5vw,64px)}
+.big-logo{display:block;width:clamp(110px,13vw,170px);height:auto;margin:0 auto 14px}
+.name{font-family:var(--name);font-weight:700}
 .hero p{font-size:19px;margin:12px 0 0}
 .hero .note{font-size:16px;min-height:1.6em}
 .get{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
@@ -130,6 +123,7 @@ h3{font-size:18px;margin:0 0 2px}
 .os-btn{display:flex;align-items:center;gap:15px;flex:0 0 270px;font-size:21px;text-align:left}
 .os-btn .os{width:38px;height:38px;flex:none}
 
+.home .part{grid-column:1/-1;margin:14px 0 -6px;scroll-margin-top:76px}
 /* the home page: everything in boxes that share the whole width */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-block:1px solid var(--line)}
 .facts div{padding:24px var(--side);border-left:1px solid var(--line);color:var(--muted)}
@@ -138,7 +132,7 @@ h3{font-size:18px;margin:0 0 2px}
 .home,.guide{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:28px var(--side) 56px}
 .card{padding:24px 26px 26px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .card h2{font-size:clamp(20px,1.7vw,26px)}
-.home .tour{grid-column:span 7;grid-row:span 2}
+.home .tour{grid-column:span 7}
 .home :is(.band,#faq){grid-column:span 5}
 .home .wide{grid-column:1/-1}
 /* the front page: a box for each project, the app's is the big one */
@@ -166,13 +160,7 @@ h3{font-size:18px;margin:0 0 2px}
 .tiles img{display:block;width:50px;height:50px;margin-bottom:12px}
 .tiles b{display:block;font:800 18px/1.4 var(--title)}
 .tiles span{color:var(--muted);font-size:15.5px;line-height:1.5;display:block}
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-.news a{display:block;padding:20px;border-radius:12px;background:var(--band);color:inherit;text-decoration:none}
-.news a:hover b{color:var(--link)}
-.news b{margin-right:10px;font:800 18px/1.4 var(--title)}
-.news a>span:last-child{display:block;margin-top:8px;color:var(--muted);font-size:15.5px}
-.more{float:right;font-weight:700;margin-top:3px}
-@media (max-width:1100px){.home>*{grid-column:1/-1!important}.tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.news{grid-template-columns:1fr}}
+@media (max-width:1100px){.home>*{grid-column:1/-1!important}.tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 @media (max-width:860px){.home .main{flex-direction:column}.phones{flex:none;height:260px;padding:22px 22px 0;gap:12px}.main .about{padding:24px 18px}.main .about>img{width:64px;height:64px}}
 @media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.facts div{padding:16px var(--side)}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.card{padding:20px 18px}}
 .shot{display:block;width:100%;height:auto}
@@ -315,14 +303,9 @@ details p{color:var(--muted);margin:0 0 18px}
 .text :is(p,li){margin:8px 0;break-inside:avoid}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--band);border-radius:3px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
 
-footer{padding:38px 0 30px;color:var(--muted);font-size:15px;background:var(--foot);border-top:1px solid var(--line)}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:26px}
-footer .brand{gap:11px;color:var(--text);margin:0 0 12px;font-size:18px}
-footer b{display:block;margin-bottom:6px;color:var(--text);font-family:var(--title)}
-footer a:not(.brand){display:block;width:fit-content;padding:4px 0;color:var(--muted);text-decoration:none}
-footer a:not(.brand):hover{color:var(--text);text-decoration:underline}
-footer p{margin:0;max-width:46em}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>:first-child{grid-column:1/-1}}
+footer{padding:22px 0;color:var(--muted);font-size:15px;background:var(--foot);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 26px}
+footer a{color:inherit}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .plain-list{margin:14px 0 0;padding-left:20px;line-height:1.8}

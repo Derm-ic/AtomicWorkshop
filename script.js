@@ -37,13 +37,6 @@ const CONFIG = {
   menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
   links.addEventListener("click", () => openMenu(false));
 
-  // ---- the server's address: press it to copy it ----
-  const ip = $("ip");
-  ip.addEventListener("click", () => {
-    const old = ip.innerHTML, say = t => { ip.textContent = t; setTimeout(() => { ip.innerHTML = old; }, 1300); };
-    (navigator.clipboard ? navigator.clipboard.writeText("skyblock.net") : Promise.reject()).then(() => say("Address copied"), () => say("Couldn't copy it"));
-  });
-
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
@@ -51,7 +44,7 @@ const CONFIG = {
     ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
-    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "client.html#gradient", "colours message"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
+    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
   ];
   const search = $("search"), asked = $("search-text"), found = $("found");
   let at = 0;
@@ -296,7 +289,9 @@ const CONFIG = {
       const words = [now === "all" ? "" : now, phone, only ? "hotfix" : ""].filter(Boolean);
       history.replaceState(null, "", words.length ? "#" + words.join("+") : location.pathname + location.search); show();
     };
-    for (const k of ["all", ...Object.keys(KINDS)]) {
+    // only the kinds there are; with one, nothing to choose
+    const kinds = Object.keys(KINDS).filter(k => list.some(v => v.type === k));
+    for (const k of ["all", ...kinds]) {
       const b = make("button", k); b.type = "button";
       b.append(k === "all" ? "All" : KINDS[k][0], make("small"));
       b.addEventListener("click", () => { now = k; choose(); });
@@ -311,7 +306,7 @@ const CONFIG = {
     }
     hot.type = "button"; hot.append("Hotfix", make("small")); hot.title = "Show only hotfixes";
     hot.addEventListener("click", () => { only = !only; choose(); });
-    box.replaceChildren(group, phones, hot); box.hidden = false;
+    box.replaceChildren(...(kinds.length > 1 ? [group] : []), phones, ...(list.some(v => v.hotfix) ? [hot] : [])); box.hidden = false;
     show(); go();
   };
 
@@ -350,24 +345,12 @@ const CONFIG = {
       : list.length ? "" : none || "There is nothing to download yet.";
   };
 
-  // the home page: the three newest versions that aren't Dev, and one line about each
-  const showNews = list => {
-    const box = $("news"), news = list.filter(v => v.type !== "dev" && (v.notes || v.changes.length)).slice(0, 3);
-    if (!box || !news.length) return;
-    $("news-card").hidden = false;
-    box.replaceChildren(...news.map(v => {
-      const a = make("a"); a.href = "client.html#" + v.type;
-      a.append(make("b", "", v.tag.replace(/-(alpha|beta|dev|hotfix)\b/gi, "")), tagOf(v.type), make("span", "", v.notes.split("\n")[0] || v.changes[0]));
-      return a;
-    }));
-  };
-
   if (document.querySelector("[data-download]") || $("versions")) {
     let failed = false;
     const miss = () => { failed = true; };
     Promise.all([own(miss), releases(miss)]).then(([mine, theirs]) => {
       const list = merge(mine, theirs);
-      setButtons(list); showNews(list); showKinds(list, failed);
+      setButtons(list); showKinds(list, failed);
     });
   }
 })();

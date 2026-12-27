@@ -1,171 +1,74 @@
 [
-  {
-    "file": "SkyblockClient-v2.3-dev.apk",
-    "date": "2026-12-26",
-    "size": 11627349,
-    "tags": [
-      "Dev"
-    ],
-    "notes": "Bedrock mode connects again, in the way new Bedrock versions do.",
-    "changes": [
-      "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
-      "New Bedrock versions work without an app update: the app looks them up by itself.",
-      "Clearer error texts when a Bedrock connection doesn't work.",
-      "The app is about 3 MB smaller."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.75-beta.apk",
-    "date": "2026-12-26",
-    "size": 15053141,
-    "tags": [
-      "Dev"
-    ],
-    "notes": "Play with up to three accounts at the same time.",
-    "changes": [
-      "Up to 3 accounts connected at once: pick another account on the Server tab while you're connected and tap \"Connect as …\".",
-      "Hold \"Return to game\" to choose which account to go back to, or to connect another one.",
-      "Each account keeps its own chat, inventory and scoreboard, and LifeGuard, Anti-AFK and auto-reply keep working for the ones in the background.",
-      "The game version and Bedrock mode are locked while you're connecting or connected, so all accounts play the same edition.",
-      "The notification lists all connected accounts, and its button disconnects them all."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.74-beta.apk",
-    "date": "2026-12-26",
-    "size": 15036745,
-    "tags": [
-      "Dev"
-    ],
-    "notes": "Search for members, reconnect right away, and clear error codes for Bedrock mode.",
-    "changes": [
-      "Forum search finds members by name, with their pictures. Results open the member's profile at the right post.",
-      "Profile pictures show in search results and in the list of who reacted.",
-      "Forum pictures load faster and stay on your phone, so they aren't downloaded again each time.",
-      "Thread lists show the tag in front of the thread's name, and the pin on the right.",
-      "\"Reconnect now\" skips the wait after a disconnect, and the Reconnect button is readable in every theme.",
-      "Bedrock mode has eight new error codes (23 to 30) that say what went wrong and what to try. It never uses preview versions.",
-      "Texts you see while waiting shine, and pictures in spoilers say \"Fetching…\" while they load."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.73-beta.apk",
-    "date": "2026-12-26",
-    "size": 15003977,
-    "tags": [
-      "Dev"
-    ],
-    "notes": "The app now runs on its own Minecraft library, AtomicProtocolLib, and joins every version up to 26.4.1.",
-    "changes": [
-      "Join as any Java Edition version from 1.8 to 26.4.1. New: 26.2, 26.3, 26.4 and 26.4.1.",
-      "The app uses its own library to talk to servers, so new Minecraft versions can be added sooner. The download is 4 MB smaller.",
-      "Interact opens a chest even when an item lies on the ground next to it.",
-      "iOS: the first iPhone file. It can sign in and join servers, but it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.73-beta.ipa",
-    "date": "2026-12-26",
-    "size": 18341806,
-    "tags": [
-      "Dev"
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.72-beta.apk",
-    "date": "2026-12-26",
-    "size": 19070494,
-    "tags": [
-      "Beta"
-    ],
-    "notes": "The texts you see while waiting for a forum page or Tab completions now glimmer.",
-    "changes": [
-      "\"Getting this page ready…\" on forum pages and \"Asking the server…\" for Tab completions glimmer while you wait. They stay plain with Reduce motion on."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.71-beta.apk",
-    "date": "2026-12-26",
-    "size": 18975657,
-    "notes": "Edit your userscripts, or add your own from a file or a link.",
-    "changes": [
-      "Every userscript has an Edit button, with coloured code and a search bar. Changes to a built-in one can be undone.",
-      "Write a userscript yourself, or add one from a file or a link.",
-      "Skyblock Extras is no longer built in. One button gets it from its author."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.70-beta.apk",
-    "date": "2026-12-26",
-    "size": 18929931,
-    "notes": "Bedrock mode uses its own address and shows your gamertag.",
-    "tags": [
-      "Beta",
-      "Hotfix"
-    ],
-    "changes": [
-      "Bedrock mode only connects to bedrock.skyblock.net, port 19132.",
-      "Your account shows your Xbox gamertag in Bedrock mode, like .Name."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.69-beta.apk",
-    "date": "2026-12-26",
-    "size": 18929931,
-    "notes": "Bedrock mode, your own resource packs, and a sharper 3D view with smooth lighting.",
-    "changes": [
-      "Bedrock mode: join as Minecraft: Bedrock Edition. It's in Settings › Minecraft › Game Version.",
-      "Add your own resource packs. They change blocks, items, hearts and food, in menus and in 3D.",
-      "The 3D view is sharper and faster, with smooth lighting and the game's own shapes for stairs, doors, chests, heads and more.",
-      "Signs show their text, and redstone looks like it does in the game.",
-      "Press Jump twice to fly, when the server lets you.",
-      "The player list shows the server's speed and your ping at the top.",
-      "The Disconnect button in the notification disconnects you, and five connection bugs are fixed.",
-      "Spoilers, top bars and the widget have a cleaner look, and Islands has a Share button."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.68-beta.apk",
-    "date": "2026-12-26",
-    "size": 17550079,
-    "notes": "Every game menu now works. Forum fixes, a better code editor and a new Wiki Dark.",
-    "changes": [
-      "Every menu works: enchanting, stonecutter, loom, beacon, villager trades, lectern, crafter, furnaces and brewing stands.",
-      "Renaming in an anvil works, with the price in levels.",
-      "Forums: see who reacted, edit posts that wouldn't open before, and read every spoiler.",
-      "You're shown as signed in to the forums as soon as the app opens.",
-      "A new code editor for plugins, themes and wiki pages, with search.",
-      "Wiki previews look like the page itself, and Wiki Dark is rewritten."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.67-beta.apk",
-    "date": "2026-12-25",
-    "size": 17498899,
-    "notes": "Menus and the inventory are laid out like the game's.",
-    "changes": [
-      "The inventory and menus are laid out like the game's.",
-      "A Recipes button in every menu that makes something. Pick a recipe and the items go in for you.",
-      "Moving items is steadier, and a smithing table from before 1.20 has its own look.",
-      "Editing a forum post shows its text again, and a post is no longer lost when the forum answers with an error.",
-      "Subforums come first, above the page numbers.",
-      "Economy, Classic and Skywars each keep their own map.",
-      "Plugins, notifications, app lock and Anti-AFK have bug fixes."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.6-beta.apk",
-    "date": "2026-12-25",
-    "size": 17431766,
-    "changes": [
-      "Sky Hop has fixes to its look and its bugs.",
-      "The app can update itself in Settings › About › Updates.",
-      "The browser view no longer has an extra X button."
-    ]
-  },
-  {
-    "file": "SkyblockClient-v0.2.2.5-beta.apk",
-    "date": "2026-12-23",
-    "size": 17407726
-  }
+ {
+  "file": "SkyblockClient-v2.3-dev.apk",
+  "date": "2026-12-26",
+  "size": 11627349,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "Bedrock mode connects again, in the way new Bedrock versions do.",
+  "changes": [
+   "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
+   "New Bedrock versions work without an app update: the app looks them up by itself.",
+   "Clearer error texts when a Bedrock connection doesn't work.",
+   "The app is about 3 MB smaller."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v0.2.2.75-beta.apk",
+  "date": "2026-12-26",
+  "size": 15053141,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "Play with up to three accounts at the same time.",
+  "changes": [
+   "Up to 3 accounts connected at once: pick another account on the Server tab while you're connected and tap \"Connect as …\".",
+   "Hold \"Return to game\" to choose which account to go back to, or to connect another one.",
+   "Each account keeps its own chat, inventory and scoreboard, and LifeGuard, Anti-AFK and auto-reply keep working for the ones in the background.",
+   "The game version and Bedrock mode are locked while you're connecting or connected, so all accounts play the same edition.",
+   "The notification lists all connected accounts, and its button disconnects them all."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v0.2.2.74-beta.apk",
+  "date": "2026-12-26",
+  "size": 15036745,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "Search for members, reconnect right away, and clear error codes for Bedrock mode.",
+  "changes": [
+   "Forum search finds members by name, with their pictures. Results open the member's profile at the right post.",
+   "Profile pictures show in search results and in the list of who reacted.",
+   "Forum pictures load faster and stay on your phone, so they aren't downloaded again each time.",
+   "Thread lists show the tag in front of the thread's name, and the pin on the right.",
+   "\"Reconnect now\" skips the wait after a disconnect, and the Reconnect button is readable in every theme.",
+   "Bedrock mode has eight new error codes (23 to 30) that say what went wrong and what to try. It never uses preview versions.",
+   "Texts you see while waiting shine, and pictures in spoilers say \"Fetching…\" while they load."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v0.2.2.73-beta.apk",
+  "date": "2026-12-26",
+  "size": 15003977,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "The app now runs on its own Minecraft library, AtomicProtocolLib, and joins every version up to 26.4.1.",
+  "changes": [
+   "Join as any Java Edition version from 1.8 to 26.4.1. New: 26.2, 26.3, 26.4 and 26.4.1.",
+   "The app uses its own library to talk to servers, so new Minecraft versions can be added sooner. The download is 4 MB smaller.",
+   "Interact opens a chest even when an item lies on the ground next to it.",
+   "iOS: the first iPhone file. It can sign in and join servers, but it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v0.2.2.73-beta.ipa",
+  "date": "2026-12-26",
+  "size": 18341806,
+  "tags": [
+   "Dev"
+  ]
+ }
 ]
