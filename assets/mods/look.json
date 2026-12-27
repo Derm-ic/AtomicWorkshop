@@ -2,7 +2,7 @@
   "format": 1,
   "id": "look",
   "name": "Player list and look",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Atomic",
   "description": "How the player list and the chat look on every server. A module for one server changes what it wants of it there.",
   "look": {
@@ -19,11 +19,11 @@
   },
   "tabList": {
     "enabled": true,
-    "title": "{count} online",
+    "title": "",
     "header": true,
     "footer": true,
     "heads": true,
-    "ping": "both",
+    "ping": "bars",
     "tps": true,
     "yourPing": true,
     "you": true,
