@@ -3,7 +3,7 @@
 A small static website for the app. It's plain HTML and CSS with one small script: no build step, no frameworks, nothing to install. It has:
 
 - **`index.html`**: the home page, with a button that downloads the app straight away, the features and the questions
-- **`versions.html`**: every version of the app, newest first, each with its own Download button
+- **`client.html`**: every version of the app, newest first, each with its own Download button
 - **`guide.html`**: the setup guide for players
 - **`privacy.html`**: what the app does with data
 - **`404.html`**: the "not found" page
@@ -15,7 +15,7 @@ To see how it works and how to change things, read **EDITING.md**.
 ## Files
 | File | What it is |
 |---|---|
-| `index.html`, `versions.html`, `guide.html`, `privacy.html`, `404.html` | The pages |
+| `index.html`, `client.html`, `mods.html`, `guide.html`, `privacy.html`, `404.html` | The pages |
 | `style.css` | The whole look: flat colours, all set at the top (`--btn` is the button colour) |
 | `script.js` | The light / dark button, the phone menu, and the downloads (`CONFIG` at the top) |
 | `assets/logo.svg` | The logo and the browser-tab icon |
@@ -28,7 +28,7 @@ To see how it works and how to change things, read **EDITING.md**.
 | `SETUP.md`, `EDITING.md` | These guides: how to put the site online, and how it works and how to change it |
 
 ## 1. Add a version
-Pressing **Download for Android** downloads the file straight away. **Versions** (`versions.html`) lists every version.
+Pressing **Download for Android** downloads the file straight away. **Versions** (`client.html`) lists every version.
 
 ### Put the file in the assets folder
 1. In this repo, open `assets/downloads/` › **Add file › Upload files**, and drop in the APK, e.g. `SkyblockClient-v0.2.3-beta.apk`.

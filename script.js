@@ -2,7 +2,7 @@
 const CONFIG = {
   // The website's own "owner/repo" on GitHub, and the folder in it where you put the app files.
   // Every .apk or .ipa in that folder is listed by itself. versions.json in it can add a date and what's new (see SETUP.md).
-  site: "Derm-ic/Skyblock-Client-Website",
+  site: "Derm-ic/AtomicWorkshop",
   folder: "assets/downloads/",
   // The app's "owner/repo". If it is public, the files in its releases are listed too.
   // When a version is in both places, the website's own file is the one that is downloaded.
@@ -46,12 +46,12 @@ const CONFIG = {
 
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
-    ["Download for Android", "versions.html#android", "apk install"], ["Download for iPhone", "versions.html#ios", "ios ipa apple"],
-    ["All versions", "versions.html", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
+    ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
+    ["Skyblock Client", "client.html", "app phone"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
     ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
-    ["Look around the app", "index.html#tour", "screenshots map 3d forums"], ["Gradient maker", "index.html#gradient", "colours message"], ["Questions", "index.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
+    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "client.html#gradient", "colours message"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
   ];
   const search = $("search"), asked = $("search-text"), found = $("found");
   let at = 0;
@@ -61,7 +61,7 @@ const CONFIG = {
     at = Math.max(0, Math.min(at, hits.length - 1));
     found.replaceChildren(...hits.map(([name, url], i) => {
       const li = make("li"), a = make("a", i === at ? "at" : "", name), page = url.split(".")[0];
-      a.href = url; a.append(make("span", "", page === "index" ? "Home" : page[0].toUpperCase() + page.slice(1)));
+      a.href = url; a.append(make("span", "", page === "index" ? "Home" : page === "client" ? "Skyblock Client" : page[0].toUpperCase() + page.slice(1)));
       a.addEventListener("click", () => search.close()); li.append(a); return li;
     }));
     if (!hits.length) found.append(make("p", "", "Nothing found"));
@@ -266,15 +266,17 @@ const CONFIG = {
     return t;
   };
 
-  // versions.html: the row of kinds to shift between, and Android, iOS and Hotfix, which work together with any of them.
-  // What you chose is in the address (versions.html#beta+hotfix, versions.html#ios), so a link can open the page that way.
+  // client.html: the row of kinds to shift between, and Android, iOS and Hotfix, which work together with any of them.
+  // What you chose is in the address (client.html#beta+hotfix, client.html#ios), so a link can open the page that way.
   const showKinds = (list, failed) => {
     const box = $("kinds");
     if (!box) return showList(list, failed);
     let now, phone, only;
     const read = () => { const asked = location.hash.slice(1).split("+"); now = asked.find(w => KINDS[w]) || "all"; phone = asked.find(w => PHONES[w]) || ""; only = asked.includes("hotfix"); };
     read();
-    addEventListener("hashchange", () => { read(); show(); });
+    addEventListener("hashchange", () => { read(); show(); go(); });
+    // a link to one kind or phone goes straight to the list
+    const go = () => { if (location.hash.slice(1).split("+").some(w => KINDS[w] || PHONES[w] || w === "hotfix" || w === "all")) $("all").scrollIntoView(); };
     const phones = make("div", "seg"), phoneButtons = new Map();
     phones.setAttribute("role", "group"); phones.setAttribute("aria-label", "Phone");
     const group = make("div", "seg"), hot = make("button", "hot"), buttons = new Map();
@@ -310,7 +312,7 @@ const CONFIG = {
     hot.type = "button"; hot.append("Hotfix", make("small")); hot.title = "Show only hotfixes";
     hot.addEventListener("click", () => { only = !only; choose(); });
     box.replaceChildren(group, phones, hot); box.hidden = false;
-    show();
+    show(); go();
   };
 
   const opened = new Set();   // the drop-downs you opened stay open when you switch between the kinds
@@ -354,7 +356,7 @@ const CONFIG = {
     if (!box || !news.length) return;
     $("news-card").hidden = false;
     box.replaceChildren(...news.map(v => {
-      const a = make("a"); a.href = "versions.html#" + v.type;
+      const a = make("a"); a.href = "client.html#" + v.type;
       a.append(make("b", "", v.tag.replace(/-(alpha|beta|dev|hotfix)\b/gi, "")), tagOf(v.type), make("span", "", v.notes.split("\n")[0] || v.changes[0]));
       return a;
     }));
