@@ -1,4 +1,4 @@
-# Skyblock Client website: how to set it up
+# AtomicWorkshop (the website): how to set it up
 
 A small static website for the app. It's plain HTML and CSS with one small script: no build step, no frameworks, nothing to install. It has:
 

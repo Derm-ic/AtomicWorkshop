@@ -1,4 +1,4 @@
-# Skyblock Client website: editing guide
+# AtomicWorkshop (the website): editing guide
 
 How the website works, where every part lives, and how to change the common things yourself, no coding experience needed.
 For putting it online, see **SETUP.md**.
