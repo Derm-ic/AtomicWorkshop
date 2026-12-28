@@ -272,7 +272,7 @@ const CONFIG = {
     const fits = (v, k, p = phone, h = only) => (k === "all" || v.type === k) && (!p || has(v, p)) && (!h || v.hotfix);
     const count = (...choice) => list.filter(v => fits(v, ...choice)).length;
     const show = () => {
-      for (const [k, b] of buttons) { b.setAttribute("aria-pressed", String(k === now)); b.lastChild.textContent = count(k); }
+      for (const [k, b] of buttons) { b.setAttribute("aria-pressed", String(k === now)); const n = count(k); b.lastChild.textContent = n; b.classList.toggle("none", !n); }
       for (const [p, b] of phoneButtons) { b.setAttribute("aria-pressed", String(p === phone)); b.lastChild.textContent = count(now, p); }
       hot.setAttribute("aria-pressed", String(only)); hot.lastChild.textContent = count(now, phone, true);
       // with a phone chosen, only its own files are offered
@@ -284,9 +284,8 @@ const CONFIG = {
       const words = [now === "all" ? "" : now, phone, only ? "hotfix" : ""].filter(Boolean);
       history.replaceState(null, "", words.length ? "#" + words.join("+") : location.pathname + location.search); show();
     };
-    // only the kinds there are; with one, nothing to choose
-    const kinds = Object.keys(KINDS).filter(k => list.some(v => v.type === k));
-    for (const k of ["all", ...kinds]) {
+    // every kind, also those with no version yet; with a single version there is nothing to choose
+    for (const k of ["all", ...Object.keys(KINDS)]) {
       const b = make("button", k); b.type = "button";
       b.append(k === "all" ? "All" : KINDS[k][0], make("small"));
       b.addEventListener("click", () => { now = k; choose(); });
@@ -301,7 +300,7 @@ const CONFIG = {
     }
     hot.type = "button"; hot.append("Hotfix", make("small")); hot.title = "Show only hotfixes";
     hot.addEventListener("click", () => { only = !only; choose(); });
-    box.replaceChildren(...(kinds.length > 1 ? [group] : []), ...(Object.keys(PHONES).every(p => list.some(v => has(v, p))) ? [phones] : []), ...(list.some(v => v.hotfix) ? [hot] : [])); box.hidden = false;
+    box.replaceChildren(...(list.length > 1 ? [group] : []), ...(Object.keys(PHONES).every(p => list.some(v => has(v, p))) ? [phones] : []), ...(list.some(v => v.hotfix) ? [hot] : [])); box.hidden = false;
     show(); go();
   };
 

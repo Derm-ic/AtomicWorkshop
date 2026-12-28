@@ -304,6 +304,7 @@ details p{color:var(--muted);margin:0 0 18px}
 .kinds .hot{border:1px dashed var(--line)}
 .kinds .hot::before{content:"+";margin-right:-3px}
 .kinds small{font-size:13px;font-weight:400;opacity:.8}
+.kinds button.none{opacity:.55}   /* a kind with no version yet */
 
 /* the list of versions (versions.html): one row each, made by script.js */
 .versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;align-items:start;list-style:none;margin:24px 0 0;padding:0}
