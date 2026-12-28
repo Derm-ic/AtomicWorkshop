@@ -23,21 +23,30 @@
   <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div></header>
 <main>
-<div class="top"><h1>Modules</h1><p>Change Atomic Chat UI with a small text file: a look for one server, your own tabs, buttons and alerts.</p></div>
+<div class="top"><h1>Modules</h1><p>Change how Atomic Chat UI looks on a server: its ranks, colours, tabs, buttons and alerts.</p></div>
 <div class="page manual">
-<nav class="jump card" aria-label="On this page"><div><b>On this page</b><a href="#add">Add a module</a><a href="#make">Make your own</a><a href="#look">Colours and shape</a><a href="#list">Player list</a><a href="#menu">Player menu</a><a href="#chat">Tabs, buttons, alerts</a><a href="#auto">Things sent by themselves</a><a href="#server">A server's chat</a><a href="#patterns">Patterns</a><a href="#help">If it doesn't work</a></div></nav>
+<nav class="jump card" aria-label="On this page"><div><b>On this page</b><a href="#add">Add a module</a><a href="#make">Make your own</a><a href="#file">As a file</a><a href="#ranks">Ranks</a><a href="#look">Colours and shape</a><a href="#list">Player list</a><a href="#menu">Player menu</a><a href="#chat">Tabs, buttons, alerts</a><a href="#auto">Things sent by themselves</a><a href="#server">A server's chat</a><a href="#patterns">Patterns</a><a href="#help">If it doesn't work</a></div></nav>
 <div class="parts">
 <section class="card" id="add"><div>
   <h2>Add a module</h2>
   <ol>
-    <li>Download one: <a href="assets/mods/skyblock.json" download>skyblock.json</a> for skyblock.net, <a href="assets/mods/my-server.json" download>my-server.json</a> (a look for one server) or <a href="assets/mods/example.json" download>example.json</a> (one of each thing).</li>
-    <li>In the game, type <code>/atomicchat</code>, open <b>Modules</b> and press <b>Open folder</b>. Put the file there.</li>
-    <li>Press <b>Reload</b> next to it. The module is in the list, with a switch.</li>
+    <li>In the game, type <code>/atomicchat</code> and open <b>Modules</b>.</li>
+    <li>Press <b>Install modules</b>, then <b>Install</b> beside the one you want. Those for the server you are on come first.</li>
   </ol>
+  <p>Or download a file: <a href="assets/mods/skyblock.json" download>skyblock.json</a> for skyblock.net, <a href="assets/mods/my-server.json" download>my-server.json</a> (a look for one server) or <a href="assets/mods/example.json" download>example.json</a> (one of each thing). Press <b>Open folder</b> on the Modules page and put it there; it is read by itself.</p>
 </div></section>
 <section class="card" id="make"><div>
   <h2>Make your own</h2>
-  <p>Open Notepad, paste this, and save it as <code>my-look.json</code> in that folder:</p>
+  <ol>
+    <li>On the Modules page, press <b>Make one</b>.</li>
+    <li>Open <b>Ranks</b>, <b>Colors</b>, <b>Tabs</b> or any other card and fill in what you want. The rest stays as it is.</li>
+    <li>Press <b>Save</b>. The module is on at once.</li>
+  </ol>
+  <p>To change one later, click it in the list. <b>File</b> has it as text, to copy and share.</p>
+</div></section>
+<section class="card" id="file"><div>
+  <h2>As a file</h2>
+  <p>A module is a text file, so it can be written by hand too. Paste this in Notepad and save it as <code>my-look.json</code> in the folder:</p>
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code>{
   <b>"format"</b>: 1,
   <b>"id"</b>: <i>"my-look"</i>,
@@ -52,6 +61,15 @@
 }</code></pre></div>
   <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td>A short name of its own, in small letters. Two modules with the same id: yours wins over the mod's.</td></tr><tr><td><code>name</code>, <code>author</code>, <code>description</code></td><td>What the settings show.</td></tr><tr><td><code>servers</code></td><td>Where it is on. Leave it out for every server.</td></tr></tbody></table></div>
   <p>Everything below goes in the same file, before the last <code>}</code>, with a comma between the parts. Use only what you want to change.</p>
+</div></section>
+<section class="card" id="ranks"><div>
+  <h2>Ranks</h2>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"ranks"</b>: [
+  { <b>"rank"</b>: <i>"[VIP]"</i>, <b>"show"</b>: <i>"VIP"</i>, <b>"color"</b>: <i>"#55FF55"</i> },
+  { <b>"rank"</b>: <i>"[Mod]"</i>, <b>"show"</b>: <i>"Moderator"</i> },
+  { <b>"rank"</b>: <i>"[G]"</i>, <b>"hide"</b>: true }
+]</code></pre></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>rank</code></td><td>The rank as the server writes it</td></tr><tr><td><code>show</code></td><td>What to show instead. <code>&amp;</code> colours work</td></tr><tr><td><code>color</code></td><td>Its colour. Without one, the server's</td></tr><tr><td><code>hide</code></td><td><code>true</code>: leave it out</td></tr></tbody></table></div>
 </div></section>
 <section class="card" id="look"><div>
   <h2>Colours and shape</h2>
@@ -134,6 +152,7 @@
   ],
   <b>"commands"</b>: { <b>"dm"</b>: <i>"msg {name} "</i>, <b>"reply"</b>: <i>"r "</i> }
 }</code></pre></div>
+  <p>Is a word taken for a player, as in "Shop: closed"? Add <code>"serverLines": { "notPlayers": ["Shop"] }</code> to <code>"server"</code>.</p>
   <p><code>sent</code> is a message you sent, <code>dm</code> one you got, <code>line</code> normal chat. Each needs the parts <code>name</code> and <code>message</code>; <code>rank</code> is optional. <code>tabs</code> are the server's own channels; <code>switch</code> is the command that is sent when you open one, so that you write there. <a href="assets/mods/skyblock.json" download>skyblock.json</a> is a full example.</p>
 </div></section>
 <section class="card" id="patterns"><div>
@@ -144,9 +163,8 @@
 <section class="card" id="help"><div>
   <h2>If it doesn't work</h2>
   <ul>
-    <li>It isn't in the list: the Modules page says under <b>Couldn't be read</b> which file was left out and why. Usually a comma or a quote is missing.</li>
+    <li>It isn't in the list: the Modules page says under <b>Can't be read</b> which file was left out, why, and on which line. Press <b>Fix it</b> to change it there.</li>
     <li>It's in the list but nothing changes: check the address in <code>servers</code>, and that the switch is on.</li>
-    <li>You changed the file: press <b>Reload</b> again.</li>
   </ul>
 </div></section>
 </div>
