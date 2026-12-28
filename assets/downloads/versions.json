@@ -6,31 +6,33 @@
   "tags": [
    "Dev"
   ],
-  "notes": "Bedrock mode connects again on Android, and the iPhone app doesn't close at start-up any more.",
+  "notes": "Bedrock mode connects again on Android. The iPhone app is still a test version.",
   "changes": [
    "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
    "New Bedrock versions work without an app update: the app looks them up by itself.",
    "Clearer error texts when a Bedrock connection doesn't work.",
    "The app is about 3 MB smaller.",
-   "iOS: the app opens now. Before, it closed right away because its icons and fonts weren't in the file, and because of errors at start-up.",
-   "iOS: it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
+   "iOS: the logo shows on the Home Screen, and the icons and fonts are in the app.",
+   "iOS: the first chat line doesn't close the app any more.",
+   "iOS: test version. It can still close when you open it, which is being worked on. Install it with AltStore, Sideloadly or TrollStore."
   ]
  },
  {
   "file": "SkyblockClient-v2.3-dev.ipa",
-  "date": "2026-12-27",
-  "size": 22908225,
+  "date": "2026-12-28",
+  "size": 23939999,
   "tags": [
    "Dev"
   ],
-  "notes": "Bedrock mode connects again on Android, and the iPhone app doesn't close at start-up any more.",
+  "notes": "Bedrock mode connects again on Android. The iPhone app is still a test version.",
   "changes": [
    "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
    "New Bedrock versions work without an app update: the app looks them up by itself.",
    "Clearer error texts when a Bedrock connection doesn't work.",
    "The app is about 3 MB smaller.",
-   "iOS: the app opens now. Before, it closed right away because its icons and fonts weren't in the file, and because of errors at start-up.",
-   "iOS: it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
+   "iOS: the logo shows on the Home Screen, and the icons and fonts are in the app.",
+   "iOS: the first chat line doesn't close the app any more.",
+   "iOS: test version. It can still close when you open it, which is being worked on. Install it with AltStore, Sideloadly or TrollStore."
   ]
  },
  {
