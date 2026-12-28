@@ -116,7 +116,8 @@
   { <b>"name"</b>: <i>"All"</i>, <b>"all"</b>: true },
   { <b>"name"</b>: <i>"Trades"</i>, <b>"match"</b>: [<i>"(?i)selling|buying|trade"</i>] }
 ]]</code></pre></div>
-  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>match</code></td><td>Lines that go in the tab (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>exclude</code></td><td>Lines that stay out of it</td></tr><tr><td><code>all</code></td><td>Every line</td></tr><tr><td><code>others</code></td><td>Every line no other tab wants</td></tr><tr><td><code>switch</code></td><td>A command that is sent when you open it, without the <code>/</code></td></tr><tr><td><code>prefixBy</code></td><td>What goes before your messages while it is open: a sign, or a command</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>match</code></td><td>Lines that go in the tab (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>exclude</code></td><td>Lines that stay out of it</td></tr><tr><td><code>all</code></td><td>Every line</td></tr><tr><td><code>others</code></td><td>Every line no other tab wants</td></tr><tr><td><code>switch</code></td><td>A command that is sent when you open it, without the <code>/</code></td></tr><tr><td><code>prefixBy</code></td><td>What goes before your messages while it is open: a sign, or a command</td></tr><tr><td><code>command</code></td><td>A command that opens it, such as <code>gc</code> for <code>/gc</code></td></tr></tbody></table></div>
+  <p>Every tab opens with a command: <code>/tab global</code>, or <code>/tab glo</code>, or its number. <code>/tab</code> alone lists them.</p>
   <h3>Your messages</h3>
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"suffix"</b>: <i>" :)"</i>,
 <b>"chatTabs"</b>: [[
