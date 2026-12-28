@@ -67,9 +67,10 @@
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"ranks"</b>: [
   { <b>"rank"</b>: <i>"[VIP]"</i>, <b>"show"</b>: <i>"VIP"</i>, <b>"color"</b>: <i>"#55FF55"</i> },
   { <b>"rank"</b>: <i>"[Mod]"</i>, <b>"show"</b>: <i>"Moderator"</i> },
-  { <b>"rank"</b>: <i>"[G]"</i>, <b>"hide"</b>: true }
+  { <b>"rank"</b>: <i>"[G]"</i>, <b>"hide"</b>: true },
+  { <b>"matchColor"</b>: [<i>"#FF55FF"</i>], <b>"show"</b>: <i>"Builder"</i>, <b>"color"</b>: <i>"#FF55FF"</i> }
 ]</code></pre></div>
-  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>rank</code></td><td>The rank as the server writes it</td></tr><tr><td><code>show</code></td><td>What to show instead. <code>&amp;</code> colours work</td></tr><tr><td><code>color</code></td><td>Its colour. Without one, the server's</td></tr><tr><td><code>hide</code></td><td><code>true</code>: leave it out</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>rank</code></td><td>The rank as the server writes it</td></tr><tr><td><code>show</code></td><td>What to show instead. <code>&amp;</code> colours work</td></tr><tr><td><code>color</code></td><td>Its colour. Without one, the server's</td></tr><tr><td><code>hide</code></td><td><code>true</code>: leave it out</td></tr><tr><td><code>matchColor</code></td><td>Only for names in one of these colours. Without <code>rank</code>, the colour alone is enough</td></tr></tbody></table></div>
 </div></section>
 <section class="card" id="look"><div>
   <h2>Colours and shape</h2>
@@ -88,7 +89,7 @@
     { <b>"name"</b>: <i>"Admins"</i>, <b>"match"</b>: <i>"^\\[Admin\\]"</i>, <b>"color"</b>: <i>"#FF5555"</i> }
   ]
 }</code></pre></div>
-  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>false</code>: Minecraft's own list</td></tr><tr><td><code>title</code></td><td>A line under the footer. <code>{count}</code> is how many players are on</td></tr><tr><td><code>header</code> <code>footer</code></td><td><code>true</code>, <code>false</code>, or your own text with <code>&amp;</code> colours</td></tr><tr><td><code>heads</code> <code>tps</code> <code>yourPing</code></td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>ping</code></td><td><code>both</code>, <code>bars</code>, <code>number</code> or <code>none</code></td></tr><tr><td><code>you</code> <code>youColor</code></td><td>Whether your own row stands out, and its colour</td></tr><tr><td><code>rows</code></td><td>Players in one column, 5 to 60</td></tr><tr><td><code>sort</code></td><td><code>server</code>, <code>name</code> or <code>ping</code></td></tr><tr><td><code>hide</code></td><td>Players to leave out (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>groups</code></td><td>Groups for the list beside the chat</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>false</code>: Minecraft's own list</td></tr><tr><td><code>title</code></td><td>The first line. <code>{count}</code> is how many players are on</td></tr><tr><td><code>header</code> <code>footer</code></td><td><code>true</code>, <code>false</code>, or your own text with <code>&amp;</code> colours</td></tr><tr><td><code>heads</code> <code>tps</code> <code>yourPing</code></td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>ping</code></td><td><code>both</code>, <code>bars</code>, <code>number</code> or <code>none</code></td></tr><tr><td><code>you</code> <code>youColor</code></td><td>Whether your own row stands out, and its colour</td></tr><tr><td><code>rows</code></td><td>Players in one column, 5 to 60</td></tr><tr><td><code>sort</code></td><td><code>server</code>, <code>name</code> or <code>ping</code></td></tr><tr><td><code>hide</code></td><td>Players to leave out (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>groups</code></td><td>Groups for the list beside the chat</td></tr></tbody></table></div>
 </div></section>
 <section class="card" id="menu"><div>
   <h2>Player menu</h2>
@@ -115,7 +116,14 @@
   { <b>"name"</b>: <i>"All"</i>, <b>"all"</b>: true },
   { <b>"name"</b>: <i>"Trades"</i>, <b>"match"</b>: [<i>"(?i)selling|buying|trade"</i>] }
 ]]</code></pre></div>
-  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>match</code></td><td>Lines that go in the tab (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>exclude</code></td><td>Lines that stay out of it</td></tr><tr><td><code>all</code></td><td>Every line</td></tr><tr><td><code>others</code></td><td>Every line no other tab wants</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody><tr><td><code>match</code></td><td>Lines that go in the tab (<a href="#patterns">patterns</a>)</td></tr><tr><td><code>exclude</code></td><td>Lines that stay out of it</td></tr><tr><td><code>all</code></td><td>Every line</td></tr><tr><td><code>others</code></td><td>Every line no other tab wants</td></tr><tr><td><code>switch</code></td><td>A command that is sent when you open it, without the <code>/</code></td></tr><tr><td><code>prefixBy</code></td><td>What goes before your messages while it is open: a sign, or a command</td></tr></tbody></table></div>
+  <h3>Your messages</h3>
+  <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"suffix"</b>: <i>" :)"</i>,
+<b>"chatTabs"</b>: [[
+  { <b>"name"</b>: <i>"Global"</i>, <b>"match"</b>: [<i>"^\\[G\\]"</i>], <b>"prefixBy"</b>: <i>"!"</i> },
+  { <b>"name"</b>: <i>"Guild"</i>, <b>"match"</b>: [<i>"^Guild &gt;"</i>], <b>"prefixBy"</b>: <i>"/g"</i> }
+]]</code></pre></div>
+  <p>"hello" is sent as <code>!hello :)</code> in Global and <code>/g hello :)</code> in Guild. <code>prefix</code> and <code>suffix</code> go around every message you type, but not around commands or private messages. For All chat, name a tab <code>All chat</code>.</p>
   <h3>Buttons and commands</h3>
   <div class="code"><button class="btn small plain copy" type="button">Copy</button><pre><code><b>"buttons"</b>: [
   { <b>"label"</b>: <i>"Invite"</i>, <b>"place"</b>: <i>"player"</i>, <b>"command"</b>: <i>"/is invite {player}"</i> }
