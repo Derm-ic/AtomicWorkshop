@@ -1,5 +1,17 @@
 [
  {
+  "file": "MCClient-v2.3.2-beta.apk",
+  "date": "2026-12-29",
+  "size": 10089292,
+  "tags": [
+   "Beta"
+  ],
+  "notes": "“Check for updates” offers every newer version.",
+  "changes": [
+   "Test versions are now offered every newer version, whichever kind it is."
+  ]
+ },
+ {
   "file": "MCClient-v2.3.1-beta.apk",
   "date": "2026-12-28",
   "size": 10089292,

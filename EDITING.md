@@ -171,6 +171,7 @@ Add `"tags"` to it in `assets/downloads/versions.json`:
 { "file": "SkyblockClient-v0.2.3.apk", "date": "2027-01-05", "tags": ["Full Release", "Hotfix"], "notes": "…" }
 ```
 - **One kind:** `"Full Release"`, `"Beta"`, `"Alpha"` or `"Dev"`. Leave it out and the file's name decides: `-beta`, `-alpha` or `-dev` at the end, and nothing means Full Release.
+- **`"hidden": true`** keeps a file off the page. `SkyblockClient-v2.3.2-beta.apk` is the same file as `…-dev.apk`: apps from before 2.3.2 only find updates of their own kind, and this lets the Betas update.
 - **`"Hotfix"` is an extra** next to any of them.
 - **The buttons on top of the list** switch between the kinds. All of them always show; one with no version yet is dimmer. **Android**, **iOS** and **Hotfix** work together with them: Beta + Hotfix shows only beta hotfixes. Press one again to turn it off.
 - **Android and iOS** aren't written anywhere: an `.apk` gives the row the Android tag, an `.ipa` the iOS tag. A link can open the page that way: `client.html#beta`, `client.html#ios` or `client.html#beta+hotfix`.

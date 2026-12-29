@@ -1,5 +1,17 @@
 [
  {
+  "file": "SkyblockClient-v2.3.2-dev.apk",
+  "date": "2026-12-29",
+  "size": 11629369,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "“Check for updates” finds new versions again.",
+  "changes": [
+   "Fixed: “Check for updates” said you had the newest version when there was a newer one. Test versions are now offered every newer version."
+  ]
+ },
+ {
   "file": "SkyblockClient-v2.3.1-dev.apk",
   "date": "2026-12-28",
   "size": 11629373,
@@ -96,5 +108,9 @@
    "Interact opens a chest even when an item lies on the ground next to it.",
    "iOS: the first iPhone file. It can sign in and join servers, but it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
   ]
+ },
+ {
+  "file": "SkyblockClient-v2.3.2-beta.apk",
+  "hidden": true
  }
 ]

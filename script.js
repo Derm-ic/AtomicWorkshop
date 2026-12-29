@@ -182,7 +182,7 @@ const CONFIG = {
     }).then(list => { try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), list })); } catch (e) {} return list; });
   };
 
-  // the site's own files: everything in the folder, with the details from its versions.json: { file, date, size, notes, changes, tags }
+  // the site's own files: everything in the folder, with the details from its versions.json: { file, date, size, notes, changes, tags, hidden }
   const own = async miss => {
     const [inFolder, listed] = await Promise.all([
       ask(CONFIG.site + "/contents/" + CONFIG.folder.replace(/\/$/, "")).catch(() => { miss(); return []; }),
@@ -190,7 +190,7 @@ const CONFIG = {
     ]);
     const files = new Map(inFolder.map(f => [f.name, { file: f.name, size: f.size }]));
     for (const x of listed) { const d = typeof x === "string" ? { file: x } : x; if (d && d.file) files.set(d.file, { ...files.get(d.file), ...d }); }
-    return [...files.values()].filter(d => isFile(d.file) && TAG.test(d.file)).map(d => ({
+    return [...files.values()].filter(d => !d.hidden && isFile(d.file) && TAG.test(d.file)).map(d => ({
       tag: d.file.match(TAG)[0], date: d.date || "", notes: d.notes || "", changes: d.changes || [], ...kindOf(d.file.match(TAG)[0], d.tags),
       files: [{ name: d.file, url: CONFIG.folder + encodeURIComponent(d.file), size: d.size || 0 }],
     }));
