@@ -2,13 +2,18 @@
  {
   "file": "MCClient-v2.3.2-beta.apk",
   "date": "2026-12-29",
-  "size": 10089292,
+  "size": 10101642,
   "tags": [
    "Beta"
   ],
-  "notes": "“Check for updates” offers every newer version.",
+  "notes": "Hotfix: up to 10 connections, and the wiki's own dark mode.",
   "changes": [
-   "Test versions are now offered every newer version, whichever kind it is."
+   "Up to 10 connections at once instead of 4. The ones you aren't looking at use far less memory.",
+   "Connections tab: Connect another, Disconnect all, and Reconnect now when one drops.",
+   "Join another server while one is still connecting.",
+   "The wiki's dark mode is now the Minecraft Wiki's own. The Wiki Dark script is gone.",
+   "Test versions are offered every newer version, whichever kind it is.",
+   "This file replaced the first 2.3.2. If you already have that one, download it again: your settings stay."
   ]
  },
  {
