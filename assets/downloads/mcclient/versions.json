@@ -9,7 +9,16 @@
   "notes": "Cancel connecting, and the right name for each server.",
   "changes": [
    "An X on the “Connecting to…” card stops it.",
-   "“Connect as” shows your Xbox gamertag for a Bedrock server and your Java name for a Java one."
+   "“Connect as” shows your Xbox gamertag for a Bedrock server and your Java name for a Java one.",
+   "iPhone: the first file. It opens and runs in Apple's iPhone Simulator, but hasn't been tried on a real iPhone yet. For iOS 15 and newer: install it with AltStore, Sideloadly or TrollStore."
+  ]
+ },
+ {
+  "file": "MCClient-v2.3.3-beta.ipa",
+  "date": "2026-12-30",
+  "size": 16797518,
+  "tags": [
+   "Beta"
   ]
  },
  {
