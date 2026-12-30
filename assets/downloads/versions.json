@@ -13,7 +13,16 @@
    "Arrows flip when a list or menu opens.",
    "Icons turn into each other: the menu button becomes a cross, the eye closes.",
    "The Forums menu button shows how many unread alerts and conversations you have.",
-   "Reduce motion (Settings › Quality of Life) turns all of it off."
+   "Reduce motion (Settings › Quality of Life) turns all of it off.",
+   "iPhone: fixed the app closing as soon as it opened. It opens and runs in Apple's iPhone Simulator, but hasn't been tried on a real iPhone yet. For iOS 15 and newer: install it with AltStore, Sideloadly or TrollStore."
+  ]
+ },
+ {
+  "file": "SkyblockClient-v2.3.3-dev.ipa",
+  "date": "2026-12-30",
+  "size": 22494072,
+  "tags": [
+   "Dev"
   ]
  },
  {
