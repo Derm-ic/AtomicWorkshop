@@ -1,5 +1,18 @@
 [
  {
+  "file": "MCClient-v2.3.3-beta.apk",
+  "date": "2026-12-30",
+  "size": 10101642,
+  "tags": [
+   "Beta"
+  ],
+  "notes": "Cancel connecting, and the right name for each server.",
+  "changes": [
+   "An X on the “Connecting to…” card stops it.",
+   "“Connect as” shows your Xbox gamertag for a Bedrock server and your Java name for a Java one."
+  ]
+ },
+ {
   "file": "MCClient-v2.3.2-beta.apk",
   "date": "2026-12-29",
   "size": 10101642,

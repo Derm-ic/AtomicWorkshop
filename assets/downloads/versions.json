@@ -1,5 +1,22 @@
 [
  {
+  "file": "SkyblockClient-v2.3.3-dev.apk",
+  "date": "2026-12-30",
+  "size": 11662141,
+  "tags": [
+   "Dev"
+  ],
+  "notes": "New animations, and forum pictures that come in dot by dot.",
+  "changes": [
+   "Forum pictures come in through a field of dots that turns into the picture.",
+   "Switches swing a little past the end and back. The tick inside them is gone.",
+   "Arrows flip when a list or menu opens.",
+   "Icons turn into each other: the menu button becomes a cross, the eye closes.",
+   "The Forums menu button shows how many unread alerts and conversations you have.",
+   "Reduce motion (Settings › Quality of Life) turns all of it off."
+  ]
+ },
+ {
   "file": "SkyblockClient-v2.3.2-dev.apk",
   "date": "2026-12-29",
   "size": 11629369,
