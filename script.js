@@ -53,7 +53,7 @@ const CONFIG = {
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
     ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java bedrock multiplayer minecraftclient"], ["Download MC Client", "mcclient.html#all", "apk android install"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
-    ["Modules guide", "modules.html", "json plugin theme look server atomic chat ui make own"], ["Patterns for modules", "modules.html#patterns", "regex json match"], ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
+    ["How to install the mods", "install.html", "fabric loader api kotlin java mod menu requirements needs libraries folder"], ["How to use the mods", "use.html", "keys commands tab search settings guide help"], ["Modules guide", "modules.html", "json plugin theme look server atomic chat ui make own"], ["Patterns for modules", "modules.html#patterns", "regex json match"], ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
     ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message rgb birdflop hex nick"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
@@ -136,6 +136,28 @@ const CONFIG = {
     const loader = () => { mc.closest(".mod").querySelector(".loader").textContent = mc.value; };
     mc.addEventListener("change", loader); loader();
   });
+
+  // ---- install.html: everything for the picked Minecraft version, with the newest versions from Fabric's server ----
+  // The page has the versions of the day it was built; if the server doesn't answer, those stay.
+  const needs = $("needs-data") && JSON.parse($("needs-data").textContent);
+  if (needs) {
+    const M = "https://maven.fabricmc.net/net/fabricmc/", pick = $("mc-in");
+    const link = (path, name, v, end) => M + path + "/" + encodeURIComponent(v) + "/" + name + "-" + encodeURIComponent(v) + end;
+    const show = () => {
+      const mc = pick.value, now = { mc, loader: needs.loader, installer: needs.installer, kotlin: needs.kotlin, api: needs.api[mc], java: needs.java[mc], least: needs.least[mc] };
+      document.querySelectorAll("[data-v]").forEach(e => { e.textContent = now[e.dataset.v]; });
+      const to = { exe: link("fabric-installer", "fabric-installer", now.installer, ".exe"), jar: link("fabric-installer", "fabric-installer", now.installer, ".jar"),
+        api: link("fabric-api/fabric-api", "fabric-api", now.api, ".jar"), kotlin: link("fabric-language-kotlin", "fabric-language-kotlin", now.kotlin, ".jar") };
+      document.querySelectorAll("[data-need]").forEach(e => { e.href = to[e.dataset.need]; });
+    };
+    pick.addEventListener("change", show); show();
+    const parts = v => v.split("+")[0].match(/\d+/g).map(Number);
+    const newest = list => list.filter(v => !/alpha|beta|rc|pre/.test(v)).sort((a, b) => { const x = parts(a), y = parts(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; }).pop();
+    const all = path => fetch(M + path + "/maven-metadata.xml").then(r => (r.ok ? r.text() : "")).then(t => [...t.matchAll(/<version>([^<]+)/g)].map(m => m[1])).catch(() => []);
+    for (const [k, path] of [["loader", "fabric-loader"], ["installer", "fabric-installer"], ["kotlin", "fabric-language-kotlin"]])
+      all(path).then(l => { needs[k] = newest(l) || needs[k]; show(); });
+    all("fabric-api/fabric-api").then(l => { for (const mc of needs.mc) needs.api[mc] = newest(l.filter(v => v.endsWith("+" + mc))) || needs.api[mc]; show(); });
+  }
 
   // ---- mods.html: before and after, and which screen is compared ----
   document.querySelectorAll(".compare input").forEach(i => i.addEventListener("input", () => i.parentElement.style.setProperty("--at", i.value + "%")));

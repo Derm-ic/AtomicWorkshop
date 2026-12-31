@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install the mods · AtomicWorkshop</title>
+<meta name="description" content="How to install Atomic Chat UI and Atomic UI, step by step.">
+<meta property="og:title" content="How to install the mods · AtomicWorkshop">
+<meta property="og:site_name" content="AtomicWorkshop">
+<meta property="og:description" content="How to install Atomic Chat UI and Atomic UI, step by step.">
+<meta property="og:image" content="assets/preview.png">
+<meta name="theme-color" content="#0f1012">
+<script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">AtomicWorkshop</a>
+  <nav class="links" id="links"><div class="item has"><a href="mods.html" class="on" aria-current="page">Mods</a><div class="drop"><div><a href="mods.html#chat-ui"><img src="assets/mods/icon-chat.png" alt=""><span>Atomic Chat UI<small>Chat and player list</small></span></a><a href="mods.html#ui"><img src="assets/mods/icon-ui.png" alt=""><span>Atomic UI<small>Minecraft's menus</small></span></a><a href="install.html"><span>How to install<small>Step by step</small></span></a><a href="use.html"><span>How to use the mods<small>Keys, search and settings</small></span></a><a href="modules.html"><span>Modules guide<small>For Atomic Chat UI</small></span></a></div></div></div><div class="item has"><a href="index.html#apps">Apps</a><div class="drop"><div><a href="client.html"><img src="assets/skyblock-client.svg" alt=""><span>Skyblock Client<small>For skyblock.net</small></span></a><a href="mcclient.html"><img src="assets/mcclient.svg" alt=""><span>MC Client<small>For any server</small></span></a><a href="guide.html"><span>Setup guide<small>For Skyblock Client</small></span></a></div></div></div><div class="item has"><a href="tools.html">Tools</a><div class="drop"><div><a href="tools.html"><img src="assets/gradient.svg" alt=""><span>Gradient maker<small>Colourful messages</small></span></a></div></div></div></nav>
+  <button class="icon-btn" id="find" type="button" aria-label="Search the site" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.6 15.6l4.6 4.6"/></svg></button>
+  <button class="icon-btn mode" id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="10" r="6" fill="#000"/></mask><circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)"/><g class="rays"><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g></svg></button>
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div></header>
+<main>
+<div class="top"><h1>How to install the mods</h1><p>For Atomic Chat UI and Atomic UI, on a computer.</p>
+<div class="get mc"><label for="mc-in">Your Minecraft version</label><span class="select"><select id="mc-in" autocomplete="off"><option>26.4.1</option><option>26.4</option><option>26.3</option><option>26.1.2</option><option>26.1.1</option><option>26.1</option><option>1.21.11</option><option>1.21.4</option><option>1.21.1</option><option>1.21</option><option>1.20.4</option><option>1.20.3</option><option>1.20.1</option><option>1.20</option><option>1.19.4</option><option>1.19.2</option></select></span></div></div>
+<div class="steps">
+<section class="card step" id="minecraft"><b class="n">Step 1</b><div><h2>You'll need Minecraft</h2><p>Minecraft: <b>Java Edition</b>, on Windows, Mac or Linux. Bedrock Edition can't use these mods.</p><p>Start Minecraft <b data-v="mc">26.4.1</b> once, then close the game and the launcher.</p><div class="get"><a class="btn" href="https://www.minecraft.net/download">Get Minecraft</a></div></div></section>
+<section class="card step" id="fabric"><b class="n">Step 2</b><div><h2>Install Fabric Loader</h2><p>Fabric Loader lets Minecraft open mods. Download its installer and open it.</p><p>Pick Minecraft <b data-v="mc">26.4.1</b> and Loader <b data-v="loader">0.20.1</b>, then press <b>Install</b>.</p><div class="get"><a class="btn" data-need="exe" href="https://maven.fabricmc.net/net/fabricmc/fabric-installer/2.0.1/fabric-installer-2.0.1.exe">Windows<small>Installer <b data-v="installer">2.0.1</b></small></a><a class="btn" data-need="jar" href="https://maven.fabricmc.net/net/fabricmc/fabric-installer/2.0.1/fabric-installer-2.0.1.jar">Mac and Linux<small>Installer <b data-v="installer">2.0.1</b></small></a><p class="aside">The Mac and Linux file needs <a href="https://adoptium.net/temurin/releases/">Java</a> to open.</p></div></div></section>
+<section class="card step" id="mods"><b class="n">Step 3</b><div><h2>Download the mods</h2><p>Take one or both. The same file works on every version in the list above.</p><div class="get"><a class="btn" href="assets/mods/AtomicChatUI-0.5.3.jar" download>Atomic Chat UI<small>Chat and player list</small></a><a class="btn" href="assets/mods/AtomicUI-0.2.5.jar" download>Atomic UI<small>Menus</small></a></div></div></section>
+<section class="card step" id="folder"><b class="n">Step 4</b><div><h2>Put them in the mods folder</h2><p>Windows: press <b>Windows + R</b>, paste this and press Enter.</p><div class="code"><button class="btn small copy" type="button">Copy</button><pre><code>%appdata%\.minecraft</code></pre></div><p>Mac: <code>~/Library/Application Support/minecraft</code><br>Linux: <code>~/.minecraft</code></p><p>Open the <b>mods</b> folder there, or make one with that name. Move the files in, and take older ones of the same mod out.</p></div></section>
+<section class="card step" id="play"><b class="n">Step 5</b><div><h2>Press Play</h2><p>In the Minecraft Launcher, pick <b>fabric-loader</b> beside the Play button, then press <b>Play</b>.</p><p>It worked if the menus look new (Atomic UI), or if <code>/atomicchat</code> opens the settings in a world (Atomic Chat UI).</p><div class="get"><a class="btn" href="use.html">How to use the mods</a></div></div></section>
+<section class="card" id="needs"><h2>Everything the mods need</h2>
+<p class="lead">The newest versions for Minecraft <b data-v="mc">26.4.1</b>.</p>
+<div class="scroll"><table>
+<tr><th>What</th><th>Newest version</th><th>Do I need to get it?</th><th></th></tr>
+<tr><td>Fabric Loader</td><td><b data-v="loader">0.20.1</b></td><td><b>Yes</b>, in step 2. The mods need <b data-v="least">0.20.0</b> or newer.</td><td><a href="#fabric">Step 2</a></td></tr>
+<tr><td>Fabric API</td><td><b data-v="api">0.170.1+26.4.1</b></td><td>No, the parts they use are inside both mods. Other mods may ask for it.</td><td><a class="" data-need="api" href="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.170.1%2B26.4.1/fabric-api-0.170.1%2B26.4.1.jar">Download</a></td></tr>
+<tr><td>Fabric Language Kotlin</td><td><b data-v="kotlin">1.14.4+kotlin.2.5.0</b></td><td>No, it's inside Atomic Chat UI. Atomic UI doesn't use it.</td><td><a class="" data-need="kotlin" href="https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin/1.14.4%2Bkotlin.2.5.0/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar">Download</a></td></tr>
+<tr><td>Java</td><td><b data-v="java">25</b> or newer</td><td>No, Minecraft brings its own.</td><td></td></tr>
+<tr><td>Mod Menu</td><td></td><td>Only if you want a list of your mods in the game. It needs Fabric API.</td><td><a href="https://modrinth.com/mod/modmenu">Modrinth</a></td></tr>
+</table></div></section>
+<section class="card" id="wrong"><h2>If it doesn't work</h2><ul>
+<li><b>"Incompatible mods found":</b> do step 2 again with the newest Loader, for the Minecraft version you play.</li>
+<li><b>Nothing changed:</b> the launcher started normal Minecraft. Pick <b>fabric-loader</b> beside Play.</li>
+<li><b>Your version isn't in the list:</b> the mods don't work on it. Pick one that is.</li>
+<li><b>Forge or NeoForge:</b> the mods are for Fabric only.</li>
+</ul></section>
+</div>
+<script type="application/json" id="needs-data">{"mc":["26.4.1","26.4","26.3","26.1.2","26.1.1","26.1","1.21.11","1.21.4","1.21.1","1.21","1.20.4","1.20.3","1.20.1","1.20","1.19.4","1.19.2"],"loader":"0.20.1","installer":"2.0.1","kotlin":"1.14.4+kotlin.2.5.0","api":{"26.4.1":"0.170.1+26.4.1","26.4":"0.169.4+26.4","26.3":"0.170.0+26.3","26.1.2":"0.155.5+26.1.2","26.1.1":"0.145.4+26.1.1","26.1":"0.145.1+26.1","1.21.11":"0.141.7+1.21.11","1.21.4":"0.119.4+1.21.4","1.21.1":"0.116.19+1.21.1","1.21":"0.102.0+1.21","1.20.4":"0.97.3+1.20.4","1.20.3":"0.91.1+1.20.3","1.20.1":"0.92.13+1.20.1","1.20":"0.83.0+1.20","1.19.4":"0.87.2+1.19.4","1.19.2":"0.77.0+1.19.2"},"java":{"26.4.1":25,"26.4":25,"26.3":25,"26.1.2":25,"26.1.1":25,"26.1":25,"1.21.11":21,"1.21.4":21,"1.21.1":21,"1.21":21,"1.20.4":17,"1.20.3":17,"1.20.1":17,"1.20":17,"1.19.4":17,"1.19.2":17},"least":{"26.4.1":"0.20.0","26.4":"0.20.0","26.3":"0.19.5","26.1.2":"0.19.5","26.1.1":"0.19.5","26.1":"0.19.5","1.21.11":"0.19.5","1.21.4":"0.19.5","1.21.1":"0.19.5","1.21":"0.19.5","1.20.4":"0.19.5","1.20.3":"0.19.5","1.20.1":"0.19.5","1.20":"0.19.5","1.19.4":"0.19.5","1.19.2":"0.19.5"}}</script>
+</main>
+<footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
+<dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
+<script src="script.js?v=17"></script>
+</body>
+</html>

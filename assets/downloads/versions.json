@@ -57,33 +57,12 @@
   "tags": [
    "Dev"
   ],
-  "notes": "Bedrock mode connects again on Android. The iPhone app is still a test version.",
+  "notes": "Bedrock mode connects again on Android.",
   "changes": [
    "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
    "New Bedrock versions work without an app update: the app looks them up by itself.",
    "Clearer error texts when a Bedrock connection doesn't work.",
-   "The app is about 3 MB smaller.",
-   "iOS: the logo shows on the Home Screen, and the icons and fonts are in the app.",
-   "iOS: the first chat line doesn't close the app any more.",
-   "iOS: test version. It can still close when you open it, which is being worked on. Install it with AltStore, Sideloadly or TrollStore."
-  ]
- },
- {
-  "file": "SkyblockClient-v2.3-dev.ipa",
-  "date": "2026-12-28",
-  "size": 23939999,
-  "tags": [
-   "Dev"
-  ],
-  "notes": "Bedrock mode connects again on Android. The iPhone app is still a test version.",
-  "changes": [
-   "Bedrock mode uses the new connection that Bedrock has had since 26.60, and the old one where a server still has it.",
-   "New Bedrock versions work without an app update: the app looks them up by itself.",
-   "Clearer error texts when a Bedrock connection doesn't work.",
-   "The app is about 3 MB smaller.",
-   "iOS: the logo shows on the Home Screen, and the icons and fonts are in the app.",
-   "iOS: the first chat line doesn't close the app any more.",
-   "iOS: test version. It can still close when you open it, which is being worked on. Install it with AltStore, Sideloadly or TrollStore."
+   "The app is about 3 MB smaller."
   ]
  },
  {
@@ -131,8 +110,7 @@
   "changes": [
    "Join as any Java Edition version from 1.8 to 26.4.1. New: 26.2, 26.3, 26.4 and 26.4.1.",
    "The app uses its own library to talk to servers, so new Minecraft versions can be added sooner. The download is 4 MB smaller.",
-   "Interact opens a chest even when an item lies on the ground next to it.",
-   "iOS: the first iPhone file. It can sign in and join servers, but it hasn't been tried on a real iPhone yet. Install it with AltStore, Sideloadly or TrollStore."
+   "Interact opens a chest even when an item lies on the ground next to it."
   ]
  },
  {

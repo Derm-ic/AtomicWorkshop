@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use the mods · AtomicWorkshop</title>
+<meta name="description" content="How to use Atomic Chat UI and Atomic UI.">
+<meta property="og:title" content="How to use the mods · AtomicWorkshop">
+<meta property="og:site_name" content="AtomicWorkshop">
+<meta property="og:description" content="How to use Atomic Chat UI and Atomic UI.">
+<meta property="og:image" content="assets/preview.png">
+<meta name="theme-color" content="#0f1012">
+<script>(function(r,s,t){try{t=s.getItem("theme")}catch(e){}r.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})(document.documentElement,window.localStorage)</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">AtomicWorkshop</a>
+  <nav class="links" id="links"><div class="item has"><a href="mods.html" class="on" aria-current="page">Mods</a><div class="drop"><div><a href="mods.html#chat-ui"><img src="assets/mods/icon-chat.png" alt=""><span>Atomic Chat UI<small>Chat and player list</small></span></a><a href="mods.html#ui"><img src="assets/mods/icon-ui.png" alt=""><span>Atomic UI<small>Minecraft's menus</small></span></a><a href="install.html"><span>How to install<small>Step by step</small></span></a><a href="use.html"><span>How to use the mods<small>Keys, search and settings</small></span></a><a href="modules.html"><span>Modules guide<small>For Atomic Chat UI</small></span></a></div></div></div><div class="item has"><a href="index.html#apps">Apps</a><div class="drop"><div><a href="client.html"><img src="assets/skyblock-client.svg" alt=""><span>Skyblock Client<small>For skyblock.net</small></span></a><a href="mcclient.html"><img src="assets/mcclient.svg" alt=""><span>MC Client<small>For any server</small></span></a><a href="guide.html"><span>Setup guide<small>For Skyblock Client</small></span></a></div></div></div><div class="item has"><a href="tools.html">Tools</a><div class="drop"><div><a href="tools.html"><img src="assets/gradient.svg" alt=""><span>Gradient maker<small>Colourful messages</small></span></a></div></div></div></nav>
+  <button class="icon-btn" id="find" type="button" aria-label="Search the site" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.6 15.6l4.6 4.6"/></svg></button>
+  <button class="icon-btn mode" id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon-mask"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="10" r="6" fill="#000"/></mask><circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)"/><g class="rays"><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></g></svg></button>
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div></header>
+<main>
+<div class="top"><h1>How to use the mods</h1><p>Not installed yet? <a href="install.html">How to install</a></p></div>
+<div class="page manual">
+<nav class="card jump" aria-label="On this page"><b>On this page</b><a href="#chat">Atomic Chat UI</a><a href="#keys">Keys</a><a href="#find">Search</a><a href="#players">Players</a><a href="#look">Make it yours</a><a href="#ui">Atomic UI</a></nav>
+<div class="parts">
+<section class="card" id="chat"><h2>Atomic Chat UI</h2><ol>
+<li>Press <b>T</b>. The chat opens with its tabs on top: <b>All chat</b>, <b>Messages</b>, <b>Server</b> and <b>Spam</b>.</li>
+<li>Click a tab, or type its name: <code>/tab server</code>. <code>/tab</code> alone lists them.</li>
+<li>Under <b>Messages</b> is everyone who wrote to you. Click one to answer.</li>
+<li>The ⚡ button beside the message box has your quick commands.</li>
+<li>Drag the chat by its dots to move it. Its lower right corner changes the size.</li>
+<li>The settings: <code>/atomicchat</code>, or the gear in the open chat.</li>
+</ol></section>
+<section class="card" id="keys"><h2>Keys</h2><div class="scroll"><table><tr><td><b>T</b></td><td>Open the chat</td></tr><tr><td><b>Ctrl + F</b></td><td>Search</td></tr><tr><td><b>Ctrl + Space</b></td><td>Jump to any tab or person by typing</td></tr><tr><td><b>Esc</b>, then <b>Tab</b></td><td>Keep what you were writing, and bring it back</td></tr><tr><td><b>Enter</b> with nothing written</td><td>Your last command again</td></tr><tr><td><b>Tab</b></td><td>The player list. The mouse wheel turns its pages</td></tr><tr><td><b>Tab + F6</b></td><td>Click a player in the list. Change the key in Options › Controls</td></tr></table></div></section>
+<section class="card" id="find"><h2>Search</h2><p>Press <b>Ctrl + F</b> and type a word, or one of these with it:</p><div class="scroll"><table><tr><td><code>from:Steve</code></td><td>What one player wrote. <code>from:me</code> is you</td></tr><tr><td><code>rank:VIP</code></td><td>What players with a rank wrote</td></tr><tr><td><code>at:18:30</code></td><td>Around a time, or between two: <code>at:18:00-18:30</code></td></tr><tr><td><code>on:yesterday</code></td><td>One day: also <code>on:friday</code> or <code>on:24.12</code></td></tr></table></div><p>Chats from before are one click away, with the button at the top of the chat.</p></section>
+<section class="card" id="players"><h2>Players</h2><ul>
+<li>Right-click a player for their profile, a message, copy, favorite and mute.</li>
+<li>In an inventory, click the closed chat to open it there.</li>
+</ul></section>
+<section class="card" id="look"><h2>Make it yours</h2><ul>
+<li><b>Colours and themes:</b> <code>/atomicchat</code> › <b>Look</b>.</li>
+<li><b>One server's ranks, colours and tabs:</b> <code>/atomicchat</code> › <b>Modules</b> › <b>Install modules</b>. For skyblock.net, install Skyblock. More in the <a href="modules.html">modules guide</a>.</li>
+<li><b>Scripts:</b> most servers don't allow them. Ask the server's staff before you use one.</li>
+</ul></section>
+<section class="card" id="ui"><h2>Atomic UI</h2><ol>
+<li>It works by itself: menus, inventory, hotbar and scoreboard have the new look.</li>
+<li>Open <b>Options</b> and press the <b>Atomic UI</b> button at the top left to change the colours, or to turn the animations off.</li>
+<li>Its chat has three tabs: <b>All</b>, <b>Players</b> and <b>Server</b>. With Atomic Chat UI too, you get that chat instead, and both mods' settings are on one page.</li>
+</ol></section>
+</div></div>
+</main>
+<footer><div class="wrap"><span>© <span id="year">2026</span> AtomicWorkshop. Not affiliated with skyblock.net, Mojang or Microsoft.</span><a href="privacy.html">Privacy</a></div></footer>
+<dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="text" placeholder="Search the site" aria-label="Search the site" autocomplete="off" spellcheck="false"><ul id="found"></ul></dialog>
+<script src="script.js?v=17"></script>
+</body>
+</html>
