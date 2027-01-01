@@ -1,5 +1,20 @@
 [
  {
+  "file": "MCClient-v2.3.4-beta.apk",
+  "date": "2027-01-01",
+  "size": 10108762,
+  "tags": [
+   "Beta"
+  ],
+  "notes": "Sky Hop: new textures, five places, blocks to buy with gems, and shields.",
+  "changes": [
+   "Sky Hop has new pixel textures: grass, rock with ore and vines, trees, clouds, sun and moon.",
+   "The run goes through five places: Meadow, Desert, Snow, Cherry Grove and Crystal Isles.",
+   "Gems now buy blocks to play as: seven new ones, picked on the start card.",
+   "Shields save you once, from a hit or a fall. Sometimes three gems hang along one jump."
+  ]
+ },
+ {
   "file": "MCClient-v2.3.3-beta.apk",
   "date": "2026-12-30",
   "size": 10101642,
