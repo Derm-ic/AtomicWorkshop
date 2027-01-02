@@ -10,7 +10,7 @@ For putting it online, see **SETUP.md**.
 A static website: plain HTML and CSS with one small script. No build step, no frameworks, nothing to install. You edit a file, upload it, and it's live.
 
 ### The pages
-- **`index.html`** is the front page: the name with the island (`.hero`) and a box for each project. **`client.html`** and **`mcclient.html`** are the apps, laid out the same: the two Download buttons, the tour of the app (`.tour`), the questions (`#faq`) and the versions (`#all`).
+- **`index.html`** is the front page: the logo and name (`.hero`) and a box for each project. **`client.html`** and **`mcclient.html`** are the apps, laid out the same: the two Download buttons, the tour of the app (`.tour`), the questions (`#faq`) and the versions (`#all`).
 - **`mcclient.html`** is MC Client. It has no download yet: when it does, put the button under its first paragraph.
 - **`tools.html`** has the tools: the gradient maker (`.grad`).
 - **`install.html`** (how to install the mods) and **`use.html`** (how to use them). The versions of Fabric Loader, its installer, Fabric API and Kotlin update by themselves: `script.js` asks maven.fabricmc.net when the page opens. The ones written in the page (`needs-data`, at its end) are only for when that doesn't answer. For a new Minecraft version, add it to `mc`, `api`, `java` and `least` there, and to the list at the top.
@@ -32,7 +32,6 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 - **Dark and light.** Dark is near-black with green, light is white with green. Both sets of colours are at the top of `style.css`: `:root` (dark) and `:root[data-theme="light"]`.
 - **Flat on purpose:** solid colours only, no gradients and no blur (the gradient maker's own bars are the exception).
 - **Three fonts:** Montserrat (headings), Open Sans (text) and Monocraft (the gradient maker). They are in `assets/fonts/`, so nothing is loaded from another site.
-- **The island on the home page** is one picture, `assets/hero.webp` (see-through around the island, 1700 px wide), made with the app's own 3D view. At night it's dimmed.
 - **The little game with the islands** has its own page, `skyhop/` (`index.html`, `game.js`, `game.css`). No page links to it and search engines are told to leave it out: open it by its address, `…/AtomicWorkshop/skyhop`.
 
 | Variable | What it colours |
@@ -45,7 +44,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 | `--btn`, `--btn-over` | the buttons and the colour under the mouse |
 | `--nav` | the top bar |
 | `--card`, `--foot`, `--accent` | the boxes, the footer, and the bright green of lines and numbers |
-| `--sky`, `--far`, `--cloud` | the sky of the first screen and of the little game, its far islands and clouds |
+| `--sky`, `--far`, `--cloud` | the little game: its sky, far islands and clouds |
 | `--shade` | how bright the islands are (dimmed at night) |
 | `--lamp` | the sun and moon in the day / night button |
 | `--frame` | the edge around the phone screenshots |
@@ -108,7 +107,7 @@ What the words in the files mean:
 | `index.html` | the home page |
 | `index.html › <head>` | the title, description, link preview (`og:`) tags, the icon, and the one line that sets light or dark before the page shows |
 | `index.html › header.nav` | the top bar: logo, links, the ☰ button and the day / night button |
-| `index.html › .hero` | the name, the line under it, two buttons and the island (`.island`) |
+| `index.html › .hero` | the logo, the name, the line under it and two buttons |
 | `client.html › #tour`, `mcclient.html › #tour` | the tour: one button and one picture for each part of the app. MC Client's pictures start with `mc-` |
 | `client.html › .tour` | the parts of the app: a `<button>` with a name and a sentence, and a picture for each |
 | `mods.html › .mod` | one mod |
@@ -122,7 +121,7 @@ What the words in the files mean:
 | `style.css › :root` | the dark colours; `:root[data-theme="light"]` has the light ones |
 | `style.css › .nav, .links, .icon-btn` | the top bar, its links, and the round buttons; the ☰ button is hidden on wide screens |
 | `style.css › .mode` | the day / night button: how the sun turns into the moon |
-| `style.css › .hero, .island` | the first screen and its island |
+| `style.css › .hero` | the first screen |
 | `style.css › .btn` | the buttons |
 | `style.css › section, .tour, .grad, .shot, details` | the page sections, the tour, the gradient maker, the pictures and the questions |
 | `style.css › .drop, .find, .ip, .search` | the lists under the links, the search button, the server address and the search box (its places are `PLACES` in `script.js`) |
