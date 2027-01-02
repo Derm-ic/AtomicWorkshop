@@ -52,11 +52,11 @@ const CONFIG = {
   // ---- search: Ctrl K, / or the button. Each line: what it's called, where it is, and other words people may type ----
   const PLACES = [
     ["Download for Android", "client.html#android", "apk install"], ["Download for iPhone", "client.html#ios", "ios ipa apple"],
-    ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java bedrock multiplayer minecraftclient"], ["Download MC Client", "mcclient.html#all", "apk android install"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
+    ["Skyblock Client", "client.html", "app phone"], ["MC Client", "mcclient.html", "app phone any server java bedrock multiplayer minecraftclient"], ["Look around MC Client", "mcclient.html#tour", "screenshots map 3d servers connections"], ["Questions about MC Client", "mcclient.html#faq", "faq versions iphone background"], ["Download MC Client", "mcclient.html#all", "apk android install"], ["All versions", "client.html#all", "beta dev alpha changelog what's new"], ["Atomic Chat UI", "mods.html#chat-ui", "mod fabric minecraft chat splitter tab list player list"],
     ["How to install the mods", "install.html", "fabric loader api kotlin java mod menu requirements needs libraries folder"], ["How to use the mods", "use.html", "keys commands tab search settings guide help"], ["Modules guide", "modules.html", "json plugin theme look server atomic chat ui make own"], ["Patterns for modules", "modules.html#patterns", "regex json match"], ["Atomic UI", "mods.html#ui", "mod fabric minecraft menus scoreboard"], ["Install on Android", "guide.html#android", "setup unknown apps"],
     ["Install on iPhone", "guide.html#iphone", "setup altstore sideloadly trollstore"], ["Join the game", "guide.html#join", "connect microsoft account bedrock version link islands"],
     ["Themes and plugins", "guide.html#yours", "userscripts resource packs text size fonts"], ["If something is wrong", "guide.html#help", "help disconnect background feedback bug problem"],
-    ["Look around the app", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message rgb birdflop hex nick"], ["Questions", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
+    ["Look around Skyblock Client", "client.html#tour", "screenshots map 3d forums"], ["Gradient maker", "tools.html", "colours message rgb birdflop hex nick"], ["Questions about Skyblock Client", "client.html#faq", "free minecraft faq"], ["Privacy", "privacy.html", "data"],
   ];
   const search = $("search"), asked = $("search-text"), found = $("found");
   let at = 0;
@@ -97,39 +97,6 @@ const CONFIG = {
       if (step) { e.preventDefault(); showPart(parts[(i + step + parts.length) % parts.length], true); }
     });
   });
-
-  // ---- the islands: tap one and the player hops there; fetch the gem ----
-  const scene = document.querySelector(".hero .scene");
-  if (scene) {
-    // where you can stand on each island: from, to, and how high (in the drawing's own units)
-    const LANDS = [[-4, 36, 51], [58, 110, 47], [136, 170, 41], [196, 244, 50]];
-    const player = scene.querySelector('use[href="#player"]'), gem = scene.querySelector('use[href="#gem"]');
-    const SIZE = 6, calm = matchMedia("(prefers-reduced-motion: reduce)");
-    let x = +player.getAttribute("x"), y = +player.getAttribute("y"), gems = 0, run = 0;
-    const put = (e, a, b) => { e.setAttribute("x", a); e.setAttribute("y", b); };
-    // which part of the drawing can be seen (small screens cut the sides off)
-    const seen = () => { const m = scene.getScreenCTM().inverse(), b = scene.getBoundingClientRect(); return [m.a * b.left + m.e + 4, m.a * b.right + m.e - 10]; };
-    let at = [0, 0];
-    const newGem = () => {
-      const [l, r] = seen(), spots = [];
-      for (const [a, b, top] of LANDS) for (let s = a; s <= b - SIZE; s += 5) if (s > l && s < r && Math.abs(s - x) > 14) spots.push([s, top - 8]);
-      at = spots[Math.floor(Math.random() * spots.length)] || [121, 21]; put(gem, ...at);
-    };
-    scene.addEventListener("click", e => {
-      const m = scene.getScreenCTM().inverse(), to = m.a * e.clientX + m.e - SIZE / 2;
-      const land = LANDS.map(l => [Math.max(l[0], Math.min(l[1] - SIZE, to)), l[2] - SIZE - 1]).sort((a, b) => Math.abs(a[0] - to) - Math.abs(b[0] - to))[0];
-      const x0 = x, y0 = y, high = 8 + Math.abs(land[0] - x0) / 8, time = calm.matches ? 1 : 260 + Math.abs(land[0] - x0) * 5, start = performance.now(), mine = ++run;
-      const step = now => {
-        if (mine !== run) return;
-        const k = Math.min(1, (now - start) / time);
-        x = x0 + (land[0] - x0) * k; y = y0 + (land[1] - y0) * k - high * 4 * k * (1 - k); put(player, x, y);
-        if (Math.abs(x - at[0]) < 5 && Math.abs(y - at[1]) < 7) { gems++; $("score").textContent = gems + (gems === 1 ? " gem" : " gems"); newGem(); }
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-    newGem();
-  }
 
   // ---- mods.html: the Fabric Loader the picked Minecraft version needs ----
   document.querySelectorAll(".mod .for").forEach(mc => {

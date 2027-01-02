@@ -1,0 +1,13 @@
+/* The little game with the islands. The colours come from ../style.css. */
+body{background:var(--sky)}
+main{display:flex;flex-direction:column;height:100vh;height:100dvh;text-align:center}
+h1{margin:0;padding-top:30px;font-size:clamp(30px,4vw,52px)}
+.scene{flex:1;min-height:0;max-height:max(46vw,340px);margin-top:auto;display:block;width:100%;overflow:visible;cursor:pointer;touch-action:manipulation}
+.scene .far{fill:var(--far)}
+.scene .cloud{fill:var(--cloud)}
+.scene .land{filter:brightness(var(--shade))}
+.scene .day,.scene .night{transition:transform .7s,opacity .5s}
+.scene .day{transform:translateY(300px);opacity:0}
+:root[data-theme="light"] .scene .day{transform:none;opacity:1}
+:root[data-theme="light"] .scene .night{transform:translateY(300px);opacity:0}
+#score{position:fixed;right:16px;bottom:12px;margin:0;padding:5px 13px;border-radius:99px;background:var(--bg);font-size:15px;font-weight:700;pointer-events:none}

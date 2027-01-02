@@ -10,7 +10,7 @@ For putting it online, see **SETUP.md**.
 A static website: plain HTML and CSS with one small script. No build step, no frameworks, nothing to install. You edit a file, upload it, and it's live.
 
 ### The pages
-- **`index.html`** is the front page: the islands (`.hero`) and a box for each project. **`client.html`** is the app: the two Download buttons, the tour of the app (`.tour`) and the questions (`#faq`).
+- **`index.html`** is the front page: the name with the island (`.hero`) and a box for each project. **`client.html`** and **`mcclient.html`** are the apps, laid out the same: the two Download buttons, the tour of the app (`.tour`), the questions (`#faq`) and the versions (`#all`).
 - **`mcclient.html`** is MC Client. It has no download yet: when it does, put the button under its first paragraph.
 - **`tools.html`** has the tools: the gradient maker (`.grad`).
 - **`install.html`** (how to install the mods) and **`use.html`** (how to use them). The versions of Fabric Loader, its installer, Fabric API and Kotlin update by themselves: `script.js` asks maven.fabricmc.net when the page opens. The ones written in the page (`needs-data`, at its end) are only for when that doesn't answer. For a new Minecraft version, add it to `mc`, `api`, `java` and `least` there, and to the list at the top.
@@ -32,7 +32,8 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 - **Dark and light.** Dark is near-black with green, light is white with green. Both sets of colours are at the top of `style.css`: `:root` (dark) and `:root[data-theme="light"]`.
 - **Flat on purpose:** solid colours only, no gradients and no blur (the gradient maker's own bars are the exception).
 - **Three fonts:** Montserrat (headings), Open Sans (text) and Monocraft (the gradient maker). They are in `assets/fonts/`, so nothing is loaded from another site.
-- **The islands on the home page** are one drawing (an SVG inside `index.html`). By day it has the sun, at night the moon and stars. Tapping one makes the player hop there (`script.js`, "the islands").
+- **The island on the home page** is one picture, `assets/hero.webp` (see-through around the island, 1700 px wide), made with the app's own 3D view. At night it's dimmed.
+- **The little game with the islands** has its own page, `skyhop/` (`index.html`, `game.js`, `game.css`). No page links to it and search engines are told to leave it out: open it by its address, `…/AtomicWorkshop/skyhop`.
 
 | Variable | What it colours |
 |---|---|
@@ -44,7 +45,7 @@ Browsers keep both files for a while. Every page asks for them as `style.css?v=7
 | `--btn`, `--btn-over` | the buttons and the colour under the mouse |
 | `--nav` | the top bar |
 | `--card`, `--foot`, `--accent` | the boxes, the footer, and the bright green of lines and numbers |
-| `--sky`, `--far`, `--cloud` | the first screen: the sky, the far islands, the clouds |
+| `--sky`, `--far`, `--cloud` | the sky of the first screen and of the little game, its far islands and clouds |
 | `--shade` | how bright the islands are (dimmed at night) |
 | `--lamp` | the sun and moon in the day / night button |
 | `--frame` | the edge around the phone screenshots |
@@ -107,8 +108,8 @@ What the words in the files mean:
 | `index.html` | the home page |
 | `index.html › <head>` | the title, description, link preview (`og:`) tags, the icon, and the one line that sets light or dark before the page shows |
 | `index.html › header.nav` | the top bar: logo, links, the ☰ button and the day / night button |
-| `index.html › .hero` | the title, the Download button (`data-download`) with the version in it (`id="version"`), the line under it (`id="note"`) and the islands (`<svg class="scene">`) |
-| `client.html › #screenshots` | the row of phone screenshots: one `<figure>` each, with a day (`d`) and a night (`n`) picture, a title and a line about it |
+| `index.html › .hero` | the name, the line under it, two buttons and the island (`.island`) |
+| `client.html › #tour`, `mcclient.html › #tour` | the tour: one button and one picture for each part of the app. MC Client's pictures start with `mc-` |
 | `client.html › .tour` | the parts of the app: a `<button>` with a name and a sentence, and a picture for each |
 | `mods.html › .mod` | one mod |
 | `client.html › .shot` | the Sky Hop pictures: `d` shows by day, `n` at night |
@@ -121,7 +122,7 @@ What the words in the files mean:
 | `style.css › :root` | the dark colours; `:root[data-theme="light"]` has the light ones |
 | `style.css › .nav, .links, .icon-btn` | the top bar, its links, and the round buttons; the ☰ button is hidden on wide screens |
 | `style.css › .mode` | the day / night button: how the sun turns into the moon |
-| `style.css › .hero, .scene` | the first screen and its islands |
+| `style.css › .hero, .island` | the first screen and its island |
 | `style.css › .btn` | the buttons |
 | `style.css › section, .tour, .grad, .shot, details` | the page sections, the tour, the gradient maker, the pictures and the questions |
 | `style.css › .drop, .find, .ip, .search` | the lists under the links, the search button, the server address and the search box (its places are `PLACES` in `script.js`) |
@@ -204,7 +205,7 @@ The site's logo is one file: put yours in place of `assets/logo.svg` (keep the n
 `script.js › CONFIG`: `site` is this website's repo (where the app files are), `repo` is the app's (its releases).
 
 ### Add screenshots
-To change one of the phone screenshots, replace its two files (`chat-day.webp` and `chat-night.webp`, 600 × 1230). The two map pictures (`map.webp`, `map-3d.webp`) have one file, because the map is dark in both. To add a phone, copy a `<figure>` in `#screenshots`; the row gets longer by itself. To add another section:
+To change one of the phone screenshots, replace its two files (`chat-day.webp` and `chat-night.webp`, 600 × 1230). The map pictures (`map.webp`, `map-3d.webp` and the two with `mc-`) have one file, because the map is dark in both. To add a part to the tour, copy a button in `.tour-list` and its panel in `.screen`, and give both the same new name (`t-…` and `p-…`). To add another section:
 1. Put the pictures in `assets/screenshots/`.
 2. In `index.html`, add a section like this one:
 ```html
@@ -244,7 +245,7 @@ Keep the folders as they are: the pages find `style.css`, `script.js` and `asset
 2. **Keep tags balanced.** Every `<div>` needs its `</div>`, every `"` its partner. A missing one can move half the page.
 3. **Don't rename these:** the ids `theme`, `find`, `search`, `search-text`, `found`, `ip`, `news`, `news-card`, `menu`, `links`, `note`, `score`, `versions`, `status`, `kinds`, `year`, everything starting with `grad-` and `moon-mask`, and the `data-download` attribute. `script.js` looks for them by name.
 4. **Keep the one-line `<script>` in every page's `<head>`.** Without it the page flashes the wrong colours when it opens.
-5. **Use the colour variables, not fixed colours** (`var(--text)`, not `#fff`), so both themes stay right. The islands are the one place with fixed colours, on purpose.
+5. **Use the colour variables, not fixed colours** (`var(--text)`, not `#fff`), so both themes stay right. The little game's islands are the one place with fixed colours, on purpose.
 6. **No gradients.** The site is flat on purpose; use a solid colour.
 7. **Keep the footer's "Not affiliated with skyblock.net, Mojang or Microsoft" line.**
 8. **To undo a change:** open the file's **History** on GitHub, open the commit before, and copy the old version back.
